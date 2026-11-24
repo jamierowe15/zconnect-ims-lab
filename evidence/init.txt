@@ -5,6 +5,7 @@
   sysplex        ZLABPLEX: SYSA + SYSB, CF01 + CF02
   SMP/E          job SMPINST JOB00003 RC=0000: HZCL300 level 3.0.0
   deploy         DEPLOYED bundle 933a75f0a9ea to DEV
-  TLS            created C:\Users\jamie\AppData\Local\Temp\zlab-evidence-9d14rs9d\zcee\deploy\tls\server.crt (valid 365 days) and server.key
+  TLS            created C:\Users\jamie\AppData\Local\Temp\zlab-evidence-tv19v5d2\zcee\deploy\tls\server.crt (valid 365 days) and server.key
+  z/OS           SYS1.PARMLIB (IEASYS00, PROG00, SMFPRM00 ...), IPL done, APF + LNKLST built, SMF on
 
-zlab system ready in 0.2s. Next: python -m zlab demo
+zlab system ready in 0.3s. Next: python -m zlab demo

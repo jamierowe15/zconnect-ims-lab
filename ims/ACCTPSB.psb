@@ -1,0 +1,12 @@
+*---------------------------------------------------------------------*
+* ACCTPSB - update view used by the CICS transfer program and the     *
+*           interest batch (BMP).  PROCOPT=A = get, insert, replace,  *
+*           delete.                                                   *
+*---------------------------------------------------------------------*
+         PCB   TYPE=TP,MODIFY=YES
+         PCB   TYPE=DB,DBDNAME=CUSTDB,PROCOPT=A,KEYLEN=24
+         SENSEG NAME=CUSTOMER,PARENT=0
+         SENSEG NAME=ACCOUNT,PARENT=CUSTOMER
+         SENSEG NAME=TXN,PARENT=ACCOUNT
+         PSBGEN LANG=COBOL,PSBNAME=ACCTPSB
+         END

@@ -276,6 +276,13 @@ DRILLS = {
 }
 
 
+try:                                   # Day 6 adds drills 9-11 (performance, APF/PARMLIB, CPU/WLM)
+    from .perf import DRILLS6
+    DRILLS.update(DRILLS6)
+except ImportError:
+    pass
+
+
 def tcpip_netstat():
     rows = ["EZZ2350I MVS TCP/IP NETSTAT CS     TCPIP NAME: TCPIP",
             "EZZ2585I USER ID  CONN     LOCAL SOCKET           STATE      PID"]

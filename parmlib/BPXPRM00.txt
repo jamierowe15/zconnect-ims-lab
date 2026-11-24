@@ -1,0 +1,9 @@
+/* BPXPRM00: z/OS UNIX. Liberty (and so z/OS Connect) runs in z/OS    */
+/* UNIX, so these limits cap the server's processes and threads.      */
+MAXPROCSYS(900)
+MAXPROCUSER(100)
+MAXTHREADS(5000)
+MAXTHREADTASKS(5000)
+MAXFILEPROC(64000)
+FILESYSTYPE TYPE(ZFS) ENTRYPOINT(IOEFSCM)
+ROOT FILESYSTEM('OMVS.ZLAB.ROOT') TYPE(ZFS) MODE(RDWR)

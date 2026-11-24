@@ -14,6 +14,10 @@ VS Code with Zowe, and challenges that earn digital badges (good resume material
 | `python -m zlab smpe "..."` | a GIMSMP batch job, or the SMP/E ISPF dialogs |
 | `python -m zlab omegamon` | OMEGAMON enhanced 3270 UI or the Tivoli Enterprise Portal |
 | `python -m zlab sysplex "D XCF,STR"` | the same command on the MVS console (SDSF `/D XCF,STR`) |
+| `python -m zlab zos "D A,L"`, `"D PROG,APF"`, `"D SMF"` | the same commands on the console (SDSF `/D A,L`) |
+| `python -m zlab zos parmlib show PROG00` | ISPF browse of `SYS1.PARMLIB(PROG00)` (read-only for most people, rightly) |
+| `python -m zlab perf report` | RMF Workload Activity report (post-processor `ERBRMFPP`) or RMF Monitor III |
+| `python -m zlab smf dump 123` | SMF dump program `IFASMFDP` / `IFASMFDL`, then a reporting tool |
 
 Things that are real and transferable: JCL, IDCAMS, return codes and ABEND
 codes, RACF command syntax and rules, DL/I calls and status codes, COBOL

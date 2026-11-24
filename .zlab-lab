@@ -1,4 +1,4 @@
-day=0
+day=1
 # zconnect-ims-lab marker: the highest lab day written into this repo.
 # scripts/check_requirements.py checks requirements up to this day.
 lab_version=1.0.0

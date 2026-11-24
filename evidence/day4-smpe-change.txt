@@ -1,16 +1,16 @@
 # Day 4: SMP/E maintenance, change control, promotion
-# generated 2026-11-23 23:52:09 on Windows Python 3.15.2; COBOL: Python twins (GnuCOBOL not installed)
+# generated 2026-11-24 02:07:31 on Windows Python 3.15.2; COBOL: Python twins (GnuCOBOL not installed)
 # (evidence runs use ports 29080/29443 so they never clash with a lab server you have running)
 
 $ python -m zlab zcee start
-CWWKF0011I ZCSRV1 ready on http://127.0.0.1:29080 (pid 30648)
+CWWKF0011I ZCSRV1 ready on http://127.0.0.1:29080 (pid 25824)
 [rc=0]
 
 $ python -m zlab jcl submit jcl/SMPPTF.jcl
 $HASP373 SMPPTF STARTED - JOB00004
 IEF142I SMPPTF SMPE - STEP WAS EXECUTED - COND CODE 0004
 --- SMPE.SMPOUT ---
-GIM58900I SMP/E (LAB) - 2026-11-23 23:52:09
+GIM58900I SMP/E (LAB) - 2026-11-24 02:07:32
    SET BOUNDARY(GLOBAL).
 GIM20702I SET BOUNDARY(GLOBAL) PROCESSING COMPLETE
 GIM20200I SET PROCESSING COMPLETE. THE HIGHEST RETURN CODE WAS 00.
@@ -53,7 +53,7 @@ $ python -m zlab zcee call GET /zosConnect/info
 HTTP 200
 {
   "server": "ZCSRV1",
-  "started": "2026-11-23 23:52:09",
+  "started": "2026-11-24 02:07:31",
   "runningLevel": {
     "product": "z/OS Connect (lab)",
     "fmid": "HZCL300",
@@ -67,7 +67,8 @@ HTTP 200
     "level": "UI90003"
   },
   "restartNeeded": true,
-  "config": "C:\\Users\\jamie\\AppData\\Local\\Temp\\zlab-evidence-9d14rs9d\\zcee\\deploy\\server.xml",
+  "safAvailable": true,
+  "config": "C:\\Users\\jamie\\AppData\\Local\\Temp\\zlab-evidence-tv19v5d2\\zcee\\deploy\\server.xml",
   "features": [
     "zosconnect:zosConnect-2.0",
     "zosconnect:zosConnectCommands-1.0",
@@ -78,11 +79,11 @@ HTTP 200
 [rc=0]
 
 $ python -m zlab zcee stop
-CWWKE0036I ZCSRV1 (pid 30648) stopped
+CWWKE0036I ZCSRV1 (pid 25824) stopped
 [rc=0]
 
 $ python -m zlab zcee start
-CWWKF0011I ZCSRV1 ready on http://127.0.0.1:29080 (pid 36284)
+CWWKF0011I ZCSRV1 ready on http://127.0.0.1:29080 (pid 35244)
 [rc=0]
 
 ## after the PTF and restart: not found is now 404
@@ -125,9 +126,9 @@ DEPLOYED bundle 933a75f0a9ea to PROD
 
 $ python -m zlab deploy status
 ENV   BUNDLE        LAST DEPLOY
-DEV   933a75f0a9ea  2026-11-23 23:52:08
-QAT   933a75f0a9ea  2026-11-23 23:52:10
-PROD  933a75f0a9ea  2026-11-23 23:52:10  change/CHG0001-zcee-ptf-ui90003.md
+DEV   933a75f0a9ea  2026-11-24 02:07:31
+QAT   933a75f0a9ea  2026-11-24 02:07:32
+PROD  933a75f0a9ea  2026-11-24 02:07:32  change/CHG0001-zcee-ptf-ui90003.md
 repo  933a75f0a9ea  (source in zosconnect/)
 [rc=0]
 
@@ -135,7 +136,7 @@ $ python -m zlab jcl submit jcl/SMPACC.jcl
 $HASP373 SMPACC STARTED - JOB00005
 IEF142I SMPACC SMPE - STEP WAS EXECUTED - COND CODE 0000
 --- SMPE.SMPOUT ---
-GIM58900I SMP/E (LAB) - 2026-11-23 23:52:10
+GIM58900I SMP/E (LAB) - 2026-11-24 02:07:32
    SET BOUNDARY(GLOBAL).
 GIM20702I SET BOUNDARY(GLOBAL) PROCESSING COMPLETE
 GIM20200I SET PROCESSING COMPLETE. THE HIGHEST RETURN CODE WAS 00.
@@ -156,6 +157,6 @@ $HASP395 SMPACC ENDED - RC=0000
 [rc=0]
 
 $ python -m zlab zcee stop
-CWWKE0036I ZCSRV1 (pid 36284) stopped
+CWWKE0036I ZCSRV1 (pid 35244) stopped
 [rc=0]
 

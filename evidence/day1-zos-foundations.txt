@@ -1,5 +1,5 @@
 # Day 1: data sets, JCL, RACF, ABENDs, Assembler
-# generated 2026-11-23 23:52:07 on Windows Python 3.15.2; COBOL: Python twins (GnuCOBOL not installed)
+# generated 2026-11-24 02:07:30 on Windows Python 3.15.2; COBOL: Python twins (GnuCOBOL not installed)
 # (evidence runs use ports 29080/29443 so they never clash with a lab server you have running)
 
 $ python -m zlab jcl submit jcl/ALLOCDS.jcl
@@ -47,6 +47,9 @@ ZLAB.DAY1.CUSTLIST                           PS FB    80 WORK01
 ZLAB.DAY1.SORTED                             PS FB    80 WORK01
 ZLAB.JCL.CNTL                                PO FB    80 ZLAB01
 ZLAB.LOADLIB                                 PO U      0 ZLAB01
+ZLAB.SBAQLIB                                 PO U      0 ZRES01
+ZLAB.SDFSRESL                                PO U      0 ZRES01
+ZLAB.SDSNLOAD                                PO U      0 ZRES01
 [rc=0]
 
 $ python -m zlab racf "LISTUSER APIUSER"

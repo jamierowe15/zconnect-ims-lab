@@ -1,14 +1,14 @@
 # Day 5: Omegamon, System Automation, Sysplex, on-call drills (automated run)
-# generated 2026-11-23 23:52:10 on Windows Python 3.15.2; COBOL: Python twins (GnuCOBOL not installed)
+# generated 2026-11-24 02:07:33 on Windows Python 3.15.2; COBOL: Python twins (GnuCOBOL not installed)
 # (evidence runs use ports 29080/29443 so they never clash with a lab server you have running)
 
 $ python -m zlab zcee start
-CWWKF0011I ZCSRV1 ready on http://127.0.0.1:29080 (pid 35332)
+CWWKF0011I ZCSRV1 ready on http://127.0.0.1:29080 (pid 35912)
 [rc=0]
 
 $ python -m zlab omegamon
 ==========================================================================
- OMEGAMON (lab)   2026-11-23 23:52:11   SYSPLEX ZLABPLEX
+ OMEGAMON (lab)   2026-11-24 02:07:33   SYSPLEX ZLABPLEX
 ==========================================================================
  z/OS Connect ZCSRV1  UP    level 3.0.0    req(5m)    0  err   0.0%  avg     0.0ms
  IMS IMSA             UP    regions 2  stopped trans 0  max queue 0  stopped DBs 0
@@ -16,6 +16,7 @@ $ python -m zlab omegamon
  MQ QM01              UP    max % full   0  put-inhibited 0  BOQ 0  DLQ 0
  Sysplex              systems down 0  lost CF structures 0
  SMP/E                applied PTFs in error 0     SA broken resources 0
+ WLM ONLINE_API       performance index 0.0 (over 1 = goal missed)
 --------------------------------------------------------------------------
  No situations true. All quiet.
 [rc=0]
@@ -49,14 +50,15 @@ Runbook: runbooks/RB02-api-errors.md
 
 $ python -m zlab omegamon
 ==========================================================================
- OMEGAMON (lab)   2026-11-23 23:52:11   SYSPLEX ZLABPLEX
+ OMEGAMON (lab)   2026-11-24 02:07:34   SYSPLEX ZLABPLEX
 ==========================================================================
- z/OS Connect ZCSRV1  UP    level 3.0.0    req(5m)    1  err   0.0%  avg     3.1ms
+ z/OS Connect ZCSRV1  UP    level 3.0.0    req(5m)    1  err   0.0%  avg     2.0ms
  IMS IMSA             UP    regions 2  stopped trans 0  max queue 0  stopped DBs 0
  CICS CICSA           UP    disabled programs 0  DBCTL ACQUIRED
  MQ QM01              UP    max % full   0  put-inhibited 0  BOQ 0  DLQ 0
  Sysplex              systems down 0  lost CF structures 0
  SMP/E                applied PTFs in error 0     SA broken resources 0
+ WLM ONLINE_API       performance index 0.0 (over 1 = goal missed)
 --------------------------------------------------------------------------
  No situations true. All quiet.
 [rc=0]
@@ -84,14 +86,15 @@ Runbook: runbooks/RB03-ims-tran-stopped.md
 
 $ python -m zlab omegamon
 ==========================================================================
- OMEGAMON (lab)   2026-11-23 23:52:12   SYSPLEX ZLABPLEX
+ OMEGAMON (lab)   2026-11-24 02:07:34   SYSPLEX ZLABPLEX
 ==========================================================================
- z/OS Connect ZCSRV1  UP    level 3.0.0    req(5m)    5  err  20.0%  avg     5.8ms
+ z/OS Connect ZCSRV1  UP    level 3.0.0    req(5m)    5  err  20.0%  avg     6.1ms
  IMS IMSA             UP    regions 2  stopped trans 1  max queue 1  stopped DBs 0
  CICS CICSA           UP    disabled programs 0  DBCTL ACQUIRED
  MQ QM01              UP    max % full   0  put-inhibited 0  BOQ 0  DLQ 0
  Sysplex              systems down 0  lost CF structures 0
  SMP/E                applied PTFs in error 0     SA broken resources 0
+ WLM ONLINE_API       performance index 0.04 (over 1 = goal missed)
 --------------------------------------------------------------------------
  [CRITICAL] IMS_Tran_Stopped         observed=1      -> runbooks/RB03-ims-tran-stopped.md
  [WARNING ] ZCON_Error_Rate_High     observed=20.0   -> runbooks/RB02-api-errors.md
@@ -120,14 +123,15 @@ Runbook: runbooks/RB04-cics-program.md
 
 $ python -m zlab omegamon
 ==========================================================================
- OMEGAMON (lab)   2026-11-23 23:52:13   SYSPLEX ZLABPLEX
+ OMEGAMON (lab)   2026-11-24 02:07:35   SYSPLEX ZLABPLEX
 ==========================================================================
- z/OS Connect ZCSRV1  UP    level 3.0.0    req(5m)   10  err  30.0%  avg     6.0ms
+ z/OS Connect ZCSRV1  UP    level 3.0.0    req(5m)   10  err  30.0%  avg     6.3ms
  IMS IMSA             UP    regions 2  stopped trans 0  max queue 0  stopped DBs 0
  CICS CICSA           UP    disabled programs 1  DBCTL ACQUIRED
  MQ QM01              UP    max % full   0  put-inhibited 0  BOQ 0  DLQ 0
  Sysplex              systems down 0  lost CF structures 0
  SMP/E                applied PTFs in error 0     SA broken resources 0
+ WLM ONLINE_API       performance index 0.04 (over 1 = goal missed)
 --------------------------------------------------------------------------
  [CRITICAL] CICS_Program_Disabled    observed=1      -> runbooks/RB04-cics-program.md
  [WARNING ] ZCON_Error_Rate_High     observed=30.0   -> runbooks/RB02-api-errors.md
@@ -156,14 +160,15 @@ Runbook: runbooks/RB01-zcee-down.md
 
 $ python -m zlab omegamon
 ==========================================================================
- OMEGAMON (lab)   2026-11-23 23:52:14   SYSPLEX ZLABPLEX
+ OMEGAMON (lab)   2026-11-24 02:07:36   SYSPLEX ZLABPLEX
 ==========================================================================
- z/OS Connect ZCSRV1  DOWN  level 3.0.0    req(5m)   13  err  30.8%  avg     6.1ms
+ z/OS Connect ZCSRV1  DOWN  level 3.0.0    req(5m)   13  err  30.8%  avg     6.3ms
  IMS IMSA             UP    regions 2  stopped trans 0  max queue 0  stopped DBs 0
  CICS CICSA           UP    disabled programs 0  DBCTL ACQUIRED
  MQ QM01              UP    max % full   2  put-inhibited 0  BOQ 0  DLQ 0
  Sysplex              systems down 0  lost CF structures 0
  SMP/E                applied PTFs in error 0     SA broken resources 0
+ WLM ONLINE_API       performance index 0.05 (over 1 = goal missed)
 --------------------------------------------------------------------------
  [CRITICAL] ZCON_Server_Down         observed=False  -> runbooks/RB01-zcee-down.md
  [WARNING ] ZCON_Error_Rate_High     observed=30.8   -> runbooks/RB02-api-errors.md
@@ -192,27 +197,29 @@ Runbook: runbooks/RB06-smpe-maintenance.md
 
 $ python -m zlab omegamon
 ==========================================================================
- OMEGAMON (lab)   2026-11-23 23:52:21   SYSPLEX ZLABPLEX
+ OMEGAMON (lab)   2026-11-24 02:07:43   SYSPLEX ZLABPLEX
 ==========================================================================
- z/OS Connect ZCSRV1  UP    level 3.0.4    req(5m)    3  err   0.0%  avg  1523.2ms
+ z/OS Connect ZCSRV1  UP    level 3.0.4    req(5m)    3  err   0.0%  avg  1522.0ms
  IMS IMSA             UP    regions 2  stopped trans 0  max queue 0  stopped DBs 0
  CICS CICSA           UP    disabled programs 0  DBCTL ACQUIRED
  MQ QM01              UP    max % full   2  put-inhibited 0  BOQ 0  DLQ 0
  Sysplex              systems down 0  lost CF structures 0
  SMP/E                applied PTFs in error 0     SA broken resources 0
+ WLM ONLINE_API       performance index 5.07 (over 1 = goal missed)
 --------------------------------------------------------------------------
- [WARNING ] ZCON_Response_Slow       observed=1523.2 -> runbooks/RB05-slow-response.md
+ [WARNING ] ZCON_Response_Slow       observed=1522.0 -> runbooks/RB05-slow-response.md
+ [WARNING ] WLM_OnlineAPI_Goal_Missed observed=5.07   -> runbooks/RB10-performance.md
 [rc=1]
 
 $ python -m zlab drill check 5
 Drill 5 (Everything is slow after last night's PTFs): NOT FIXED YET
-  UI90004 applied=True, ERROR HOLDDATA received=False, server up=True, test call HTTP 200 in 1531 ms
+  UI90004 applied=True, ERROR HOLDDATA received=False, server up=True, test call HTTP 200 in 1540 ms
   time 0.0 min, hints used 0
 [rc=0]
 
 $ python -m zlab drill check 5
 Drill 5 (Everything is slow after last night's PTFs): RESOLVED
-  UI90004 applied=False, ERROR HOLDDATA received=True, server up=True, test call HTTP 200 in 17 ms
+  UI90004 applied=False, ERROR HOLDDATA received=True, server up=True, test call HTTP 200 in 19 ms
   time 0.0 min, hints used 0
 [rc=0]
 
@@ -227,17 +234,19 @@ Runbook: runbooks/RB07-mq-queue-full.md
 
 $ python -m zlab omegamon
 ==========================================================================
- OMEGAMON (lab)   2026-11-23 23:52:24   SYSPLEX ZLABPLEX
+ OMEGAMON (lab)   2026-11-24 02:07:47   SYSPLEX ZLABPLEX
 ==========================================================================
- z/OS Connect ZCSRV1  UP    level 3.0.3    req(5m)    2  err   0.0%  avg    15.8ms
+ z/OS Connect ZCSRV1  UP    level 3.0.3    req(5m)    2  err   0.0%  avg    13.6ms
  IMS IMSA             UP    regions 2  stopped trans 0  max queue 0  stopped DBs 0
  CICS CICSA           UP    disabled programs 0  DBCTL ACQUIRED
  MQ QM01              UP    max % full  94  put-inhibited 1  BOQ 0  DLQ 0
  Sysplex              systems down 0  lost CF structures 0
  SMP/E                applied PTFs in error 0     SA broken resources 0
+ WLM ONLINE_API       performance index 5.07 (over 1 = goal missed)
 --------------------------------------------------------------------------
  [WARNING ] MQ_Queue_Near_Full       observed=94     -> runbooks/RB07-mq-queue-full.md
  [WARNING ] MQ_Put_Inhibited         observed=1      -> runbooks/RB07-mq-queue-full.md
+ [WARNING ] WLM_OnlineAPI_Goal_Missed observed=5.07   -> runbooks/RB10-performance.md
 [rc=1]
 
 $ python -m zlab drill check 6
@@ -263,17 +272,19 @@ Runbook: runbooks/RB08-sysplex.md
 
 $ python -m zlab omegamon
 ==========================================================================
- OMEGAMON (lab)   2026-11-23 23:52:25   SYSPLEX ZLABPLEX
+ OMEGAMON (lab)   2026-11-24 02:07:47   SYSPLEX ZLABPLEX
 ==========================================================================
- z/OS Connect ZCSRV1  UP    level 3.0.3    req(5m)    3  err   0.0%  avg    11.5ms
+ z/OS Connect ZCSRV1  UP    level 3.0.3    req(5m)    3  err   0.0%  avg     9.6ms
  IMS IMSA             UP    regions 2  stopped trans 0  max queue 0  stopped DBs 0
  CICS CICSA           UP    disabled programs 0  DBCTL ACQUIRED
  MQ QM01              UP    max % full   0  put-inhibited 0  BOQ 0  DLQ 0
  Sysplex              systems down 1  lost CF structures 2
  SMP/E                applied PTFs in error 0     SA broken resources 0
+ WLM ONLINE_API       performance index 5.07 (over 1 = goal missed)
 --------------------------------------------------------------------------
  [CRITICAL] Sysplex_System_Down      observed=1      -> runbooks/RB08-sysplex.md
  [CRITICAL] Sysplex_Structure_Lost   observed=2      -> runbooks/RB08-sysplex.md
+ [WARNING ] WLM_OnlineAPI_Goal_Missed observed=5.07   -> runbooks/RB10-performance.md
 [rc=2]
 
 $ python -m zlab drill check 7
@@ -299,17 +310,19 @@ Runbook: runbooks/RB09-sa-broken.md
 
 $ python -m zlab omegamon
 ==========================================================================
- OMEGAMON (lab)   2026-11-23 23:52:27   SYSPLEX ZLABPLEX
+ OMEGAMON (lab)   2026-11-24 02:07:49   SYSPLEX ZLABPLEX
 ==========================================================================
- z/OS Connect ZCSRV1  DOWN  level 3.0.3    req(5m)    4  err   0.0%  avg     9.1ms
+ z/OS Connect ZCSRV1  DOWN  level 3.0.3    req(5m)    4  err   0.0%  avg     7.6ms
  IMS IMSA             UP    regions 2  stopped trans 0  max queue 0  stopped DBs 0
  CICS CICSA           UP    disabled programs 0  DBCTL ACQUIRED
  MQ QM01              UP    max % full   0  put-inhibited 0  BOQ 0  DLQ 0
  Sysplex              systems down 0  lost CF structures 0
  SMP/E                applied PTFs in error 0     SA broken resources 1
+ WLM ONLINE_API       performance index 5.07 (over 1 = goal missed)
 --------------------------------------------------------------------------
  [CRITICAL] ZCON_Server_Down         observed=False  -> runbooks/RB01-zcee-down.md
  [CRITICAL] SA_Resource_Broken       observed=1      -> runbooks/RB09-sa-broken.md
+ [WARNING ] WLM_OnlineAPI_Goal_Missed observed=5.07   -> runbooks/RB10-performance.md
 [rc=2]
 
 $ python -m zlab drill check 8
@@ -326,19 +339,20 @@ Drill 8 (System Automation says ZCEE is BROKEN): RESOLVED
 
 $ python -m zlab omegamon
 ==========================================================================
- OMEGAMON (lab)   2026-11-23 23:52:28   SYSPLEX ZLABPLEX
+ OMEGAMON (lab)   2026-11-24 02:07:49   SYSPLEX ZLABPLEX
 ==========================================================================
- z/OS Connect ZCSRV1  UP    level 3.0.3    req(5m)    1  err   0.0%  avg    13.5ms
+ z/OS Connect ZCSRV1  UP    level 3.0.3    req(5m)    1  err   0.0%  avg    12.2ms
  IMS IMSA             UP    regions 2  stopped trans 0  max queue 0  stopped DBs 0
  CICS CICSA           UP    disabled programs 0  DBCTL ACQUIRED
  MQ QM01              UP    max % full   0  put-inhibited 0  BOQ 0  DLQ 0
  Sysplex              systems down 0  lost CF structures 0
  SMP/E                applied PTFs in error 0     SA broken resources 0
+ WLM ONLINE_API       performance index 5.07 (over 1 = goal missed)
 --------------------------------------------------------------------------
- No situations true. All quiet.
-[rc=0]
+ [WARNING ] WLM_OnlineAPI_Goal_Missed observed=5.07   -> runbooks/RB10-performance.md
+[rc=1]
 
 $ python -m zlab zcee stop
-CWWKE0036I ZCSRV1 (pid 25628) stopped
+CWWKE0036I ZCSRV1 (pid 18256) stopped
 [rc=0]
 

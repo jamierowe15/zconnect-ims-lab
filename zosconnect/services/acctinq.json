@@ -1,0 +1,15 @@
+{
+  "comment": "Service archive (.sar) for IMS transaction ACCTINQ, as JSON. Built from copybooks INQREQ/INQRSP.",
+  "name": "acctinq",
+  "provider": "IMS",
+  "connection": "IMSA",
+  "transaction": "ACCTINQ",
+  "requestCopybook": "INQREQ",
+  "responseCopybook": "INQRSP",
+  "requestDefaults": {"inqTrancode": "ACCTINQ"},
+  "returnCodeField": "rspReturnCode",
+  "messageField": "rspMessage",
+  "responseFields": {"accountNumber": "rspAcctNo", "type": "rspAcctType", "balance": "rspBalance",
+                      "status": "rspStatus", "message": "rspMessage"},
+  "errorMapping": {"0": 200, "4": 404, "8": 409, "12": 400}
+}

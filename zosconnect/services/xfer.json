@@ -1,0 +1,16 @@
+{
+  "comment": "Service archive for CICS program ACCTUPD. The COMMAREA layout is copybook XFERCA (in and out).",
+  "name": "xfer",
+  "provider": "CICS",
+  "connection": "CICSA",
+  "program": "ACCTUPD",
+  "requestCopybook": "XFERCA",
+  "responseCopybook": "XFERCA",
+  "requestDefaults": {"xfFromBal": 0, "xfFromStatus": "", "xfToBal": 0, "xfToStatus": "", "xfReturnCode": 0,
+                       "xfMessage": "", "xfNewFromBal": 0, "xfNewToBal": 0},
+  "returnCodeField": "xfReturnCode",
+  "messageField": "xfMessage",
+  "responseFields": {"fromAccount": "xfFromAcct", "toAccount": "xfToAcct", "amount": "xfAmount",
+                      "newFromBalance": "xfNewFromBal", "newToBalance": "xfNewToBal", "message": "xfMessage"},
+  "errorMapping": {"0": 201, "4": 404, "8": 409, "12": 400}
+}

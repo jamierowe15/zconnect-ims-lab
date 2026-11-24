@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  z/OS Connect server ZCSRV1 (lab).
+  Real z/OS Connect runs on WebSphere Liberty and is configured with a
+  server.xml like this one. The lab gateway reads the same kinds of settings:
+  ports, TLS key store, security (SAF/RACF), connections to IMS and CICS, and
+  where the service and API definitions live.
+-->
+<server description="z/OS Connect (lab) server ZCSRV1">
+
+  <featureManager>
+    <feature>zosconnect:zosConnect-2.0</feature>
+    <feature>zosconnect:zosConnectCommands-1.0</feature>
+    <feature>appSecurity-2.0</feature>
+    <feature>zosSecurity-1.0</feature>
+  </featureManager>
+
+  <!-- 127.0.0.1 keeps the lab private to your PC. -->
+  <httpEndpoint id="defaultHttpEndpoint" host="127.0.0.1" httpPort="9080" httpsPort="9443"/>
+
+  <!-- TLS: created by 'python -m zlab tls gen' (needs openssl, which Git Bash includes). -->
+  <keyStore id="defaultKeyStore" certFile="tls/server.crt" keyFile="tls/server.key"/>
+
+  <!-- Every caller must authenticate; RACF checks the password and the EJBROLE
+       profile BBGZDFLT.zos.connect.access.roles.zosConnectAccess (READ).
+       Group ZCINVOKE may call APIs; group ZCADMIN may also stop/start them. -->
+  <zosconnect_zosConnectManager requireAuth="true" requireSecure="false"
+      globalAdminGroup="ZCADMIN" globalInvokeGroup="ZCINVOKE"/>
+  <safRegistry id="saf" realm="ZLABPLEX"/>
+  <safAuthorization id="saf" racRouteLog="ASIS" profilePrefix="BBGZDFLT"/>
+
+  <!-- Back-end connections (service providers). -->
+  <zosconnect_imsConnection id="IMSA" imsDatastoreName="IMSA" timeoutMs="5000"/>
+  <zosconnect_cicsIpicConnection id="CICSA" host="localhost" port="1491"/>
+
+  <!-- Where the service archives (.sar) and API archives (.aar) are deployed. -->
+  <zosconnect_services location="services"/>
+  <zosconnect_apis location="apis"/>
+
+  <!-- API requester: lets mainframe programs call an outside REST API. -->
+  <zosconnect_apiRequester id="fxrates" url="http://127.0.0.1:9180/rates" timeoutMs="3000"/>
+</server>

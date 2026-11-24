@@ -1,0 +1,12 @@
+{
+  "comment": "Service for IMS transaction CUSTLST (Python lab program); it already returns JSON.",
+  "name": "custlst",
+  "provider": "IMS",
+  "connection": "IMSA",
+  "transaction": "CUSTLST",
+  "requestTemplate": "CUSTLST {inqCustNo}",
+  "responseFormat": "json",
+  "returnCodeField": "returnCode",
+  "messageField": "message",
+  "errorMapping": {"0": 200, "4": 404}
+}

@@ -1,0 +1,14 @@
+{
+  "comment": "CICS system definition (CSD) for region CICSA. Real CSDs are maintained with DFHCSDUP or CEDA; this is the same information as JSON.",
+  "applid": "CICSA",
+  "programs": {
+    "ACCTUPD": {"language": "COBOL", "group": "BANKGRP", "length": 18432, "description": "Transfer between two accounts"}
+  },
+  "transactions": {
+    "XFER": {"program": "ACCTUPD", "group": "BANKGRP"}
+  },
+  "connections": {
+    "IMSA": {"type": "DBCTL", "description": "CICS to IMS database control"},
+    "ZCON": {"type": "IPIC", "description": "IPIC connection used by z/OS Connect", "port": 1491}
+  }
+}

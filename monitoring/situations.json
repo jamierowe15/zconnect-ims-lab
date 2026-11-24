@@ -1,0 +1,21 @@
+{
+  "comment": "Omegamon-style situations: a condition on a monitored attribute, a severity, and the runbook to follow when it fires.",
+  "situations": [
+    {"name": "ZCON_Server_Down",       "attribute": "zcee.up",              "op": "==", "value": false, "severity": "CRITICAL", "runbook": "runbooks/RB01-zcee-down.md"},
+    {"name": "ZCON_Error_Rate_High",   "attribute": "zcee.error_rate_pct",  "op": ">",  "value": 5,     "severity": "WARNING",  "runbook": "runbooks/RB02-api-errors.md"},
+    {"name": "ZCON_Response_Slow",     "attribute": "zcee.avg_ms_recent",   "op": ">",  "value": 1000,  "severity": "WARNING",  "runbook": "runbooks/RB05-slow-response.md"},
+    {"name": "ZCON_Restart_Pending",   "attribute": "zcee.restart_needed",  "op": "==", "value": true,  "severity": "INFO",     "runbook": "runbooks/RB06-smpe-maintenance.md"},
+    {"name": "IMS_Not_Active",         "attribute": "ims.active",           "op": "==", "value": false, "severity": "CRITICAL", "runbook": "runbooks/RB03-ims-tran-stopped.md"},
+    {"name": "IMS_Tran_Stopped",       "attribute": "ims.stopped_trans",    "op": ">",  "value": 0,     "severity": "CRITICAL", "runbook": "runbooks/RB03-ims-tran-stopped.md"},
+    {"name": "IMS_Queue_Depth_High",   "attribute": "ims.max_queue",        "op": ">",  "value": 2,     "severity": "WARNING",  "runbook": "runbooks/RB03-ims-tran-stopped.md"},
+    {"name": "IMS_DB_Stopped",         "attribute": "ims.stopped_dbs",      "op": ">",  "value": 0,     "severity": "CRITICAL", "runbook": "runbooks/RB03-ims-tran-stopped.md"},
+    {"name": "CICS_Program_Disabled",  "attribute": "cics.disabled_progs",  "op": ">",  "value": 0,     "severity": "CRITICAL", "runbook": "runbooks/RB04-cics-program.md"},
+    {"name": "MQ_Queue_Near_Full",     "attribute": "mq.max_pct_full",      "op": ">",  "value": 80,    "severity": "WARNING",  "runbook": "runbooks/RB07-mq-queue-full.md"},
+    {"name": "MQ_Put_Inhibited",       "attribute": "mq.put_inhibited",     "op": ">",  "value": 0,     "severity": "WARNING",  "runbook": "runbooks/RB07-mq-queue-full.md"},
+    {"name": "MQ_Backout_Queue_Msgs",  "attribute": "mq.boq_depth",         "op": ">",  "value": 0,     "severity": "WARNING",  "runbook": "runbooks/RB07-mq-queue-full.md"},
+    {"name": "Sysplex_System_Down",    "attribute": "sysplex.inactive",     "op": ">",  "value": 0,     "severity": "CRITICAL", "runbook": "runbooks/RB08-sysplex.md"},
+    {"name": "Sysplex_Structure_Lost", "attribute": "sysplex.lost_structs", "op": ">",  "value": 0,     "severity": "CRITICAL", "runbook": "runbooks/RB08-sysplex.md"},
+    {"name": "SMPE_PE_PTF_Applied",    "attribute": "smpe.err_sysmods",     "op": ">",  "value": 0,     "severity": "WARNING",  "runbook": "runbooks/RB06-smpe-maintenance.md"},
+    {"name": "SA_Resource_Broken",     "attribute": "sa.broken",            "op": ">",  "value": 0,     "severity": "CRITICAL", "runbook": "runbooks/RB09-sa-broken.md"}
+  ]
+}

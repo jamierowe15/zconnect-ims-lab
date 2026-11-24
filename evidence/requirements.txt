@@ -1,0 +1,25 @@
+Requirement coverage check (days 1-5)
+  R01 day 1  OK        z/OS fundamentals: data sets, catalog, JCL, JES job flow, return codes
+  R02 day 1  OK        Security: RACF / SAF users, groups, EJBROLE and data set profiles for z/OS Connect
+  R03 day 1  OK        Asset: Assembler (read and run HLASM, packed decimal, S0C7)
+  R04 day 1  OK        Troubleshooting: ABEND codes, SYSLOG, job output
+  R05 day 2  OK        IMS DB: DBD, PSB/PCB, PROCOPT, DL/I calls and status codes
+  R06 day 2  OK        IMS TM: transactions, MPP regions, queues, operator commands, abend handling
+  R07 day 2  OK        Asset: COBOL (online + batch programs, copybooks, compile JCL)
+  R08 day 2  OK        Asset: DB2 (SQL, SQLCODEs)
+  R09 day 3  OK        Configure z/OS Connect: server.xml, services, APIs (OpenAPI), JSON-to-copybook mapping
+  R10 day 3  OK        z/OS Connect security: authentication, EJBROLE authorization, admin vs invoke, TLS
+  R11 day 3  OK        Asset: CICS (CSD, LINK + COMMAREA, CEMT, unit of work)
+  R12 day 3  OK        Asset: MQ (queues, syncpoint, backout, BOQ, reason codes)
+  R13 day 3  OK        Asset: TCP/IP (ports, HTTP/HTTPS, API requester to outside services)
+  R14 day 3  OK        Support developers, engineers and business analysts
+  R15 day 4  OK        Install IBM software with SMP/E (RECEIVE, APPLY, ACCEPT)
+  R16 day 4  OK        Maintain: PTFs, requisites, HOLDDATA, APPLY CHECK, RESTORE, REPORT ERRSYSMODS
+  R17 day 4  OK        Test and deploy through environments with change management
+  R18 day 4  OK        Consult with architects on design
+  R19 day 5  OK        Monitoring with Omegamon: situations, alerts, runbooks
+  R20 day 5  OK        System Automation: policy, dependencies, restart limits
+  R21 day 5  OK        Asset: Parallel Sysplex (XCF, CF structures, distributor, failover)
+  R22 day 5  OK        24/7 on-call: diagnose and fix production problems
+  R23 day 5  OK        Self-starter: independent, documented, repeatable work
+All requirements for the built days are covered.

@@ -1,0 +1,63 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Banking API (lab)",
+    "version": "1.0.0",
+    "description": "REST API in front of IMS and CICS programs, served by the lab z/OS Connect server. x-zcon-* fields say which service each operation calls and how request fields map onto the copybook."
+  },
+  "servers": [{"url": "http://127.0.0.1:9080/banking/v1"}, {"url": "https://127.0.0.1:9443/banking/v1"}],
+  "components": {
+    "securitySchemes": {"basicAuth": {"type": "http", "scheme": "basic"}},
+    "schemas": {
+      "Account": {"type": "object", "properties": {
+        "accountNumber": {"type": "string", "example": "1000000001"},
+        "type": {"type": "string", "enum": ["SAV", "CHQ"]},
+        "balance": {"type": "number", "example": 12500.50},
+        "status": {"type": "string", "description": "A active, F frozen, C closed"},
+        "message": {"type": "string"}}},
+      "TransferRequest": {"type": "object", "required": ["fromAccount", "toAccount", "amount"], "properties": {
+        "fromAccount": {"type": "string", "pattern": "^[0-9]{10}$"},
+        "toAccount": {"type": "string", "pattern": "^[0-9]{10}$"},
+        "amount": {"type": "number", "minimum": 0.01}}},
+      "Error": {"type": "object", "properties": {"errorMessage": {"type": "string"}}}
+    }
+  },
+  "security": [{"basicAuth": []}],
+  "paths": {
+    "/accounts/{accountNumber}": {
+      "get": {
+        "summary": "Get one account (IMS transaction ACCTINQ)",
+        "operationId": "getAccount",
+        "parameters": [
+          {"name": "accountNumber", "in": "path", "required": true, "schema": {"type": "string"}},
+          {"name": "customerNumber", "in": "query", "required": true, "schema": {"type": "string"}}
+        ],
+        "x-zcon-service": "acctinq",
+        "x-zcon-request": {"inqAcctNo": "$path.accountNumber", "inqCustNo": "$query.customerNumber"},
+        "responses": {"200": {"description": "Found", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Account"}}}},
+                      "404": {"description": "Not found"}, "409": {"description": "Account closed"}}
+      }
+    },
+    "/customers/{customerNumber}/accounts": {
+      "get": {
+        "summary": "List a customer's accounts (IMS transaction CUSTLST: GU + GNP loop)",
+        "operationId": "listAccounts",
+        "parameters": [{"name": "customerNumber", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "x-zcon-service": "custlst",
+        "x-zcon-request": {"inqCustNo": "$path.customerNumber"},
+        "responses": {"200": {"description": "Accounts"}, "404": {"description": "No such customer"}}
+      }
+    },
+    "/transfers": {
+      "post": {
+        "summary": "Transfer money (CICS program ACCTUPD; IMS update + DB2 audit + MQ event)",
+        "operationId": "createTransfer",
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/TransferRequest"}}}},
+        "x-zcon-service": "xfer",
+        "x-zcon-request": {"xfFromAcct": "$body.fromAccount", "xfToAcct": "$body.toAccount", "xfAmount": "$body.amount"},
+        "responses": {"201": {"description": "Done"}, "400": {"description": "Invalid request"},
+                      "404": {"description": "Account not found"}, "409": {"description": "Insufficient funds or account not active"}}
+      }
+    }
+  }
+}

@@ -1,5 +1,5 @@
 .zos/
 __pycache__/
 *.pyc
+evidence/*.tmp
 zosconnect/tls/
-lab-ci-failure.log

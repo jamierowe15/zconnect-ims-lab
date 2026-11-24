@@ -1,0 +1,9 @@
+ PTF UI90002 resolves APAR PH90002: business errors returned by an IMS or
+ CICS program (return code 04/08/12 in the response copybook) were sent to
+ the client as HTTP 200. After this PTF they map to 404 / 409 / 400.
+++PTF(UI90002).
+++VER(Z038) FMID(HZCL300) PRE(UI90001) SUP(PH90002).
+++JAR(BAQVERS) DISTLIB(ABAQLIB) SYSLIB(SBAQLIB).
+{"product": "z/OS Connect (lab)", "fmid": "HZCL300", "version": "3.0.2", "level": "UI90002"}
+++MOD(BAQCONF) DISTLIB(ABAQLIB) SYSLIB(SBAQLIB).
+{"health_endpoint": true, "error_mapping_fix": true, "max_payload_kb": 64, "added_latency_ms": 0}

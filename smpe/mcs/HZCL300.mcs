@@ -1,0 +1,9 @@
+ Lab z/OS Connect 3.0 base FUNCTION. (Names HZCL300 / UI9000n / PH9000n are
+ invented for the lab; real IBM ones look the same: Hxxxxxx FMIDs, UIxxxxx
+ PTFs, PHxxxxx APARs.)
+++FUNCTION(HZCL300).
+++VER(Z038).
+++JAR(BAQVERS) DISTLIB(ABAQLIB) SYSLIB(SBAQLIB).
+{"product": "z/OS Connect (lab)", "fmid": "HZCL300", "version": "3.0.0", "level": "HZCL300"}
+++MOD(BAQCONF) DISTLIB(ABAQLIB) SYSLIB(SBAQLIB).
+{"health_endpoint": false, "error_mapping_fix": false, "max_payload_kb": 64, "added_latency_ms": 0}

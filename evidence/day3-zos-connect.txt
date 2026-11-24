@@ -1,0 +1,116 @@
+# Day 3: z/OS Connect, CICS, MQ, TCP/IP
+# generated 2026-11-23 23:52:08 on Windows Python 3.15.2; COBOL: Python twins (GnuCOBOL not installed)
+# (evidence runs use ports 29080/29443 so they never clash with a lab server you have running)
+
+$ python -m zlab zcee start
+CWWKF0011I ZCSRV1 ready on http://127.0.0.1:29080 (pid 24224)
+[rc=0]
+
+$ python -m zlab zcee call GET /banking/v1/accounts/1000000001?customerNumber=00000001 -v
+HTTP 200
+X-ZCON-System: SYSA
+Content-Type: application/json
+{
+  "accountNumber": "1000000001",
+  "type": "SAV",
+  "balance": 12500.5,
+  "status": "A",
+  "message": "OK"
+}
+[rc=0]
+
+$ python -m zlab zcee call GET /banking/v1/customers/00000001/accounts
+HTTP 200
+{
+  "returnCode": 0,
+  "message": "OK",
+  "customerName": "AMARA OKAFOR",
+  "city": "TORONTO",
+  "accounts": [
+    {
+      "acctNo": "1000000001",
+      "acctType": "SAV",
+      "acctBalance": 12500.5,
+      "acctStatus": "A",
+      "acctOpened": "2021-06-01"
+    },
+    {
+      "acctNo": "1000000002",
+      "acctType": "CHQ",
+      "acctBalance": 2310.0,
+      "acctStatus": "A",
+      "acctOpened": "2021-06-01"
+    }
+  ]
+}
+[rc=0]
+
+$ python -m zlab zcee call POST /banking/v1/transfers {"fromAccount":"1000000002","toAccount":"1000000001","amount":25}
+HTTP 200
+{
+  "fromAccount": "1000000002",
+  "toAccount": "1000000001",
+  "amount": 25.0,
+  "newFromBalance": 2285.0,
+  "newToBalance": 12525.5,
+  "message": "TRANSFER COMPLETE"
+}
+[rc=0]
+
+## business error at the base level: still HTTP 200 (APAR PH90002, fixed on Day 4)
+
+$ python -m zlab zcee call GET /banking/v1/accounts/1999999999?customerNumber=00000001
+HTTP 200
+{
+  "accountNumber": "1999999999",
+  "type": "",
+  "balance": 0.0,
+  "status": "",
+  "message": "ACCOUNT NOT FOUND"
+}
+[rc=0]
+
+$ python -m zlab zcee call GET /banking/v1/accounts/1000000001?customerNumber=00000001 --user NOROLE
+HTTP 403
+{
+  "errorMessage": "BAQR0403E user NOROLE has no READ access to EJBROLE BBGZDFLT.zos.connect.access.roles.zosConnectAccess"
+}
+[rc=4]
+
+$ python -m zlab zcee call GET /banking/v1/accounts/1000000001?customerNumber=00000001 --https
+HTTP 200
+{
+  "accountNumber": "1000000001",
+  "type": "SAV",
+  "balance": 12525.5,
+  "status": "A",
+  "message": "OK"
+}
+[rc=0]
+
+$ python -m zlab db2 "SELECT FROM_ACCT, TO_ACCT, AMOUNT, MESSAGE, API_USER FROM BANK.TRANSFER_AUDIT"
+FROM_ACCT   TO_ACCT     AMOUNT  MESSAGE            API_USER
+----------  ----------  ------  -----------------  --------
+1000000002  1000000001  25      TRANSFER COMPLETE  APIUSER 
+DSNE610I NUMBER OF ROWS DISPLAYED IS 1
+DSNE616I STATEMENT EXECUTION WAS SUCCESSFUL, SQLCODE IS 0
+[rc=0]
+
+$ python -m zlab mq "DISPLAY QLOCAL(BANK.*)"
+QUEUE(BANK.TRANSFER.EVENTS) CURDEPTH(1) MAXDEPTH(50) PUT(ENABLED) GET(ENABLED) BOQNAME(BANK.TRANSFER.EVENTS.BOQ) BOTHRESH(3)
+QUEUE(BANK.TRANSFER.EVENTS.BOQ) CURDEPTH(0) MAXDEPTH(1000) PUT(ENABLED) GET(ENABLED) BOQNAME() BOTHRESH(0)
+[rc=0]
+
+$ python -m zlab zcee apireq fxrates USD
+API requester fxrates -> HTTP 200
+{
+  "base": "CAD",
+  "currency": "USD",
+  "rate": 0.7125
+}
+[rc=0]
+
+$ python -m zlab zcee stop
+CWWKE0036I ZCSRV1 (pid 24224) stopped
+[rc=0]
+

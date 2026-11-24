@@ -1,0 +1,137 @@
+# Day 1: data sets, JCL, RACF, ABENDs, Assembler
+# generated 2026-11-23 23:52:07 on Windows Python 3.15.2; COBOL: Python twins (GnuCOBOL not installed)
+# (evidence runs use ports 29080/29443 so they never clash with a lab server you have running)
+
+$ python -m zlab jcl submit jcl/ALLOCDS.jcl
+$HASP373 ALLOCDS STARTED - JOB00004
+IEF142I ALLOCDS CLEANUP - STEP WAS EXECUTED - COND CODE 0000
+--- CLEANUP.SYSPRINT ---
+IDCAMS  DELETE ZLAB.DAY1.CUSTLIST
+IDC3012I IDC3012I ENTRY ZLAB.DAY1.CUSTLIST NOT FOUND
+IDC0001I FUNCTION COMPLETED, HIGHEST CONDITION CODE WAS 8
+IDCAMS  DELETE ZLAB.DAY1.SORTED
+IDC3012I IDC3012I ENTRY ZLAB.DAY1.SORTED NOT FOUND
+IDC0001I FUNCTION COMPLETED, HIGHEST CONDITION CODE WAS 8
+IDCAMS  SET MAXCC = 0
+IGD101I SMS ALLOCATED TO DDNAME (NEWDS) DSN (ZLAB.DAY1.CUSTLIST)
+IEF142I ALLOCDS ALLOC - STEP WAS EXECUTED - COND CODE 0000
+IEF142I ALLOCDS COPY - STEP WAS EXECUTED - COND CODE 0000
+--- COPY.SYSPRINT ---
+PROCESSING ENDED AT EOD - 4 RECORDS COPIED
+IGD101I SMS ALLOCATED TO DDNAME (SORTOUT) DSN (ZLAB.DAY1.SORTED)
+IEF142I ALLOCDS SORT - STEP WAS EXECUTED - COND CODE 0000
+--- SORT.SYSOUT ---
+ICE054I 0 RECORDS - IN: 4, OUT: 4
+IEF142I ALLOCDS LIST - STEP WAS EXECUTED - COND CODE 0000
+--- LIST.SYSPRINT ---
+IDCAMS  LISTCAT LEVEL(ZLAB.DAY1)
+NONVSAM ------- ZLAB.DAY1.CUSTLIST                           PS FB LRECL=80 VOL=WORK01
+NONVSAM ------- ZLAB.DAY1.SORTED                             PS FB LRECL=80 VOL=WORK01
+THE NUMBER OF ENTRIES PROCESSED WAS: 2
+IDC0001I FUNCTION COMPLETED, HIGHEST CONDITION CODE WAS 0
+IDCAMS  PRINT INDATASET(ZLAB.DAY1.SORTED) CHARACTER
+00000001 AMARA OKAFOR        TORONTO                                            
+00000002 LIAM TREMBLAY       MONTREAL                                           
+00000003 PRIYA NAIR          BRAMPTON                                           
+00000004 DEVON CAMPBELL      NORTH YORK                                         
+IDC0005I NUMBER OF RECORDS PROCESSED WAS 4
+IDC0001I FUNCTION COMPLETED, HIGHEST CONDITION CODE WAS 0
+$HASP395 ALLOCDS ENDED - RC=0000
+[rc=0]
+
+$ python -m zlab ds list ZLAB
+ZLAB.ASM.SOURCE                              PO FB    80 ZLAB01
+ZLAB.COBOL.COPYLIB                           PO FB    80 ZLAB01
+ZLAB.COBOL.SOURCE                            PO FB    80 ZLAB01
+ZLAB.DAY1.CUSTLIST                           PS FB    80 WORK01
+ZLAB.DAY1.SORTED                             PS FB    80 WORK01
+ZLAB.JCL.CNTL                                PO FB    80 ZLAB01
+ZLAB.LOADLIB                                 PO U      0 ZLAB01
+[rc=0]
+
+$ python -m zlab racf "LISTUSER APIUSER"
+USER=APIUSER  NAME=API TEST USER  DEFAULT-GROUP=ZCINVOKE
+ATTRIBUTES=NONE  REVOKED=NO
+GROUPS=ZCINVOKE
+[rc=0]
+
+$ python -m zlab racf "RLIST EJBROLE BBGZDFLT.zos.connect.access.roles.zosConnectAccess"
+CLASS EJBROLE  NAME BBGZDFLT.zos.connect.access.roles.zosConnectAccess
+UNIVERSAL ACCESS NONE
+USER/GROUP  ACCESS
+  NOROLE   NONE
+  ZCADMIN  READ
+  ZCINVOKE READ
+[rc=0]
+
+$ python -m zlab jcl submit jcl/ASMRUN.jcl
+$HASP373 ASMRUN STARTED - JOB00005
+IEF142I ASMRUN ADDNUMS - STEP WAS EXECUTED - COND CODE 0000
+--- ADDNUMS.SYSPRINT ---
+  LOC   SOURCE STATEMENT
+000000  ADDNUMS  CSECT
+000000           STM   R14,R12,12(R13)     save caller's registers
+000004           SR    R2,R2               R2 = running total = 0
+000006           LA    R3,TABLE            R3 -> first table entry
+00000A           L     R4,COUNT            R4 = number of entries (loop count)
+00000E  LOOP     A     R2,0(,R3)           add the entry R3 points at
+000012           LA    R3,4(,R3)           step to the next fullword
+000016           BCT   R4,LOOP             R4 = R4-1; loop while not zero
+00001A           ST    R2,TOTAL            keep the result
+00001E           C     R2,EXPECT           compare with the expected total
+000022           BNE   BAD
+000026           WTO   'ADDNUMS: TOTAL MATCHES EXPECTED VALUE'
+00002A           SR    R15,R15             RC = 0
+00002C           B     EXIT
+000030  BAD      WTO   'ADDNUMS: TOTAL DOES NOT MATCH'
+000034           LA    R15,8               RC = 8
+000038  EXIT     L     R14,12(,R13)        restore return address
+00003C           BR    R14                 back to the caller (z/OS)
+000040  TABLE    DC    F'100'
+000044           DC    F'250'
+000048           DC    F'-50'
+00004C           DC    F'700'
+000050  COUNT    DC    F'4'
+000054  EXPECT   DC    F'1000'
+000058  TOTAL    DS    F
+ASMA90 ASSEMBLY COMPLETE, HIGHEST SEVERITY 0
+--- ADDNUMS.SYSOUT ---
++ADDNUMS: TOTAL MATCHES EXPECTED VALUE
+IEF142I ASMRUN PACKSUM - STEP WAS EXECUTED - COND CODE 0000
+--- PACKSUM.SYSPRINT ---
+  LOC   SOURCE STATEMENT
+000000  PACKSUM  CSECT
+000000           STM   R14,R12,12(R13)
+000004           ZAP   TOTAL,=P'0'         TOTAL = 0 (zero and add packed)
+00000A           AP    TOTAL,BAL1          add each balance (cents)
+000010           AP    TOTAL,BAL2
+000016           AP    TOTAL,BAL3
+00001C           CP    TOTAL,LIMIT         over the reporting limit?
+000022           BH    OVER
+000026           UNPK  OUTAMT,TOTAL        packed -> printable digits
+00002C           WTO   OUTLINE             print 'TOTAL CENTS=nnnnnnnnnnn'
+000030           SR    R15,R15
+000032           B     EXIT
+000036  OVER     WTO   'PACKSUM: TOTAL OVER LIMIT'
+00003A           LA    R15,4
+00003E  EXIT     L     R14,12(,R13)
+000042           BR    R14
+000044  BAL1     DC    PL6'125050'         $1,250.50
+00004A  BAL2     DC    PL6'99999'          $999.99
+000050  BAL3     DC    PL6'-25049'         -$250.49 (a debit)
+000056  LIMIT    DC    PL6'100000000'
+00005C  TOTAL    DS    PL6
+000062  OUTLINE  DS    0CL23
+000062           DC    C'TOTAL CENTS='
+00006E  OUTAMT   DC    CL11' '
+ASMA90 ASSEMBLY COMPLETE, HIGHEST SEVERITY 0
+--- PACKSUM.SYSOUT ---
++TOTAL CENTS=00000200000
+$HASP395 ASMRUN ENDED - RC=0000
+[rc=0]
+
+$ python -m zlab abend S0C7
+S0C7: Data exception: arithmetic on a field that is not valid packed decimal.
+  Next step: Bad input data (spaces or letters in a numeric field). Find the record, fix or skip it, add a NUMERIC check.
+[rc=0]
+

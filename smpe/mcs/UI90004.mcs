@@ -1,0 +1,9 @@
+ PTF UI90004 resolves APAR PH90004: performance logging improvements.
+ (On-call drill 5: IBM later marks this PTF in error. It adds 1.5 seconds
+ to every request.)
+++PTF(UI90004).
+++VER(Z038) FMID(HZCL300) PRE(UI90003) SUP(PH90004).
+++JAR(BAQVERS) DISTLIB(ABAQLIB) SYSLIB(SBAQLIB).
+{"product": "z/OS Connect (lab)", "fmid": "HZCL300", "version": "3.0.4", "level": "UI90004"}
+++MOD(BAQCONF) DISTLIB(ABAQLIB) SYSLIB(SBAQLIB).
+{"health_endpoint": true, "error_mapping_fix": true, "max_payload_kb": 256, "added_latency_ms": 1500}

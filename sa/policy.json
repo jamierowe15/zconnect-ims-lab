@@ -1,0 +1,11 @@
+{
+  "comment": "System Automation policy (lab). Real SA policies are built in the Customization Dialog; the ideas are the same: dependencies, goals, restart limits.",
+  "resources": {
+    "TCPIP": {"goal": "AVAILABLE", "depends_on": []},
+    "DB2":   {"goal": "AVAILABLE", "depends_on": ["TCPIP"], "restart_limit": 3, "restart_window_s": 600},
+    "MQ":    {"goal": "AVAILABLE", "depends_on": ["TCPIP"], "restart_limit": 3, "restart_window_s": 600},
+    "IMS":   {"goal": "AVAILABLE", "depends_on": ["DB2"], "restart_limit": 2, "restart_window_s": 600},
+    "CICS":  {"goal": "AVAILABLE", "depends_on": ["IMS", "DB2", "MQ"], "restart_limit": 3, "restart_window_s": 600},
+    "ZCEE":  {"goal": "AVAILABLE", "depends_on": ["IMS", "CICS"], "restart_limit": 3, "restart_window_s": 300}
+  }
+}

@@ -1,0 +1,11 @@
+ PTF UI90003 resolves APAR PH90003: raise the maximum request payload from
+ 64 KB to 256 KB. HOLD SYSTEM: the server must be restarted after APPLY
+ for the new limit to take effect.
+++PTF(UI90003).
+++VER(Z038) FMID(HZCL300) PRE(UI90002) SUP(PH90003).
+++HOLD(UI90003) SYSTEM FMID(HZCL300) REASON(RESTART) DATE(26300)
+  COMMENT(RESTART THE Z/OS CONNECT SERVER AFTER APPLY).
+++JAR(BAQVERS) DISTLIB(ABAQLIB) SYSLIB(SBAQLIB).
+{"product": "z/OS Connect (lab)", "fmid": "HZCL300", "version": "3.0.3", "level": "UI90003"}
+++MOD(BAQCONF) DISTLIB(ABAQLIB) SYSLIB(SBAQLIB).
+{"health_endpoint": true, "error_mapping_fix": true, "max_payload_kb": 256, "added_latency_ms": 0}

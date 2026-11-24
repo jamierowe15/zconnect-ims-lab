@@ -1,0 +1,8 @@
+ PTF UI90001 resolves APAR PH90001: add the /zosConnect/health endpoint
+ so load balancers and monitoring can probe the server.
+++PTF(UI90001).
+++VER(Z038) FMID(HZCL300) SUP(PH90001).
+++JAR(BAQVERS) DISTLIB(ABAQLIB) SYSLIB(SBAQLIB).
+{"product": "z/OS Connect (lab)", "fmid": "HZCL300", "version": "3.0.1", "level": "UI90001"}
+++MOD(BAQCONF) DISTLIB(ABAQLIB) SYSLIB(SBAQLIB).
+{"health_endpoint": true, "error_mapping_fix": false, "max_payload_kb": 64, "added_latency_ms": 0}

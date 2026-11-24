@@ -1,0 +1,18 @@
+{
+  "comment": "Performance model used when 'python -m zlab perf enable' is on: how much CPU each transaction needs, how much capacity there is, and how much traffic 'perf run' sends (rate_tps requests per second, arriving at random like real customers). Change the numbers and see how response time moves.",
+  "cps": 2,
+  "gateway_ms": 3,
+  "service_ms": {
+    "ACCTINQ": 60,
+    "CUSTLST": 70,
+    "ACCTUPD": 80
+  },
+  "cics_maxtasks": 10,
+  "default_seconds": 6,
+  "mix": {
+    "getAccount": 80,
+    "listAccounts": 10,
+    "createTransfer": 10
+  },
+  "rate_tps": 24
+}

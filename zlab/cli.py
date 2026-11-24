@@ -10,7 +10,7 @@ from . import state
 
 DAY_OF = {"datasets": 1, "jcl": 1, "racf": 1, "abend": 1, "hlasm": 1, "ims": 2, "db2": 2, "programs": 2,
           "copybook": 2, "zosconnect": 3, "cics": 3, "mq": 3, "smpe": 4, "deploy": 4, "omegamon": 5,
-          "sysauto": 5, "sysplex": 5, "drills": 5}
+          "sysauto": 5, "sysplex": 5, "drills": 5, "zos": 6, "smf": 6, "perf": 6}
 
 
 class NotYet(Exception):
@@ -49,6 +49,10 @@ z/OS Connect & IMS systems programmer lab   (python -m zlab <command>)
  Day 5     omegamon [--watch N] [--json]     sa status|start R|stop R|recover|reset R
            sysplex "<command>"      mq "<MQSC>"   mq consume [--fail-on TEXT]
            drill list|start N|hint N|check N|solve N
+ Day 6     zos "D A,L" | "D PROG,APF" | "D SMF" | "D IPLINFO" | "SETPROG APF,ADD,DSNAME=x,SMS" | "C job" | "RESET job,SRVCLASS=x"
+           zos parmlib list|show|check|add|del MEMBER ["statement"]     zos ipl
+           perf enable|disable|status   perf run [--rate TPS] [--seconds S]   perf report [--minutes M]
+           perf cpu   perf capacity [--growth PCT]   perf batch   perf wlm     smf list | smf dump TYPE [-n N]
 """
 
 JCLLIB = "ZLAB.JCL.CNTL"
@@ -120,6 +124,11 @@ def cmd_init(args):
     if have("zosconnect") and "--no-tls" not in args:
         ok, msg = m("zosconnect").tls_gen()
         steps.append(f"TLS            {msg if ok else 'skipped: ' + msg}")
+    if have("zos"):
+        _load_pds("SYS1.PARMLIB", "parmlib", "*.txt")
+        m("zos").install()
+        m("perf").set_enabled(False)
+        steps.append("z/OS           SYS1.PARMLIB (IEASYS00, PROG00, SMFPRM00 ...), IPL done, APF + LNKLST built, SMF on")
     if have("sysauto"):
         pol = m("sysauto").policy()["resources"]
         state.save("sa/state.json", {"resources": {k: {"goal": "AVAILABLE", "restarts": [], "autostat": "IDLE"} for k in pol}})
@@ -420,6 +429,58 @@ def cmd_drill(args):
     return 0
 
 
+def cmd_zos(args):
+    if args and args[0] == "parmlib":
+        a = args[1:] + [None, None, None]
+        print(m("zos").parmlib(a[0] or "list", a[1], a[2]))
+        return 0
+    if args and args[0] == "ipl":
+        print(m("zos").ipl())
+        return 0
+    print(m("zos").command(" ".join(args) if args else "D A,L"))
+    return 0
+
+
+def cmd_perf(args):
+    p = m("perf")
+    a = list(args) or ["status"]
+    sub = a.pop(0)
+    if sub in ("enable", "disable"):
+        print(p.set_enabled(sub == "enable"))
+    elif sub == "status":
+        print(f"performance model {'ON' if p.enabled() else 'OFF'}; model file perf/model.json")
+    elif sub == "run":
+        print(p.run(_opt(a, "--rate"), _opt(a, "--seconds")))
+    elif sub == "report":
+        mins = _opt(a, "--minutes")
+        print(p.report(float(mins) if mins else None))
+    elif sub == "cpu":
+        print(p.cpu_report(float(_opt(a, "--minutes", 1))))
+    elif sub == "capacity":
+        mins = _opt(a, "--minutes")
+        print(p.capacity(float(_opt(a, "--growth", 0)), float(mins) if mins else None))
+    elif sub == "batch":
+        print(p.batch_report())
+    elif sub == "wlm":
+        print(p.wlm_report())
+    else:
+        print(HELP)
+        return 12
+    return 0
+
+
+def cmd_smf(args):
+    s = m("smf")
+    if not args or args[0] == "list":
+        print(s.summary())
+        return 0
+    a = list(args[1:])
+    n = int(_opt(a, "-n", 5))
+    for r in s.read(int(a[0]))[-n:]:
+        print(json.dumps(r))
+    return 0
+
+
 def cmd_demo(args):
     def show(title, method, path, body=None, **kw):
         st, resp, h = m("zosconnect").call(method, path, body, **kw)
@@ -456,6 +517,7 @@ COMMANDS = {
     "zcee": cmd_zcee, "tls": cmd_tls, "tcpip": cmd_tcpip, "smpe": cmd_smpe, "change": cmd_change,
     "deploy": cmd_deploy, "omegamon": cmd_omegamon, "sa": cmd_sa, "sysplex": cmd_sysplex, "mq": cmd_mq,
     "syslog": cmd_syslog, "abend": cmd_abend, "drill": cmd_drill, "demo": cmd_demo,
+    "zos": cmd_zos, "perf": cmd_perf, "smf": cmd_smf,
 }
 
 

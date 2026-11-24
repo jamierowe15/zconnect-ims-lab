@@ -1,0 +1,19 @@
+{
+  "comment": "WLM service policy ZLABPOL (lab). Real policies are defined in the WLM ISPF application. Goals are business priorities written down: importance 1 is most important.",
+  "policy": "ZLABPOL",
+  "service_classes": {
+    "SYSSTC":     {"goal": "system", "importance": 0, "description": "system address spaces, always first"},
+    "STCHIGH":    {"goal": "velocity", "velocity": 70, "importance": 1, "description": "critical started tasks (IMS, CICS, DB2, z/OS Connect)"},
+    "ONLINE_API": {"goal": "percentile", "percent": 90, "within_ms": 300, "importance": 1, "description": "z/OS Connect API requests: 90% within 300 ms"},
+    "BATCH":      {"goal": "velocity", "velocity": 30, "importance": 4, "description": "production batch"},
+    "DISCRETN":   {"goal": "discretionary", "importance": 6, "description": "gets only spare CPU"}
+  },
+  "classification": [
+    {"subsystem": "ZCON", "qualifier": "*", "service_class": "ONLINE_API"},
+    {"subsystem": "STC", "qualifier": "ZCSRV1", "service_class": "STCHIGH"},
+    {"subsystem": "STC", "qualifier": "IMSA*", "service_class": "STCHIGH"},
+    {"subsystem": "STC", "qualifier": "CICSA", "service_class": "STCHIGH"},
+    {"subsystem": "STC", "qualifier": "*", "service_class": "STCHIGH"},
+    {"subsystem": "JES", "qualifier": "*", "service_class": "BATCH"}
+  ]
+}

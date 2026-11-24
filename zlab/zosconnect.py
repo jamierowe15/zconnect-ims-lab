@@ -37,10 +37,22 @@ try:                       # SMP/E arrives on Day 4: before that the server runs
     from . import smpe
 except ImportError:        # pragma: no cover
     smpe = None
+try:                       # Day 6: performance model, SMF 123 records, APF check
+    from . import perf
+except ImportError:        # pragma: no cover
+    perf = None
+
+
+def _admit(kind, name, cls=1):
+    """Day 6: wait for a back-end slot and spend the modelled service time (no-op before Day 6)."""
+    if perf is None:
+        import contextlib
+        return contextlib.nullcontext()
+    return perf.admit(kind, name, cls)
 
 ZDIR = state.REPO / "zosconnect"
 CPY = state.REPO / "cobol" / "copybooks"
-LOCK = threading.Lock()
+LOCK = cics.LOCK          # one lock for IMS and CICS state, so a transfer and an inquiry never race
 PROFILE = "BBGZDFLT.zos.connect.access.roles.zosConnectAccess"
 
 
@@ -145,11 +157,18 @@ def invoke_service(svc, fields, product, user):
                 msg = cb.to_record(req_root, {**svc.get("requestDefaults", {}), **fields})
             except cb.CopybookError as e:
                 raise ApiError(400, f"BAQR0429E request field does not fit the copybook: {e}")
-        with LOCK:
-            try:
-                status, out = ims.submit(svc["transaction"], msg)
-            except ims.ImsError as e:
-                raise ApiError(503, f"BAQR0601E IMS connection {svc['connection']} error: {e}")
+        try:
+            cls = ims.sysstate()["transactions"].get(svc["transaction"], {}).get("class", 1)
+        except ims.ImsError:
+            cls = 1
+        try:
+            with _admit("IMS", svc["transaction"], cls):
+                with LOCK:
+                    status, out = ims.submit(svc["transaction"], msg)
+        except ims.ImsError as e:
+            raise ApiError(503, f"BAQR0601E IMS connection {svc['connection']} error: {e}")
+        except TimeoutError as e:
+            raise ApiError(504, f"BAQR0602E no IMS region available: {e}")
         if status in ("DOWN", "INVALID"):
             raise ApiError(503, f"BAQR0601E IMS connection {svc['connection']}: {out}")
         if status == "QUEUED":
@@ -175,7 +194,10 @@ def invoke_service(svc, fields, product, user):
         if bad_amount:
             rec = rec[:20] + "+ABCDEFGHIJK" + rec[32:]
         try:
-            out = cics.link(svc["program"], rec, user=user)
+            with _admit("CICS", svc["program"]):
+                out = cics.link(svc["program"], rec, user=user)
+        except TimeoutError as e:
+            raise ApiError(504, f"BAQR0702E no CICS task available: {e}")
         except cics.CicsError as e:
             code = 503 if e.abcode in ("AEI0", "AEY9", "DFHAC2001") else 500
             raise ApiError(code, f"BAQR0701E CICS {svc['connection']} LINK to {svc['program']} failed: {e}")
@@ -263,6 +285,12 @@ class Server:
         self.version = smpe.product_version() if smpe else {"version": "3.0.0", "level": "not SMP/E managed yet (Day 4)"}
         self.metrics = Metrics()
         self.started = time.strftime("%Y-%m-%d %H:%M:%S")
+        self.saf_ok = True
+        try:                                   # Day 6: the angel only serves code from APF-authorized libraries
+            from . import zos
+            self.saf_ok = zos.apf_ok("ZLAB.SBAQLIB")
+        except ImportError:
+            pass
         api_state = state.load("zcee/api_status.json", {})
         for n, st in api_state.items():
             if n in self.apis:
@@ -302,6 +330,9 @@ def make_handler(srv, secure):
         def authorize(self, admin=False):
             if not srv.cfg["requireAuth"]:
                 return "UNAUTH"
+            if not srv.saf_ok:
+                raise ApiError(500, "BAQR0410E SAF authentication is unavailable: the server has no authorized services "
+                                    "(its authorized code library is not APF authorized; see messages.log)")
             u, p = self.user()
             if not u:
                 raise ApiError(401, "BAQR0401E authentication required (HTTP Basic)")
@@ -332,7 +363,7 @@ def make_handler(srv, secure):
 
         def route(self, method):
             t0 = time.time()
-            status, opname, system = 500, "unknown", None
+            status, opname, system, user = 500, "unknown", None, None
             path, _, qs = self.path.partition("?")
             query = dict(p.split("=", 1) for p in qs.split("&") if "=" in p)
             try:
@@ -409,7 +440,10 @@ def make_handler(srv, secure):
                 return self.send_json(500, {"errorMessage": f"BAQR0500E internal error: {e}"})
             finally:
                 if opname not in ("metrics",):
-                    srv.metrics.record(opname, status, (time.time() - t0) * 1000, system)
+                    ms = (time.time() - t0) * 1000
+                    srv.metrics.record(opname, status, ms, system)
+                    if perf is not None:
+                        perf.record_request(opname, status, ms, system, user)
 
         def admin(self, method, path, query):
             parts = [p for p in path.split("/") if p]
@@ -418,6 +452,7 @@ def make_handler(srv, secure):
                 installed = smpe.product_version() if smpe else srv.version
                 return 200, {"server": "ZCSRV1", "started": srv.started, "runningLevel": srv.version,
                              "installedLevel": installed, "restartNeeded": installed != srv.version,
+                             "safAvailable": srv.saf_ok,
                              "config": srv.cfg["path"], "features": srv.cfg["features"]}
             if parts == ["zosConnect", "services"]:
                 self.authorize()
@@ -496,6 +531,12 @@ def run_foreground():
         f"({srv.version.get('level', '-')}); behaviour {srv.product}")
     if not srv.version:
         log("BAQR0001E: product not installed - run the SMP/E install (Day 4) or 'python -m zlab init'")
+    if srv.saf_ok:
+        log("CWWKB0103I: Authorized service group SAFCRED is available (angel BBGZANGL, ZLAB.SBAQLIB APF authorized).")
+    else:
+        log("CWWKB0104I: Authorized service group SAFCRED is not available: ZLAB.SBAQLIB is not APF authorized. "
+            "SAF (RACF) authentication will fail.")
+        state.syslog("BBGZ0104I", "ZCSRV1 SAF AUTHORIZED SERVICES NOT AVAILABLE - ZLAB.SBAQLIB NOT APF AUTHORIZED")
     servers = []
     try:
         httpd = ThreadingHTTPServer((cfg["host"], cfg["http"]), make_handler(srv, secure=False))

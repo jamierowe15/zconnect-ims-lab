@@ -71,6 +71,13 @@ def collect():
     a["smpe"] = {"err_sysmods": sum(1 for h in c["global"]["holds"]
                                     if h["type"] == "ERROR" and h["sysmod"] in c["target"]["sysmods"]
                                     and not smpe._resolved(c, h["reason"]))}
+    a["zcee"]["saf_available"] = bool(running_level.get("safAvailable", True)) if running_level else True
+    try:                                        # Day 6: WLM performance index from SMF 123
+        from . import perf
+        an = perf.analyse(5)
+        a["wlm"] = {"online_pi": round(an["all"]["pi"], 2) if an.get("n") else 0.0}
+    except ImportError:
+        pass
     sa = state.load("sa/state.json", {"resources": {}})
     a["sa"] = {"broken": sum(1 for r in sa["resources"].values() if r.get("autostat") == "BROKEN")}
     return a
@@ -124,6 +131,10 @@ def dashboard(attrs, fired):
         f"BOQ {q['boq_depth']}  DLQ {q['dlq_depth']}",
         f" Sysplex              systems down {p['inactive']}  lost CF structures {p['lost_structs']}",
         f" SMP/E                applied PTFs in error {attrs['smpe']['err_sysmods']}     SA broken resources {attrs['sa']['broken']}",
+    ]
+    if "wlm" in attrs:
+        lines.append(f" WLM ONLINE_API       performance index {attrs['wlm']['online_pi']} (over 1 = goal missed)")
+    lines += [
         "-" * 74,
     ]
     if not fired:

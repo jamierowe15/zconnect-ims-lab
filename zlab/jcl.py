@@ -18,6 +18,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 
 from . import abend, datasets, state
@@ -223,6 +224,7 @@ def submit(text, sysuid="ZLABUSR"):
         raise JclError("IEFC452I JOB NOT RUN - JCL ERROR (first statement must be JOB)")
     jobname = stmts[0]["name"]
     jobid = _next_jobid()
+    t_job = time.time()
     log = [f"$HASP373 {jobname} STARTED - {jobid}"]
     state.syslog("$HASP373", f"{jobname} STARTED {jobid}")
     steps, temps = [], []
@@ -277,6 +279,7 @@ def submit(text, sysuid="ZLABUSR"):
             steps.append(rec)
             continue
         ctx, dds = None, {}
+        t_step = time.time()
         try:
             for dd in step["dds"]:
                 dds[dd["name"]] = _alloc_dd(dd, jobid, temps, log)
@@ -302,6 +305,7 @@ def submit(text, sysuid="ZLABUSR"):
             for dd, lines in ctx.sysout.items():
                 log.append(f"--- {step['name']}.{dd} ---")
                 log.extend(lines)
+        rec["elapsed_ms"] = (time.time() - t_step) * 1000
         steps.append(rec)
     for t in temps:
         if datasets.exists(t):
@@ -310,6 +314,16 @@ def submit(text, sysuid="ZLABUSR"):
     maxcc = max(rcs) if rcs else 0
     ab = next((s["abend"] for s in steps if s.get("abend")), None)
     end = f"ABEND={ab}" if ab else f"RC={maxcc:04d}"
+    try:                                     # Day 6: SMF type 30 job accounting
+        from . import smf
+        for srec in steps:
+            smf.write(30, {"record": "STEP", "jobname": jobname, "jobid": jobid, "step": srec["name"],
+                           "pgm": srec["pgm"], "rc": srec["rc"], "abend": srec["abend"],
+                           "elapsed_ms": round(srec.get("elapsed_ms", 0), 1), "flushed": bool(srec.get("flushed"))})
+        smf.write(30, {"record": "JOB", "jobname": jobname, "jobid": jobid, "steps": len(steps), "result": end,
+                       "elapsed_ms": round((time.time() - t_job) * 1000, 1)})
+    except ImportError:
+        pass
     log.append(f"$HASP395 {jobname} ENDED - {end}")
     state.syslog("$HASP395", f"{jobname} ENDED - {end}")
     spool = state.sub("spool") / f"{jobid}.txt"

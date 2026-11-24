@@ -26,7 +26,7 @@ def day_built():
     import re
     f = ROOT / ".zlab-lab"
     m = re.search(r"day=(\d+)", f.read_text()) if f.exists() else None
-    return int(m.group(1)) if m else 5
+    return int(m.group(1)) if m else 6
 
 
 def z(*argv):
@@ -160,6 +160,48 @@ def day5():
     r.save()
 
 
+def day6():
+    from zlab import ims, perf, zos, zosconnect
+    r = Report("day6-zos-architecture-performance.txt", "Day 6: z/OS architecture and performance analysis")
+    r.run("zos", "D A,L")
+    r.run("zos", "D PROG,APF")
+    r.run("zos", "D SMF")
+    r.run("zos", "parmlib", "check")
+    r.run("zcee", "start")
+    r.run("perf", "enable")
+    r.note("baseline: 2 IMS regions")
+    r.run("perf", "run")
+    r.run("perf", "report")
+    r.note("experiment: stop one region -> queueing (WAIT) dominates")
+    r.run("ims", "/STO REGION 2")
+    r.run("perf", "run")
+    r.run("perf", "report")
+    r.run("perf", "capacity", "--growth", "50")
+    r.run("ims", "/STA REGION 2")
+    r.note("experiment: a CPU hog misclassified into STCHIGH -> execution (EXEC) slows")
+    zos.start_job("ZLABLOOP", "STC", cpu_util=0.85)
+    r.run("perf", "run")
+    r.run("perf", "report")
+    r.run("perf", "cpu", "--minutes", "0.1")
+    r.run("zos", "RESET ZLABLOOP,SRVCLASS=DISCRETN")
+    r.run("perf", "run")
+    r.run("perf", "report")
+    r.run("zos", "C ZLABLOOP")
+    r.note("APF: dynamic SETPROG is lost at IPL unless PROG00 has it")
+    r.run("zos", "parmlib", "del", "PROG00", "ZLAB.SBAQLIB")
+    r.run("zos", "ipl")
+    r.run("zcee", "call", "GET", ACCT)
+    r.run("zos", "SETPROG APF,ADD,DSNAME=ZLAB.SBAQLIB,SMS")
+    r.run("zos", "parmlib", "add", "PROG00", "APF ADD DSNAME(ZLAB.SBAQLIB) SMS")
+    r.run("zos", "P ZCSRV1")
+    r.run("zos", "S ZCSRV1")
+    r.run("zcee", "call", "GET", ACCT)
+    r.run("perf", "batch")
+    r.run("perf", "disable")
+    r.run("zcee", "stop")
+    r.save()
+
+
 def _kill(pid):
     if os.name == "nt":
         subprocess.run(["taskkill", "/PID", str(pid), "/F"], capture_output=True)
@@ -182,7 +224,7 @@ def main():
         for d in days:
             if d > 1:
                 z("init")                    # each day's evidence starts from a clean system
-            {1: day1, 2: day2, 3: day3, 4: day4, 5: day5}[d]()
+            {1: day1, 2: day2, 3: day3, 4: day4, 5: day5, 6: day6}[d]()
         p = subprocess.run([sys.executable, "scripts/check_requirements.py"], capture_output=True, text=True)
         (EVID / "requirements.txt").write_text(p.stdout, encoding="utf-8")
         print("wrote evidence/requirements.txt")

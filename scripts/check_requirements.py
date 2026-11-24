@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def current_day():
     m = re.search(r"day=(\d+)", (ROOT / ".zlab-lab").read_text()) if (ROOT / ".zlab-lab").exists() else None
-    return int(m.group(1)) if m else 5
+    return int(m.group(1)) if m else 6
 
 
 def tests_defined():

@@ -1,10 +1,10 @@
 # z/OS Connect & IMS Systems Programmer Lab
 
-A hands-on lab built around the TD **Sr z/OS Connect & IMS Systems Programmer**
-posting (Mainframe & Database Services, R_1503932). It runs on an ordinary
-Windows, Linux or Mac PC with Python: no mainframe needed. Over five days you
-install, configure, secure, patch, deploy, monitor and troubleshoot a
-simulated z/OS stack:
+A hands-on lab built around the TD **z/OS Connect Systems Programmer**
+posting (Sr z/Connect & IMS, Mainframe & Database Services, R_1503932). It runs
+on an ordinary Windows, Linux or Mac PC with Python: no mainframe needed. Over
+six days you install, configure, secure, patch, deploy, monitor, tune and
+troubleshoot a simulated z/OS stack:
 
 ```
 REST client ─▶ z/OS Connect (ZCSRV1) ─▶ IMS IMSA  (CUSTDB, transactions ACCTINQ / CUSTLST, COBOL)
@@ -20,6 +20,7 @@ REST client ─▶ z/OS Connect (ZCSRV1) ─▶ IMS IMSA  (CUSTDB, transactions 
 | 3 | z/OS Connect: services, OpenAPI, copybook mapping, security, TLS; CICS; MQ; TCP/IP | R09-R14 |
 | 4 | SMP/E install and maintenance (PTFs, HOLDs, RESTORE), change records, DEV→QAT→PROD | R15-R18 |
 | 5 | Omegamon, System Automation, Parallel Sysplex, eight on-call drills, runbooks | R19-R23 |
+| 6 | z/OS architecture (address spaces, PARMLIB, IPL, APF, SMF) and performance (WLM, bottlenecks, capacity), three more drills | R24-R27 |
 
 `REQUIREMENTS.md` maps every requirement to files and tests; CI checks it on
 every pull request. Each day has a guide in `docs/` with exercises and a
@@ -50,6 +51,7 @@ python -m zlab zcee start
 python -m zlab zcee call POST /banking/v1/transfers '{"fromAccount":"1000000002","toAccount":"1000000001","amount":25}'
 python -m zlab smpe "SET BDY(ZLABT). APPLY CHECK SELECT(UI90003) GROUPEXTEND."
 python -m zlab drill start 2                                     # you're paged: IMS transaction stopped
+python -m zlab perf enable && python -m zlab perf run && python -m zlab perf report   # where is the time going?
 ```
 
 ## Layout
@@ -57,12 +59,13 @@ python -m zlab drill start 2                                     # you're paged:
 ```
 zlab/          the simulator (Python standard library only): datasets, jcl, racf, hlasm, ims,
                db2, copybook, programs, zosconnect, cics, mq, smpe, deploy, omegamon,
-               sysauto, sysplex, drills, cli
+               sysauto, sysplex, drills, zos, smf, perf, cli
 jcl/ asm/ cobol/ ims/ db2/     real-looking source: JCL, HLASM, COBOL + copybooks, DBD/PSB, SQL
 zosconnect/    server.xml, services, OpenAPI        cics/  CSD        smpe/  MCS for FUNCTION + PTFs
 change/        change-record template + CHG0001      monitoring/ sa/   situations, SA policy
+parmlib/ wlm/ perf/   SYS1.PARMLIB members, WLM policy, performance model
 runbooks/ oncall/   what to do when paged           docs/  day guides, architecture, developer guide
-tests/         61 tests, one file per day            evidence/  output of an end-to-end run
+tests/         73 tests, one file per day            evidence/  output of an end-to-end run
 ```
 
 ## What's real and what's simulated
@@ -71,7 +74,7 @@ The **skills** are real: JCL, IDCAMS, return and ABEND codes, RACF commands
 and rules, DL/I calls and status codes, COBOL copybooks, CEMT, MQSC, SMP/E
 commands and flow, XCF commands, and the incident method. The **software**
 is a teaching simulation. The COBOL is real (compiled by GnuCOBOL in CI), but
-the IMS, CICS, z/OS Connect, SMP/E and Omegamon pieces are Python models, and
+the IMS, CICS, z/OS Connect, SMP/E, Omegamon, WLM and RMF pieces are Python models, and
 the product, PTF and APAR names are invented. `docs/real-zos.md` maps each
 lab command to its real-z/OS equivalent, and explains how to practise on a
 real mainframe for free with IBM Z Xplore.

@@ -1,0 +1,16 @@
+/* PROG00: APF-authorized libraries and the LINKLIST.                 */
+/* APF: programs loaded from these libraries may run authorized       */
+/*      (supervisor state / key 0-7). The z/OS Connect angel and      */
+/*      server need their authorized code in ZLAB.SBAQLIB to use SAF  */
+/*      (RACF) services. Change with care: an APF library is as       */
+/*      powerful as the operating system.                             */
+/* LNKLST: libraries searched for EXEC PGM= after STEPLIB/JOBLIB.     */
+APF FORMAT(DYNAMIC)
+APF ADD DSNAME(SYS1.LINKLIB) VOLUME(******)
+APF ADD DSNAME(ZLAB.SDFSRESL) SMS
+APF ADD DSNAME(ZLAB.SDSNLOAD) SMS
+APF ADD DSNAME(ZLAB.SBAQLIB) SMS
+LNKLST DEFINE NAME(LNKLST00) COPYFROM(CURRENT)
+LNKLST ADD NAME(LNKLST00) DSNAME(ZLAB.SDFSRESL)
+LNKLST ADD NAME(LNKLST00) DSNAME(ZLAB.SDSNLOAD)
+LNKLST ACTIVATE NAME(LNKLST00)

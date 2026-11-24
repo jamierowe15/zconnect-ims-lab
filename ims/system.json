@@ -1,0 +1,13 @@
+{
+  "comment": "IMS system definition for the lab (stands in for IMS stage 1 sysgen / DRD). Loaded by 'python -m zlab init'.",
+  "imsid": "IMSA",
+  "databases": {"CUSTDB": {"dbd": "CUSTDB.dbd"}},
+  "transactions": {
+    "ACCTINQ": {"program": "ACCTINQ", "psb": "INQPSB", "class": 1, "language": "COBOL"},
+    "CUSTLST": {"program": "CUSTLST", "psb": "INQPSB", "class": 1, "language": "PYTHON"}
+  },
+  "regions": [
+    {"id": 1, "type": "MPP", "classes": [1, 2]},
+    {"id": 2, "type": "MPP", "classes": [1]}
+  ]
+}

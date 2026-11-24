@@ -1,0 +1,10 @@
+*---------------------------------------------------------------------*
+* INQPSB - read-only view for ACCTINQ.  PROCOPT=G (get only), so a    *
+*          REPL/ISRT/DLET through this PCB returns status AM.          *
+*---------------------------------------------------------------------*
+         PCB   TYPE=TP,MODIFY=YES
+         PCB   TYPE=DB,DBDNAME=CUSTDB,PROCOPT=G,KEYLEN=24
+         SENSEG NAME=CUSTOMER,PARENT=0
+         SENSEG NAME=ACCOUNT,PARENT=CUSTOMER
+         PSBGEN LANG=COBOL,PSBNAME=INQPSB
+         END

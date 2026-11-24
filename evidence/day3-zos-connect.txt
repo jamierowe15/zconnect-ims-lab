@@ -1,9 +1,9 @@
 # Day 3: z/OS Connect, CICS, MQ, TCP/IP
-# generated 2026-11-23 23:52:08 on Windows Python 3.15.2; COBOL: Python twins (GnuCOBOL not installed)
+# generated 2026-11-24 02:07:30 on Windows Python 3.15.2; COBOL: Python twins (GnuCOBOL not installed)
 # (evidence runs use ports 29080/29443 so they never clash with a lab server you have running)
 
 $ python -m zlab zcee start
-CWWKF0011I ZCSRV1 ready on http://127.0.0.1:29080 (pid 24224)
+CWWKF0011I ZCSRV1 ready on http://127.0.0.1:29080 (pid 36772)
 [rc=0]
 
 $ python -m zlab zcee call GET /banking/v1/accounts/1000000001?customerNumber=00000001 -v
@@ -111,6 +111,6 @@ API requester fxrates -> HTTP 200
 [rc=0]
 
 $ python -m zlab zcee stop
-CWWKE0036I ZCSRV1 (pid 24224) stopped
+CWWKE0036I ZCSRV1 (pid 36772) stopped
 [rc=0]
 

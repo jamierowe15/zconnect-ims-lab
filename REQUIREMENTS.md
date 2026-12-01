@@ -1,4 +1,4 @@
-# Requirement coverage: z/OS Connect Systems Programmer (TD)
+# Requirement coverage: z/OS Connect Systems Programmer
 
 Posting: "Sr z/Connect & IMS Systems Programmer", Mainframe & Database Services,
 Mainframe Delivery, Infrastructure and Engineering. Toronto, hybrid.

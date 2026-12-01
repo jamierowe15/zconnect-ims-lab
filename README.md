@@ -9,7 +9,7 @@ REST client ─▶ z/OS Connect (ZCSRV1) ─▶ IMS IMSA  (CUSTDB, transactions 
                 └ Sysplex Distributor ─▶ SYSA / SYSB, CF01 / CF02     watched by Omegamon, run by System Automation
 ```
 
-| Day | Topic | Posting requirements |
+| Day | Topic | Role requirements |
 |---|---|---|
 | 1 | z/OS foundations: data sets, JCL/JES, RACF, ABEND codes, Assembler | R01-R04 |
 | 2 | IMS DB (DL/I) and IMS TM, COBOL online + batch, DB2 | R05-R08 |

@@ -104,7 +104,7 @@ Rules this lab enforces, the same way RACF does:
 **Try it:** give `NOROLE` access properly (PERMIT, then REFRESH), and prove it
 with `racf.check_access` or, on Day 3, with a real API call.
 
-## 5. Assembler (an asset in the posting)
+## 5. Assembler (an asset in the role)
 
 Systems programmers read Assembler far more than they write it: in product
 exits, in dumps, and at the failing instruction. Open `asm/ADDNUMS.asm`.

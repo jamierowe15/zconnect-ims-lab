@@ -36,7 +36,7 @@ jobs:
       - name: End-to-end run (evidence)
         run: python -W ignore scripts/collect_evidence.py
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always
         with:
           name: evidence-linux
           path: evidence/

@@ -39,20 +39,20 @@ Read `jcl/ALLOCDS.jcl` from top to bottom, then run it:
 
 ```
 python -m zlab jcl submit jcl/ALLOCDS.jcl
-python -m zlab spool # list recent jobs
-python -m zlab spool JOB00005 # the full job log
+python -m zlab spool              # list recent jobs
+python -m zlab spool JOB00005     # the full job log
 ```
 
 Things to spot in the output:
 
-- `IEF142I... COND CODE 0000`: the step ran and its return code (RC).
-- `IDC0001I... HIGHEST CONDITION CODE WAS 8` from the DELETE of a data set
- that isn't there, followed by `SET MAXCC = 0`. This is the standard trick
- that makes a job rerunnable.
+- `IEF142I ... COND CODE 0000`: the step ran and its return code (RC).
+- `IDC0001I ... HIGHEST CONDITION CODE WAS 8` from the DELETE of a data set
+  that isn't there, followed by `SET MAXCC = 0`. This is the standard trick
+  that makes a job rerunnable.
 - `DISP=(NEW,CATLG,DELETE)`: create it; catalog it if the step ends well;
- delete it if the step abends.
+  delete it if the step abends.
 - `COND=(0,NE)` on SORT: *skip this step if 0 is not equal to any earlier
- RC.* COND reads backwards, which is why many shops now use `IF (RC = 0) THEN`.
+  RC.* COND reads backwards, which is why many shops now use `IF (RC = 0) THEN`.
 
 Return codes by convention: **0** fine, **4** warning, **8** error,
 **12** severe, **16** disaster.
@@ -61,7 +61,7 @@ Return codes by convention: **0** fine, **4** warning, **8** error,
 1. Remove the `SET MAXCC = 0` line, rerun, and explain the new job RC.
 2. Change `PGM=SORT` to `PGM=SORTX` and rerun. Read the S806 explanation.
 3. Point `SORTIN` at a data set that doesn't exist. Why is that a JCL error
- (IEF212I) and not an ABEND?
+   (IEF212I) and not an ABEND?
 
 ## 3. ABEND codes
 
@@ -90,16 +90,16 @@ python -m zlab racf "RLIST EJBROLE BBGZDFLT.zos.connect.access.roles.zosConnectA
 Rules this lab enforces, the same way RACF does:
 
 - Every z/OS Connect caller needs **READ** on the EJBROLE profile
- `<prefix>.zos.connect.access.roles.zosConnectAccess`.
+  `<prefix>.zos.connect.access.roles.zosConnectAccess`.
 - A user's **own** access-list entry wins over their groups. `NOROLE` is in
- group ZCINVOKE (READ) but has `ACCESS(NONE)` for themself, so they get 403.
+  group ZCINVOKE (READ) but has `ACCESS(NONE)` for themself, so they get 403.
 - EJBROLE is a **RACLISTed** class: RACF serves it from an in-memory copy.
- After a `PERMIT` nothing changes until `SETROPTS RACLIST(EJBROLE) REFRESH`.
- Forgetting that is a classic 2 a.m. mistake (on-call drill 1).
+  After a `PERMIT` nothing changes until `SETROPTS RACLIST(EJBROLE) REFRESH`.
+  Forgetting that is a classic 2 a.m. mistake (on-call drill 1).
 - Generic profiles: `ZLAB.**` covers every data set starting `ZLAB.`.
- The most specific profile wins.
+  The most specific profile wins.
 - Violations are logged as `ICH408I` in SYSLOG:
- `python -m zlab syslog --grep ICH408I`
+  `python -m zlab syslog --grep ICH408I`
 
 **Try it:** give `NOROLE` access properly (PERMIT, then REFRESH), and prove it
 with `racf.check_access` or, on Day 3, with a real API call.

@@ -1,5 +1,5 @@
-/* COMMND00: commands issued automatically at the end of IPL. */
-/* (With System Automation, SA starts most of these instead.) */
+/* COMMND00: commands issued automatically at the end of IPL.         */
+/* (With System Automation, SA starts most of these instead.)         */
 COM='S TCPIP'
 COM='S BBGZANGL'
 COM='S ZCSRV1'

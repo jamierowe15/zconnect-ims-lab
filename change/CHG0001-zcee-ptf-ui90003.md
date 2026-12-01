@@ -1,20 +1,20 @@
 # CHG0001 - z/OS Connect maintenance: PTFs UI90001, UI90002, UI90003
 
 ```
-id: CHG0001
-title: Apply z/OS Connect PTFs UI90001-UI90003 (health endpoint, HTTP error mapping, 256 KB payloads)
-change_type: NORMAL
-risk: MEDIUM
-cab_approved: yes
-environment: DEV, QAT, PROD
-window: 2026-11-29 01:00-03:00 ET (Sunday change window)
-implementer: Jamie Rowe
-approver: Mainframe Delivery team lead
-status: APPROVED
-sysmods: UI90001 UI90002 UI90003 (APARs PH90001 PH90002 PH90003)
-test_evidence: evidence/day4-smpe.txt, evidence/day4-tests.txt (CI run on the day-4 PR)
-backout_plan: Before ACCEPT: SET BDY(ZLABT). RESTORE SELECT(UI90003 UI90002 UI90001). then restart ZCSRV1. After ACCEPT: apply the fixing PTF instead (RESTORE is no longer possible).
-validation: GET /zosConnect/health returns UP; GET unknown account returns 404 (was 200); /zosConnect/info shows 3.0.3 and restartNeeded=false; Omegamon quiet for 30 minutes.
+id:             CHG0001
+title:          Apply z/OS Connect PTFs UI90001-UI90003 (health endpoint, HTTP error mapping, 256 KB payloads)
+change_type:    NORMAL
+risk:           MEDIUM
+cab_approved:   yes
+environment:    DEV, QAT, PROD
+window:         2026-11-29 01:00-03:00 ET (Sunday change window)
+implementer:    Jamie Rowe
+approver:       Mainframe Delivery team lead
+status:         APPROVED
+sysmods:        UI90001 UI90002 UI90003 (APARs PH90001 PH90002 PH90003)
+test_evidence:  evidence/day4-smpe.txt, evidence/day4-tests.txt (CI run on the day-4 PR)
+backout_plan:   Before ACCEPT: SET BDY(ZLABT). RESTORE SELECT(UI90003 UI90002 UI90001). then restart ZCSRV1. After ACCEPT: apply the fixing PTF instead (RESTORE is no longer possible).
+validation:     GET /zosConnect/health returns UP; GET unknown account returns 404 (was 200); /zosConnect/info shows 3.0.3 and restartNeeded=false; Omegamon quiet for 30 minutes.
 ```
 
 ## Description

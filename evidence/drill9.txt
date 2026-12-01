@@ -1,4 +1,4 @@
 Drill 9 (Lunchtime slowdown: ONLINE_API missing its WLM goal): RESOLVED
- active class-1 regions 2, fresh load PI 0.38 (goal <= 1.00)
- time 4.6 min, hints used 0
- checked 2026-11-24 02:28:12
+  active class-1 regions 2, fresh load PI 0.38 (goal <= 1.00)
+  time 4.6 min, hints used 0
+  checked 2026-11-24 02:28:12

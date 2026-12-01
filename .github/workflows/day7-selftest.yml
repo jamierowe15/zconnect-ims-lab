@@ -1,9 +1,9 @@
 name: day7-selftest
 on: [push, pull_request]
 jobs:
-  selftest:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Day 7 self-test (all drills inject, detect and resolve)
-        run: bash zconnect-ims-day7.sh selftest
+ selftest:
+ runs-on: ubuntu-latest
+ steps:
+ - uses: actions/checkout@v4
+ - name: Day 7 self-test (all drills inject, detect and resolve)
+ run: bash zconnect-ims-day7.sh selftest

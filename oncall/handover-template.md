@@ -1,4 +1,4 @@
-# On-call handover: <date>  <from> -> <to>
+# On-call handover: <date> <from> -> <to>
 
 ## Open incidents
 - <INC, status, next action, who is waiting on what>

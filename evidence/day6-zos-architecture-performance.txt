@@ -3,60 +3,60 @@
 # (evidence runs use ports 29080/29443 so they never clash with a lab server you have running)
 
 $ python -m zlab zos "D A,L"
-IEE114I 02.07.50 ACTIVITY  JOBS 0  STCS 21  SYS 9
-  ASID  JOBNAME   TYPE SRVCLASS    CPU%  ROLE
-  0001  *MASTER*  SYS  SYSSTC       0.0  system
-  0002  PCAUTH    SYS  SYSSTC       0.0  system
-  0003  RASP      SYS  SYSSTC       0.0  system
-  0004  TRACE     SYS  SYSSTC       0.0  system
-  0005  DUMPSRV   STC  SYSSTC       0.0  system
-  0006  XCFAS     SYS  SYSSTC       0.0  system
-  0007  GRS       SYS  SYSSTC       0.0  system
-  0008  SMSPDSE   STC  SYSSTC       0.0  system
-  0009  CONSOLE   SYS  SYSSTC       0.0  system
-  000A  WLM       SYS  SYSSTC       0.0  system
-  000B  ANTMAIN   STC  SYSSTC       0.0  system
-  000C  OMVS      STC  SYSSTC       0.0  system
-  000D  SMF       SYS  SYSSTC       0.0  system
-  000E  RRS       STC  SYSSTC       0.0  system
-  000F  JES2      STC  SYSSTC       0.0  system
-  0010  VTAM      STC  SYSSTC       0.0  system
-  0011  TCPIP     STC  SYSSTC       0.0  system
-  0012  RACF      STC  SYSSTC       0.0  system
-  0013  IMSA      STC  STCHIGH      0.0  IMS control region
-  0014  IMSADLI   STC  STCHIGH      0.0  DL/I separate address space
-  0015  IMSADBRC  STC  STCHIGH      0.0  database recovery control
-  0016  IMSAMPP1  STC  STCHIGH      0.0  MPP region, classes 1,2
-  0017  IMSAMPP2  STC  STCHIGH      0.0  MPP region, classes 1
-  0018  DSNAMSTR  STC  STCHIGH      0.0  DB2 system services
-  0019  DSNADBM1  STC  STCHIGH      0.0  DB2 database services
-  001A  DSNADIST  STC  STCHIGH      0.0  DB2 distributed data facility
-  001B  CICSA     STC  STCHIGH      0.0  CICS region
-  001C  QM01MSTR  STC  STCHIGH      0.0  MQ queue manager
-  001D  QM01CHIN  STC  STCHIGH      0.0  MQ channel initiator
-  001E  BBGZANGL  STC  SYSSTC       0.0  Liberty angel: authorized services for Liberty servers
+IEE114I 02.07.50 ACTIVITY JOBS 0 STCS 21 SYS 9
+ ASID JOBNAME TYPE SRVCLASS CPU% ROLE
+ 0001 *MASTER* SYS SYSSTC 0.0 system
+ 0002 PCAUTH SYS SYSSTC 0.0 system
+ 0003 RASP SYS SYSSTC 0.0 system
+ 0004 TRACE SYS SYSSTC 0.0 system
+ 0005 DUMPSRV STC SYSSTC 0.0 system
+ 0006 XCFAS SYS SYSSTC 0.0 system
+ 0007 GRS SYS SYSSTC 0.0 system
+ 0008 SMSPDSE STC SYSSTC 0.0 system
+ 0009 CONSOLE SYS SYSSTC 0.0 system
+ 000A WLM SYS SYSSTC 0.0 system
+ 000B ANTMAIN STC SYSSTC 0.0 system
+ 000C OMVS STC SYSSTC 0.0 system
+ 000D SMF SYS SYSSTC 0.0 system
+ 000E RRS STC SYSSTC 0.0 system
+ 000F JES2 STC SYSSTC 0.0 system
+ 0010 VTAM STC SYSSTC 0.0 system
+ 0011 TCPIP STC SYSSTC 0.0 system
+ 0012 RACF STC SYSSTC 0.0 system
+ 0013 IMSA STC STCHIGH 0.0 IMS control region
+ 0014 IMSADLI STC STCHIGH 0.0 DL/I separate address space
+ 0015 IMSADBRC STC STCHIGH 0.0 database recovery control
+ 0016 IMSAMPP1 STC STCHIGH 0.0 MPP region, classes 1,2
+ 0017 IMSAMPP2 STC STCHIGH 0.0 MPP region, classes 1
+ 0018 DSNAMSTR STC STCHIGH 0.0 DB2 system services
+ 0019 DSNADBM1 STC STCHIGH 0.0 DB2 database services
+ 001A DSNADIST STC STCHIGH 0.0 DB2 distributed data facility
+ 001B CICSA STC STCHIGH 0.0 CICS region
+ 001C QM01MSTR STC STCHIGH 0.0 MQ queue manager
+ 001D QM01CHIN STC STCHIGH 0.0 MQ channel initiator
+ 001E BBGZANGL STC SYSSTC 0.0 Liberty angel: authorized services for Liberty servers
 [rc=0]
 
 $ python -m zlab zos "D PROG,APF"
-CSV450I 02.07.50 PROG,APF DISPLAY  FORMAT=DYNAMIC
-  ENTRY VOLUME DSNAME                         SOURCE
-     1  ****** SYS1.LINKLIB                   PROG
-     2  *SMS*  ZLAB.SDFSRESL                  PROG
-     3  *SMS*  ZLAB.SDSNLOAD                  PROG
-     4  *SMS*  ZLAB.SBAQLIB                   PROG
+CSV450I 02.07.50 PROG,APF DISPLAY FORMAT=DYNAMIC
+ ENTRY VOLUME DSNAME SOURCE
+ 1 ****** SYS1.LINKLIB PROG
+ 2 *SMS* ZLAB.SDFSRESL PROG
+ 3 *SMS* ZLAB.SDSNLOAD PROG
+ 4 *SMS* ZLAB.SBAQLIB PROG
 [rc=0]
 
 $ python -m zlab zos "D SMF"
-IEE974I SMF ACTIVE  TYPES 30,70:79,110,116,120,123  INTERVAL 001500
+IEE974I SMF ACTIVE TYPES 30,70:79,110,116,120,123 INTERVAL 001500
 [rc=0]
 
 $ python -m zlab zos parmlib check
-BPXPRM00  OK
-COMMND00  OK
-IEASYS00  OK
-IEFSSN00  OK
-PROG00    OK
-SMFPRM00  OK
+BPXPRM00 OK
+COMMND00 OK
+IEASYS00 OK
+IEFSSN00 OK
+PROG00 OK
+SMFPRM00 OK
 [rc=0]
 
 $ python -m zlab zcee start
@@ -75,14 +75,14 @@ perf run: 24 requests/s arriving for 6s -> 157 requests, errors 0, as seen by th
 
 $ python -m zlab perf report
 ============================================================================================
- WORKLOAD ACTIVITY (lab RMF)   SERVICE CLASS ONLINE_API   GOAL 90% within 300 ms   last perf run (24/s)
+ WORKLOAD ACTIVITY (lab RMF) SERVICE CLASS ONLINE_API GOAL 90% within 300 ms last perf run (24/s)
 ============================================================================================
- OPERATION        COUNT    TPS    AVG    P50    P90    P99   WAIT   EXEC  %GOAL    PI
+ OPERATION COUNT TPS AVG P50 P90 P99 WAIT EXEC %GOAL PI
  ------------------------------------------------------------------------------------------
- ALL                157   26.2    107     84    185    347     39     65   95.5  0.62
- createTransfer      23    3.8     88     85     86    129      4     81  100.0  0.29
- getAccount         118   19.7    108     82    191    347     44     61   94.9  0.64
- listAccounts        16    2.7    125     93    242    306     51     71   93.8  0.81
+ ALL 157 26.2 107 84 185 347 39 65 95.5 0.62
+ createTransfer 23 3.8 88 85 86 129 4 81 100.0 0.29
+ getAccount 118 19.7 108 82 191 347 44 61 94.9 0.64
+ listAccounts 16 2.7 125 93 242 306 51 71 93.8 0.81
  times in ms. WAIT = queued for an IMS region / CICS task. EXEC = running in it. PI > 1 = goal missed.
  (lab overhead on this PC, not counted above: 33 ms per request on average)
 --------------------------------------------------------------------------------------------
@@ -101,14 +101,14 @@ perf run: 24 requests/s arriving for 6s -> 157 requests, errors 0, as seen by th
 
 $ python -m zlab perf report
 ============================================================================================
- WORKLOAD ACTIVITY (lab RMF)   SERVICE CLASS ONLINE_API   GOAL 90% within 300 ms   last perf run (24/s)
+ WORKLOAD ACTIVITY (lab RMF) SERVICE CLASS ONLINE_API GOAL 90% within 300 ms last perf run (24/s)
 ============================================================================================
- OPERATION        COUNT    TPS    AVG    P50    P90    P99   WAIT   EXEC  %GOAL    PI
+ OPERATION COUNT TPS AVG P50 P90 P99 WAIT EXEC %GOAL PI
  ------------------------------------------------------------------------------------------
- ALL                157   26.2   3051   2742   6541   7357   2983     65   21.7 21.80
- createTransfer      23    3.8    108     97    146    161     24     82  100.0  0.49
- getAccount         118   19.7   3512   3432   6719   7357   3447     61    8.5 22.40
- listAccounts        16    2.7   3885   3709   6939   7012   3810     71    6.2 23.13
+ ALL 157 26.2 3051 2742 6541 7357 2983 65 21.7 21.80
+ createTransfer 23 3.8 108 97 146 161 24 82 100.0 0.49
+ getAccount 118 19.7 3512 3432 6719 7357 3447 61 8.5 22.40
+ listAccounts 16 2.7 3885 3709 6939 7012 3810 71 6.2 23.13
  times in ms. WAIT = queued for an IMS region / CICS task. EXEC = running in it. PI > 1 = goal missed.
  (lab overhead on this PC, not counted above: 62 ms per request on average)
 --------------------------------------------------------------------------------------------
@@ -116,11 +116,11 @@ $ python -m zlab perf report
 [rc=0]
 
 $ python -m zlab perf capacity --growth 50
- CAPACITY PLAN  measured 26.2 tps over 6s, growth 50% -> 39.2 tps   (target utilization 70%)
-  IMS class 1: 2.05 regions busy on average -> need 3, have 1  << ADD REGIONS
-  CICS ACCTUPD: 0.46 tasks busy -> MAXTASKS 10 is enough
-  CPU: 2.63 CPs busy of 2 -> 131% LPAR busy  << MORE CAPACITY NEEDED
-  Note: lab arrival rates come from perf run; at work they come from production SMF at the peak hour.
+ CAPACITY PLAN measured 26.2 tps over 6s, growth 50% -> 39.2 tps (target utilization 70%)
+ IMS class 1: 2.05 regions busy on average -> need 3, have 1 << ADD REGIONS
+ CICS ACCTUPD: 0.46 tasks busy -> MAXTASKS 10 is enough
+ CPU: 2.63 CPs busy of 2 -> 131% LPAR busy << MORE CAPACITY NEEDED
+ Note: lab arrival rates come from perf run; at work they come from production SMF at the peak hour.
 [rc=0]
 
 $ python -m zlab ims "/STA REGION 2"
@@ -135,14 +135,14 @@ perf run: 24 requests/s arriving for 6s -> 157 requests, errors 21, as seen by t
 
 $ python -m zlab perf report
 ============================================================================================
- WORKLOAD ACTIVITY (lab RMF)   SERVICE CLASS ONLINE_API   GOAL 90% within 300 ms   last perf run (24/s)
+ WORKLOAD ACTIVITY (lab RMF) SERVICE CLASS ONLINE_API GOAL 90% within 300 ms last perf run (24/s)
 ============================================================================================
- OPERATION        COUNT    TPS    AVG    P50    P90    P99   WAIT   EXEC  %GOAL    PI
+ OPERATION COUNT TPS AVG P50 P90 P99 WAIT EXEC %GOAL PI
  ------------------------------------------------------------------------------------------
- ALL                157   26.2   7819   6671  18308  20401   7443    373   13.4 61.03
- createTransfer      23    3.8    551    549    564    598     12    535    0.0  1.88
- getAccount         118   19.7   9014   8869  18798  20401   8670    341   15.3 62.66
- listAccounts        16    2.7   9455   8775  18358  20000   9071    381   18.8 61.19
+ ALL 157 26.2 7819 6671 18308 20401 7443 373 13.4 61.03
+ createTransfer 23 3.8 551 549 564 598 12 535 0.0 1.88
+ getAccount 118 19.7 9014 8869 18798 20401 8670 341 15.3 62.66
+ listAccounts 16 2.7 9455 8775 18358 20000 9071 381 18.8 61.19
  times in ms. WAIT = queued for an IMS region / CICS task. EXEC = running in it. PI > 1 = goal missed.
  (lab overhead on this PC, not counted above: 2716 ms per request on average)
 --------------------------------------------------------------------------------------------
@@ -150,13 +150,13 @@ $ python -m zlab perf report
 [rc=0]
 
 $ python -m zlab perf cpu --minutes 0.1
- CPU ACTIVITY (lab RMF)  LPAR SYSA  2 CPs  last 0.1 min   LPAR BUSY 100.0%
- JOBNAME      CPU%  SRVCLASS
- ZLABLOOP     85.0  STCHIGH
- IMSAMPP1      7.2  STCHIGH
- IMSAMPP2      6.7  STCHIGH
- ZCSRV1        1.2  STCHIGH
- IMSA          0.0  STCHIGH
+ CPU ACTIVITY (lab RMF) LPAR SYSA 2 CPs last 0.1 min LPAR BUSY 100.0%
+ JOBNAME CPU% SRVCLASS
+ ZLABLOOP 85.0 STCHIGH
+ IMSAMPP1 7.2 STCHIGH
+ IMSAMPP2 6.7 STCHIGH
+ ZCSRV1 1.2 STCHIGH
+ IMSA 0.0 STCHIGH
  LPAR is over 85% busy: online work will queue for CPU unless lower-importance work gives way.
 [rc=0]
 
@@ -170,14 +170,14 @@ perf run: 24 requests/s arriving for 6s -> 157 requests, errors 0, as seen by th
 
 $ python -m zlab perf report
 ============================================================================================
- WORKLOAD ACTIVITY (lab RMF)   SERVICE CLASS ONLINE_API   GOAL 90% within 300 ms   last perf run (24/s)
+ WORKLOAD ACTIVITY (lab RMF) SERVICE CLASS ONLINE_API GOAL 90% within 300 ms last perf run (24/s)
 ============================================================================================
- OPERATION        COUNT    TPS    AVG    P50    P90    P99   WAIT   EXEC  %GOAL    PI
+ OPERATION COUNT TPS AVG P50 P90 P99 WAIT EXEC %GOAL PI
  ------------------------------------------------------------------------------------------
- ALL                157   26.2     99     88    147    216     27     69  100.0  0.49
- createTransfer      23    3.8     91     88     90    137      3     85  100.0  0.30
- getAccount         118   19.7     99     85    148    216     31     65  100.0  0.49
- listAccounts        16    2.7    108     94    188    189     30     76  100.0  0.63
+ ALL 157 26.2 99 88 147 216 27 69 100.0 0.49
+ createTransfer 23 3.8 91 88 90 137 3 85 100.0 0.30
+ getAccount 118 19.7 99 85 148 216 31 65 100.0 0.49
+ listAccounts 16 2.7 108 94 188 189 30 76 100.0 0.63
  times in ms. WAIT = queued for an IMS region / CICS task. EXEC = running in it. PI > 1 = goal missed.
  (lab overhead on this PC, not counted above: 37 ms per request on average)
 --------------------------------------------------------------------------------------------
@@ -197,27 +197,27 @@ SYS1.PARMLIB(PROG00) updated. It is read at the next IPL; use SETPROG for an imm
 
 $ python -m zlab zos ipl
 IEA371I SYS1.PARMLIB ON DEVICE 0A80 SELECTED FOR IPL PARAMETERS
-IEA246I LOAD   ID 00 SELECTED;  IEA246I NUCLST ID 00 SELECTED
+IEA246I LOAD ID 00 SELECTED; IEA246I NUCLST ID 00 SELECTED
 IEE252I MEMBER IEASYS00 FOUND IN SYS1.PARMLIB: LNK=00,PROG=00,SMF=00,SSN=00,OMVS=00,CMD=00,CLOCK=00,LPA=00
 CSV410I APF LIST BUILT FROM PROG00: 3 ENTRIES
 IEE360I SMF NOW RECORDING ON SYS1.MAN1 TYPES 30,70:79,110,116,120,123
 IEF352I ADDRESS SPACES ENDED BY THE IPL; COMMND00 STARTS:
-  S TCPIP
-  S BBGZANGL
-  S ZCSRV1
-    CWWKF0011I ZCSRV1 ready on http://127.0.0.1:29080 (pid 26036)
+ S TCPIP
+ S BBGZANGL
+ S ZCSRV1
+ CWWKF0011I ZCSRV1 ready on http://127.0.0.1:29080 (pid 26036)
 [rc=0]
 
 $ python -m zlab zcee call GET /banking/v1/accounts/1000000001?customerNumber=00000001
 HTTP 500
 {
-  "errorMessage": "BAQR0410E SAF authentication is unavailable: the server has no authorized services (its authorized code library is not APF authorized; see messages.log)"
+ "errorMessage": "BAQR0410E SAF authentication is unavailable: the server has no authorized services (its authorized code library is not APF authorized; see messages.log)"
 }
 [rc=4]
 
 $ python -m zlab zos "SETPROG APF,ADD,DSNAME=ZLAB.SBAQLIB,SMS"
 CSV410I DATA SET ZLAB.SBAQLIB ON VOLUME *SMS* ADDED TO APF LIST
-        (dynamic only: add it to PROG00 too or the next IPL removes it)
+ (dynamic only: add it to PROG00 too or the next IPL removes it)
 [rc=0]
 
 $ python -m zlab zos parmlib add PROG00 "APF ADD DSNAME(ZLAB.SBAQLIB) SMS"
@@ -235,19 +235,19 @@ CWWKF0011I ZCSRV1 ready on http://127.0.0.1:29080 (pid 14696)
 $ python -m zlab zcee call GET /banking/v1/accounts/1000000001?customerNumber=00000001
 HTTP 200
 {
-  "accountNumber": "1000000001",
-  "type": "SAV",
-  "balance": 12501.42,
-  "status": "A",
-  "message": "OK"
+ "accountNumber": "1000000001",
+ "type": "SAV",
+ "balance": 12501.42,
+ "status": "A",
+ "message": "OK"
 }
 [rc=0]
 
 $ python -m zlab perf batch
- JOBNAME  JOBID     END         ELAPSED STEPS  RESULT
- RACFDEF  JOB00001  02:07:50       30ms     1  RC=0000
- COBCOMP  JOB00002  02:07:50       42ms     3  RC=0004
- SMPINST  JOB00003  02:07:50        5ms     1  RC=0000
+ JOBNAME JOBID END ELAPSED STEPS RESULT
+ RACFDEF JOB00001 02:07:50 30ms 1 RC=0000
+ COBCOMP JOB00002 02:07:50 42ms 3 RC=0004
+ SMPINST JOB00003 02:07:50 5ms 1 RC=0000
 [rc=0]
 
 $ python -m zlab perf disable

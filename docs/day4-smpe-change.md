@@ -22,8 +22,8 @@ The lifecycle you must be able to recite:
 
 ```
 RECEIVE ─▶ APPLY CHECK ─▶ APPLY ─▶ test (DEV, QAT) ─▶ ACCEPT
-                            │
-                            └── problem before ACCEPT? ─▶ RESTORE
+ │
+ └── problem before ACCEPT? ─▶ RESTORE
 ```
 
 ## 2. What `init` already did
@@ -44,10 +44,10 @@ see each rule (or just run `jcl/SMPPTF.jcl`):
 
 ```
 python -m zlab smpe "SET BDY(GLOBAL). RECEIVE SELECT(UI90001 UI90002 UI90003). RECEIVE HOLDDATA."
-python -m zlab smpe "SET BDY(ZLABT). APPLY SELECT(UI90002)."                       # RC 8: needs UI90001
-python -m zlab smpe "SET BDY(ZLABT). APPLY CHECK SELECT(UI90003) GROUPEXTEND."     # dry run: shows the SYSTEM HOLD
+python -m zlab smpe "SET BDY(ZLABT). APPLY SELECT(UI90002)." # RC 8: needs UI90001
+python -m zlab smpe "SET BDY(ZLABT). APPLY CHECK SELECT(UI90003) GROUPEXTEND." # dry run: shows the SYSTEM HOLD
 python -m zlab smpe "SET BDY(ZLABT). APPLY SELECT(UI90001 UI90002)."
-python -m zlab smpe "SET BDY(ZLABT). APPLY SELECT(UI90003) BYPASS(HOLDSYSTEM)."    # only because the change plans the restart
+python -m zlab smpe "SET BDY(ZLABT). APPLY SELECT(UI90003) BYPASS(HOLDSYSTEM)." # only because the change plans the restart
 ```
 
 Now look at `/zosConnect/info`: `restartNeeded: true`. The new code is
@@ -57,8 +57,8 @@ Restart and verify:
 ```
 python -m zlab zcee stop
 python -m zlab zcee start
-python -m zlab zcee call GET "/banking/v1/accounts/1999999999?customerNumber=00000001"   # now 404
-python -m zlab zcee call GET /zosConnect/health                                          # from UI90001
+python -m zlab zcee call GET "/banking/v1/accounts/1999999999?customerNumber=00000001" # now 404
+python -m zlab zcee call GET /zosConnect/health # from UI90001
 ```
 
 **Backout practice:** `RESTORE SELECT(UI90002)` alone fails: UI90003 needs it.
@@ -74,7 +74,7 @@ shops have:
 
 ```
 python -m zlab change validate change/CHG0001-zcee-ptf-ui90003.md
-python -m zlab change validate change/CHG-TEMPLATE.md        # fails: unfilled fields
+python -m zlab change validate change/CHG-TEMPLATE.md # fails: unfilled fields
 ```
 
 It checks that every field is filled in, risk is LOW/MEDIUM/HIGH, HIGH risk
@@ -84,11 +84,11 @@ plan and a validation step.
 ## 5. DEV → QAT → PROD
 
 ```
-python -m zlab deploy DEV                       # validates the bundle, then deploys (the running server uses DEV)
-python -m zlab deploy QAT                       # only what is already in DEV
-python -m zlab deploy PROD                      # refused: no change record
+python -m zlab deploy DEV # validates the bundle, then deploys (the running server uses DEV)
+python -m zlab deploy QAT # only what is already in DEV
+python -m zlab deploy PROD # refused: no change record
 python -m zlab deploy PROD --change change/CHG0001-zcee-ptf-ui90003.md
-python -m zlab deploy status                    # same bundle hash everywhere = no drift
+python -m zlab deploy status # same bundle hash everywhere = no drift
 ```
 
 Bundle validation catches mistakes before any server sees them: an API that

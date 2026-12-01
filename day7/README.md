@@ -40,11 +40,11 @@ on dynamic VIPA 10.1.1.100.
 | 15 | Batch job abends S0C7; read the dump, find the instruction and record |
 
 ```
-bash zconnect-ims-day7.sh drill start 12     # or: drill random
+bash zconnect-ims-day7.sh drill start 12 # or: drill random
 bash zconnect-ims-day7.sh drill hint
-bash zconnect-ims-day7.sh drill check        # writes evidence + incident note template
-bash zconnect-ims-day7.sh watch              # Omegamon-style status window (second terminal)
-bash zconnect-ims-day7.sh check              # requirements checklist (PASS/WARN/FAIL)
+bash zconnect-ims-day7.sh drill check # writes evidence + incident note template
+bash zconnect-ims-day7.sh watch # Omegamon-style status window (second terminal)
+bash zconnect-ims-day7.sh check # requirements checklist (PASS/WARN/FAIL)
 ```
 After each drill, fill in `day7/incidents/drillNN.md` and practise explaining it aloud in under 3 minutes.
 

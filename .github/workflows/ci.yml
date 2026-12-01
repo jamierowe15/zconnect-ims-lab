@@ -1,54 +1,54 @@
 name: CI
 on:
-  push:
-    branches: [main]
-  pull_request:
-  workflow_dispatch:
+ push:
+ branches: [main]
+ pull_request:
+ workflow_dispatch:
 
 jobs:
-  coverage:
-    name: coverage
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Every posting requirement has files and tests
-        run: python scripts/check_requirements.py
+ coverage:
+ name: coverage
+ runs-on: ubuntu-latest
+ steps:
+ - uses: actions/checkout@v4
+ - uses: actions/setup-python@v5
+ with:
+ python-version: "3.12"
+ - name: Every posting requirement has files and tests
+ run: python scripts/check_requirements.py
 
-  linux:
-    name: linux
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Install GnuCOBOL (so the real COBOL is compiled and run)
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq gnucobol3 || sudo apt-get install -y -qq gnucobol
-          cobc --version | head -1
-      - name: Unit and integration tests
-        run: python -W ignore -m unittest discover -s tests -t . -v
-      - name: End-to-end run (evidence)
-        run: python -W ignore scripts/collect_evidence.py
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: evidence-linux
-          path: evidence/
+ linux:
+ name: linux
+ runs-on: ubuntu-latest
+ timeout-minutes: 25
+ steps:
+ - uses: actions/checkout@v4
+ - uses: actions/setup-python@v5
+ with:
+ python-version: "3.12"
+ - name: Install GnuCOBOL (so the real COBOL is compiled and run)
+ run: |
+ sudo apt-get update -qq
+ sudo apt-get install -y -qq gnucobol3 || sudo apt-get install -y -qq gnucobol
+ cobc --version | head -1
+ - name: Unit and integration tests
+ run: python -W ignore -m unittest discover -s tests -t. -v
+ - name: End-to-end run (evidence)
+ run: python -W ignore scripts/collect_evidence.py
+ - uses: actions/upload-artifact@v4
+ if: always
+ with:
+ name: evidence-linux
+ path: evidence/
 
-  windows:
-    name: windows
-    runs-on: windows-latest
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Tests on Windows (Python twins, like your PC)
-        run: python -W ignore -m unittest discover -s tests -t . -v
+ windows:
+ name: windows
+ runs-on: windows-latest
+ timeout-minutes: 25
+ steps:
+ - uses: actions/checkout@v4
+ - uses: actions/setup-python@v5
+ with:
+ python-version: "3.12"
+ - name: Tests on Windows (Python twins, like your PC)
+ run: python -W ignore -m unittest discover -s tests -t. -v

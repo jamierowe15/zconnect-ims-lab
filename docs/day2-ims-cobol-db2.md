@@ -10,9 +10,9 @@ COBOL programs the API will call, and run the classic nightly batch pattern.
 `ims/CUSTDB.dbd` defines the database as a tree of **segments**:
 
 ```
-CUSTOMER   key CUSTNO (8)                     60 bytes
-  └─ ACCOUNT   key ACCTNO (10)                40 bytes  = copybook ACCTSEG
-       └─ TXN     key TXNSEQ (6)              50 bytes
+CUSTOMER key CUSTNO (8) 60 bytes
+ └─ ACCOUNT key ACCTNO (10) 40 bytes = copybook ACCTSEG
+ └─ TXN key TXNSEQ (6) 50 bytes
 ```
 
 Programs never see the whole database. They see the **PCB** in their
@@ -55,9 +55,9 @@ by transaction code, then scheduled into a free region.
 ```
 python -m zlab ims "/DIS TRAN ALL"
 python -m zlab ims "/DIS ACTIVE"
-python -m zlab ims "/STO TRAN ACCTINQ"     # stop scheduling: messages pile up
+python -m zlab ims "/STO TRAN ACCTINQ" # stop scheduling: messages pile up
 python -m zlab ims "/DIS Q"
-python -m zlab ims "/STA TRAN ACCTINQ"     # queued messages run now
+python -m zlab ims "/STA TRAN ACCTINQ" # queued messages run now
 ```
 
 When a program abends, IMS **stops the transaction** so one bad message
@@ -72,13 +72,13 @@ and `INQRSP.cpy` next to it. Things to notice:
 
 - Fixed format: columns 1-6 sequence, 7 indicator (`*` = comment), 8-72 code.
 - `COPY INQREQ.` pulls in the copybook: the shared record layout. z/OS
-  Connect uses the **same copybooks** to build its JSON mapping (Day 3).
+ Connect uses the **same copybooks** to build its JSON mapping (Day 3).
 - `PIC S9(9)V99 SIGN LEADING SEPARATE` = 9 integer digits, 2 implied decimals,
-  sign as its own character, 12 bytes. Money is never floating point.
+ sign as its own character, 12 bytes. Money is never floating point.
 - `IF ACCT-BALANCE IS NOT NUMERIC`: the check that prevents a real S0C7.
 
 ```
-python -m zlab layout ACCTSEG        # offsets and lengths, handy when reading dumps
+python -m zlab layout ACCTSEG # offsets and lengths, handy when reading dumps
 python -m zlab jcl submit jcl/COBCOMP.jcl
 ```
 
@@ -98,10 +98,10 @@ keeps the COBOL short and portable. The header comment in each program says so.
 1. **CLEANUP**: IDCAMS DELETE + `SET MAXCC=0` (rerunnable).
 2. **UNLOAD** (IMS BMP): GN loop over ACCOUNT segments → temporary `&&ACCTS`.
 3. **CALC** (COBOL INTCALC): monthly interest for active savings accounts.
-   Control totals go to SYSOUT; operations check them.
+ Control totals go to SYSOUT; operations check them.
 4. **APPLY** (IMS BMP, only `IF (CALC.RC = 0)`): GHU + REPL each balance,
-   ISRT a TXN segment, and commit (CHKP) every 2 updates so a failure late
-   in the run doesn't undo everything.
+ ISRT a TXN segment, and commit (CHKP) every 2 updates so a failure late
+ in the run doesn't undo everything.
 
 ```
 python -m zlab jcl submit jcl/INTCALC.jcl
@@ -119,7 +119,7 @@ DB2 sits next to IMS. The transfer API (Day 3) writes an audit row to
 
 ```
 python -m zlab db2 "SELECT * FROM BANK.TRANSFER_AUDIT"
-python -m zlab db2 "SELECT * FROM BANK.NOPE"              # -204
+python -m zlab db2 "SELECT * FROM BANK.NOPE" # -204
 ```
 
 0 ok, +100 no rows, -803 duplicate key, -811 more than one row for a

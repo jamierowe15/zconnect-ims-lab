@@ -2,7 +2,7 @@
 
 Symptom: Nightly job LNTOTAL (program LOANCALC) abended S0C7.
 
-Root cause: Record LN000003 had a left-justified amount "12345  ". PACK turned the trailing blank into sign nibble X'4' (PAMT = 12345004), which is not a valid packed sign, so AP PTOTAL,PAMT at offset 00003A raised a data exception.
+Root cause: Record LN000003 had a left-justified amount "12345 ". PACK turned the trailing blank into sign nibble X'4' (PAMT = 12345004), which is not a valid packed sign, so AP PTOTAL,PAMT at offset 00003A raised a data exception.
 
 Fix: Calculated the failing instruction from the dump: PSW 00007040 - ILC 6 = 0000703A; minus entry point 00007000 = offset 00003A, which the listing shows is AP PTOTAL,PAMT. INREC showed record LN000003. Corrected the amount to 0012345 and reran: RC=0, TOTAL LOANS 00000518105.
 

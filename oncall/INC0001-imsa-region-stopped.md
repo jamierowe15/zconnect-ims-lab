@@ -5,7 +5,7 @@
 | Severity | P1 / P2 / P3 |
 | Paged | <time>, by <Omegamon situation / person> |
 | Customer impact | <what customers could not do, from when to when> |
-| Systems | <ZCSRV1, IMSA, CICSA, QM01, SYSA/SYSB ...> |
+| Systems | <ZCSRV1, IMSA, CICSA, QM01, SYSA/SYSB...> |
 | On-call | <name> |
 
 ## Timeline (local time)

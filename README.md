@@ -1,10 +1,6 @@
 # z/OS Connect & IMS Systems Programmer Lab
 
-A hands-on lab built around the TD **z/OS Connect Systems Programmer**
-posting (Sr z/Connect & IMS, Mainframe & Database Services, R_1503932). It runs
-on an ordinary Windows, Linux or Mac PC with Python: no mainframe needed. Over
-six days you install, configure, secure, patch, deploy, monitor, tune and
-troubleshoot a simulated z/OS stack:
+A hands-on z/OS systems programming lab focused on IBM IMS and z/OS Connect - the kind of work done by Mainframe & Database Services teams that support banking-scale transaction systems. Most of the lab runs on an ordinary Windows, Linux or Mac PC with Python and Bash, using a simulated z/OS stack; selected exercises are designed to run on real z/OS through [IBM Z Xplore](https://www.ibm.com/z/resources/zxplore). Over seven days you install, configure, secure, patch, deploy, monitor, tune and troubleshoot IMS, z/OS Connect, CICS, MQ and Db2, then handle System Automation, Parallel Sysplex failover and Assembler dump analysis, working realistic on-call incidents end to end:
 
 ```
 REST client ─▶ z/OS Connect (ZCSRV1) ─▶ IMS IMSA  (CUSTDB, transactions ACCTINQ / CUSTLST, COBOL)
@@ -25,6 +21,23 @@ REST client ─▶ z/OS Connect (ZCSRV1) ─▶ IMS IMSA  (CUSTDB, transactions 
 `REQUIREMENTS.md` maps every requirement to files and tests; CI checks it on
 every pull request. Each day has a guide in `docs/` with exercises and a
 checkpoint list.
+
+## Prerequisites
+
+- **IBM Z Xplore Concepts badge (required).** Earn the IBM Z Xplore Fundamentals and Concepts badges before starting this lab. The real z/OS exercises assume you have completed them, and IBM Z Xplore's Terms of Use apply to all work done on its systems. Sign up free at https://www.ibm.com/z/resources/zxplore.
+- Python 3 and Bash (Git Bash, MSYS2 or WSL on Windows).
+- Git, plus the GitHub CLI (`gh`) if you want the scripts to open pull requests.
+
+## Real z/OS vs simulated
+
+| Part | Where it runs |
+|---|---|
+| Days 1-6 (IMS, z/OS Connect, CICS, MQ, SMP/E, performance) | Simulated on PC |
+| Day 7 System Automation and Parallel Sysplex | Simulated on PC |
+| Day 7 Assembler (LOANCALC, real S0C7) | Real z/OS - IBM Z Xplore (after the Concepts badge) |
+| Day 7 Db2 catalog queries | Real z/OS - IBM Z Xplore (after the Concepts badge) |
+
+This is an independent learning project. It is not affiliated with or endorsed by IBM.
 
 ## Quick start
 

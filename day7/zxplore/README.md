@@ -1,5 +1,7 @@
 # Day 7 on real z/OS (IBM Z Xplore)
 
+**Before you start:** complete the IBM Z Xplore Fundamentals and Concepts badges first. These exercises are only for learners who have earned the Concepts badge, and IBM Z Xplore's Terms of Use apply.
+
 These two parts run on a real mainframe, so they are real z/OS experience, not simulation.
 Your Z Xplore user ID is assumed to be **Z67944** (set `ZX_USER=...` before building to change it).
 

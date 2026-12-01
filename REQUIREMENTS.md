@@ -1,9 +1,9 @@
-# Requirement coverage: z/OS Connect Systems Programmer (TD, R_1503932)
+# Requirement coverage: z/OS Connect Systems Programmer (TD)
 
 Posting: "Sr z/Connect & IMS Systems Programmer", Mainframe & Database Services,
 Mainframe Delivery, Infrastructure and Engineering. Toronto, hybrid.
 
-Each row quotes a line from the posting, says which part of it the row covers,
+Each row quotes a line from the role, says which part of it the row covers,
 the lab day, the files that do it, and the automated tests that prove it.
 `python scripts/check_requirements.py` (also run by CI) fails if any listed
 file or test is missing for the days built so far.

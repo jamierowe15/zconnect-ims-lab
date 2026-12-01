@@ -1,6 +1,6 @@
 # Day 7 - System Automation, Parallel Sysplex, Db2 and Assembler (v1.2)
 
-Day 7 closes the remaining gaps in the posting's skills list:
+Day 7 closes the remaining gaps in the role's skills list:
 System Automation, Sysplex, Db2 and Assembler.
 Everything runs from one script: `bash zconnect-ims-day7.sh <command>`.
 Tip: `alias d7='bash zconnect-ims-day7.sh'` and then `d7 status`.

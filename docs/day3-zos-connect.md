@@ -10,12 +10,12 @@ and back.
 
 ```
 mobile app ──HTTPS/JSON──▶ z/OS Connect ──copybook record──▶ IMS transaction ACCTINQ (COBOL)
- │ 1 authenticate (RACF) ──COMMAREA──▶ CICS program ACCTUPD (COBOL)
- │ 2 authorize (EJBROLE) ├─ IMS REPL (balances)
- │ 3 JSON → copybook ├─ DB2 INSERT (audit)
- │ 4 call IMS / CICS └─ MQ PUT (event)
- │ 5 copybook → JSON, return code → HTTP status
- └─ API requester: mainframe → outside REST API
+                             │  1 authenticate (RACF)      ──COMMAREA──▶ CICS program ACCTUPD (COBOL)
+                             │  2 authorize (EJBROLE)                     ├─ IMS REPL (balances)
+                             │  3 JSON → copybook                         ├─ DB2 INSERT (audit)
+                             │  4 call IMS / CICS                         └─ MQ PUT (event)
+                             │  5 copybook → JSON, return code → HTTP status
+                             └─ API requester: mainframe → outside REST API
 ```
 
 The three kinds of file (all in `zosconnect/`):
@@ -43,16 +43,16 @@ Or from any HTTP tool: `curl -u APIUSER:LAB2026 "http://127.0.0.1:9080/banking/v
 For `GET /banking/v1/accounts/1000000001?customerNumber=00000001`:
 
 1. `openapi.json` path `/accounts/{accountNumber}` → service `acctinq`, and
- `x-zcon-request` fills `inqAcctNo` from the path and `inqCustNo` from the query.
+   `x-zcon-request` fills `inqAcctNo` from the path and `inqCustNo` from the query.
 2. `acctinq.json` says: IMS transaction ACCTINQ, request copybook INQREQ.
- `copybook.to_record` builds the 26-byte input message.
+   `copybook.to_record` builds the 26-byte input message.
 3. IMS queues it, schedules ACCTINQ, does the GU, runs the COBOL.
 4. The 68-byte INQRSP record comes back; `from_record` turns it into JSON;
- `responseFields` renames the fields for the API.
+   `responseFields` renames the fields for the API.
 5. `RSP-RETURN-CODE` → HTTP status through `errorMapping`. **But at this
- product level a missing account still returns 200.** Try
- `.../accounts/1999999999?...`. That's a product defect (APAR PH90002),
- fixed on Day 4 with a PTF.
+   product level a missing account still returns 200.** Try
+   `.../accounts/1999999999?...`. That's a product defect (APAR PH90002),
+   fixed on Day 4 with a PTF.
 
 `python -m zlab layout INQRSP` shows the byte offsets. When a mapping is
 wrong, those offsets are where you look.
@@ -62,15 +62,15 @@ wrong, those offsets are where you look.
 - No credentials → **401**; wrong password → **401** (and `ICH408I` in SYSLOG).
 - Valid user without EJBROLE READ (`--user NOROLE`) → **403**.
 - `ZCINVOKE` may call APIs; only `ZCADMIN` may stop/start them:
- ```
- python -m zlab zcee call PUT "/zosConnect/apis/banking-v1?status=stopped" # 403
- python -m zlab zcee call PUT "/zosConnect/apis/banking-v1?status=stopped" --user APIADMIN # 200
- python -m zlab zcee call GET "/banking/v1/accounts/1000000001?customerNumber=00000001" # 503
- python -m zlab zcee call PUT "/zosConnect/apis/banking-v1?status=started" --user APIADMIN
- ```
+  ```
+  python -m zlab zcee call PUT "/zosConnect/apis/banking-v1?status=stopped"                  # 403
+  python -m zlab zcee call PUT "/zosConnect/apis/banking-v1?status=stopped" --user APIADMIN  # 200
+  python -m zlab zcee call GET "/banking/v1/accounts/1000000001?customerNumber=00000001"     # 503
+  python -m zlab zcee call PUT "/zosConnect/apis/banking-v1?status=started" --user APIADMIN
+  ```
 - **TLS**: `python -m zlab tls gen` creates a certificate; HTTPS listens on
- 9443 (TLS 1.2+). `python -m zlab zcee call GET /zosConnect/info --https`.
- Setting `requireSecure="true"` in server.xml makes plain HTTP refuse API calls.
+  9443 (TLS 1.2+). `python -m zlab zcee call GET /zosConnect/info --https`.
+  Setting `requireSecure="true"` in server.xml makes plain HTTP refuse API calls.
 
 ## 5. CICS: the transfer
 
@@ -83,7 +83,7 @@ queue can't block payments. That trade-off is discussed in `docs/architecture.md
 
 ```
 python -m zlab cics "CEMT I PROG(ACCTUPD)"
-python -m zlab cics "CEMT S PROG(ACCTUPD) DISABLED" # then try a transfer: 503, abend AEI0
+python -m zlab cics "CEMT S PROG(ACCTUPD) DISABLED"     # then try a transfer: 503, abend AEI0
 python -m zlab cics "CEMT S PROG(ACCTUPD) ENABLED"
 python -m zlab db2 "SELECT FROM_ACCT, TO_ACCT, AMOUNT, MESSAGE FROM BANK.TRANSFER_AUDIT"
 ```
@@ -93,7 +93,7 @@ python -m zlab db2 "SELECT FROM_ACCT, TO_ACCT, AMOUNT, MESSAGE FROM BANK.TRANSFE
 ```
 python -m zlab mq "DISPLAY QLOCAL(BANK.*)"
 python -m zlab mq consume
-python -m zlab mq consume --fail-on BACKLOG # watch backout counts and the BOQ
+python -m zlab mq consume --fail-on BACKLOG     # watch backout counts and the BOQ
 ```
 
 The rules: messages put under **syncpoint** are invisible until COMMIT; a
@@ -105,9 +105,9 @@ Reason codes to know: 2033 no message, 2051 put inhibited, 2053 queue full,
 ## 7. TCP/IP and the API requester
 
 - HTTP 9080, HTTPS 9443, and the FX mock on 9180. Everything binds to
- 127.0.0.1 only.
+  127.0.0.1 only.
 - **API requester** is the other direction: a mainframe program calling an
- outside API. `python -m zlab zcee apireq fxrates USD`.
+  outside API. `python -m zlab zcee apireq fxrates USD`.
 - `/metrics` publishes Prometheus-style counters; Omegamon reads them on Day 5.
 
 ## Checkpoint

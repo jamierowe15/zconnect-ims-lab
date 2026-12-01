@@ -17,10 +17,10 @@ python -m zlab perf wlm
 
 ## 3. Likely causes
 - **WAIT high, EXEC normal**: not enough servers. IMS regions stopped or too
- few for the load, or CICS at MAXTASKS. Confirm with `/DIS ACTIVE` and `perf capacity`.
+  few for the load, or CICS at MAXTASKS. Confirm with `/DIS ACTIVE` and `perf capacity`.
 - **EXEC high**: the work is starved. Something at the same or higher WLM
- importance is using the CPU (`perf cpu`, `D A,L`), often misclassified work.
- On a real system also check I/O and DB2/IMS lock waits.
+  importance is using the CPU (`perf cpu`, `D A,L`), often misclassified work.
+  On a real system also check I/O and DB2/IMS lock waits.
 - **Everything slow after a change**: maintenance (RB06) or a config deploy.
 
 ## 4. Fix

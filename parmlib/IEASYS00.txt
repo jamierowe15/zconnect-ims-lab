@@ -1,3 +1,3 @@
-/* IEASYS00: system parameters read at IPL. Each keyword names the */
-/* suffix of another PARMLIB member to use, e.g. PROG=00 -> PROG00. */
+/* IEASYS00: system parameters read at IPL. Each keyword names the    */
+/* suffix of another PARMLIB member to use, e.g. PROG=00 -> PROG00.   */
 LNK=00,PROG=00,SMF=00,SSN=00,OMVS=00,CMD=00,CLOCK=00,LPA=00

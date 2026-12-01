@@ -8,11 +8,11 @@ HTTP 500 BAQR0410E on every call means nobody can authenticate: P1.
 
 ## 2. Look (don't change anything yet)
 ```
-python -m zlab zcee log -n 20 (CWWKB0104I: authorized service group not available)
+python -m zlab zcee log -n 20                 (CWWKB0104I: authorized service group not available)
 python -m zlab zos "D PROG,APF"
 python -m zlab zos "D IPLINFO"
 python -m zlab zos parmlib show PROG00
-python -m zlab syslog --grep IEA000I (dynamic APF changes lost at the last IPL?)
+python -m zlab syslog --grep IEA000I          (dynamic APF changes lost at the last IPL?)
 ```
 
 ## 3. Likely causes

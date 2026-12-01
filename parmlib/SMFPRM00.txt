@@ -1,6 +1,6 @@
-/* SMFPRM00: what SMF records. Performance work starts here: no */
-/* records, no analysis. 30 = jobs/steps, 70-79 = RMF, 110 = CICS, */
-/* 116 = MQ, 120 = WebSphere/Liberty, 123 = z/OS Connect. */
+/* SMFPRM00: what SMF records. Performance work starts here: no      */
+/* records, no analysis. 30 = jobs/steps, 70-79 = RMF, 110 = CICS,   */
+/* 116 = MQ, 120 = WebSphere/Liberty, 123 = z/OS Connect.            */
 ACTIVE
 DSNAME(SYS1.MAN1,SYS1.MAN2)
 SYS(TYPE(30,70:79,110,116,120,123),INTERVAL(001500),NODETAIL)

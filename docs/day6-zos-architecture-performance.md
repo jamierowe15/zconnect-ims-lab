@@ -4,7 +4,7 @@
 be able to answer "why is it slow?" with numbers instead of guesses.
 
 **Posting lines covered:** "an understanding of z/OS component and architecture",
-"Performance analysis skills", "Exposure to... z/OS Performance", and the
+"Performance analysis skills", "Exposure to ... z/OS Performance", and the
 "WAS z/OS" part of the consulting sentence (R24 to R27).
 
 ## 1. Address spaces: what is actually running
@@ -66,8 +66,8 @@ SAF services and every call fails.
 **Dynamic vs permanent** is the lesson that bites people:
 
 ```
-python -m zlab zos "SETPROG APF,ADD,DSNAME=ZLAB.LOADLIB,SMS" # works now...
-python -m zlab zos ipl #...and is gone after the next IPL
+python -m zlab zos "SETPROG APF,ADD,DSNAME=ZLAB.LOADLIB,SMS"   # works now...
+python -m zlab zos ipl                                          # ...and is gone after the next IPL
 ```
 
 A `SETPROG` changes the running system only. If PROGxx isn't updated as well,
@@ -119,8 +119,8 @@ start the server, and generate load:
 ```
 python -m zlab perf enable
 python -m zlab zcee start
-python -m zlab perf run # 24 requests/second, arriving at random, for 6 seconds
-python -m zlab perf report # the last run (add --minutes N for a time window)
+python -m zlab perf run                     # 24 requests/second, arriving at random, for 6 seconds
+python -m zlab perf report                  # the last run (add --minutes N for a time window)
 python -m zlab perf cpu --minutes 1
 ```
 
@@ -132,20 +132,20 @@ Read the report in this order, every time:
 
 1. **Is the goal met?** PI and %GOAL for ONLINE_API.
 2. **Where does the time go?** If WAIT is large while EXEC is normal, you're
- short of servers (IMS regions, CICS tasks). If EXEC itself is slow, the
- work is short of CPU (or waiting on I/O or locks on a real system), and the
- queueing is a knock-on effect.
+   short of servers (IMS regions, CICS tasks). If EXEC itself is slow, the
+   work is short of CPU (or waiting on I/O or locks on a real system), and the
+   queueing is a knock-on effect.
 3. **Who's using the resource?** `perf cpu` and `zos "D A,L"`: which address
- space, in which service class.
+   space, in which service class.
 4. **Change one thing, measure again.** Same load, same window length.
 
 Experiments to run:
 
 ```
-python -m zlab ims "/STO REGION 2" # half the IMS capacity: watch WAIT and PI jump
+python -m zlab ims "/STO REGION 2"      # half the IMS capacity: watch WAIT and PI jump
 python -m zlab perf run ; python -m zlab perf report
 python -m zlab ims "/STA REGION 2"
-python -m zlab perf capacity --growth 50 # how many regions for 50% more business? (uses the last perf run)
+python -m zlab perf capacity --growth 50     # how many regions for 50% more business? (uses the last perf run)
 ```
 
 `perf capacity` uses **Little's law**: busy servers = arrival rate × service time.
@@ -172,5 +172,5 @@ python -m zlab drill start 9
 - [ ] I can explain dynamic vs permanent changes (SETPROG vs PROGxx) and why IPLs expose the difference.
 - [ ] I can read a workload report: PI, WAIT vs EXEC, and say what to check next.
 - [ ] I can size regions with Little's law and explain the 70% target.
-- [ ] I resolved drills 9-11 myself (`evidence/drill9.txt`...).
+- [ ] I resolved drills 9-11 myself (`evidence/drill9.txt` ...).
 - [ ] `python -m unittest tests.test_day6` passes.

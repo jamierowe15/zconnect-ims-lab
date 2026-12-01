@@ -2,28 +2,28 @@
  Offsets are illustrative; macro expansions (OPEN/GET/PUT/CLOSE) are collapsed.
  When you assemble on Z Xplore, compare with the real listing - offsets will differ.
 
- LOC SOURCE STATEMENT
- 000000 STM R14,R12,12(R13)
- 000004 BALR R12,0
- 000006 USING *,R12
- 000006 ST R13,SAVE+4
- 00000A LA R2,SAVE
- 00000E ST R2,8(,R13)
- 000012 LR R13,R2
- 000014 OPEN (INDCB,(INPUT),OUTDCB,(OUTPUT)) (expansion 000014-000027)
- 000028 LOOP GET INDCB,INREC (expansion 000028-000033)
- 000034 PACK PAMT,INAMT 6 bytes
- 00003A AP PTOTAL,PAMT 6 bytes
- 000040 AP PCOUNT,=P'1' 6 bytes
- 000046 B LOOP
- 00004A EOF MVC OUTREC,BLANKS
-...
- Data area: INREC (80) INID CL8 INAMT CL7 PAMT PL4 PTOTAL PL6 PCOUNT PL3
+   LOC     SOURCE STATEMENT
+ 000000    STM   R14,R12,12(R13)
+ 000004    BALR  R12,0
+ 000006    USING *,R12
+ 000006    ST    R13,SAVE+4
+ 00000A    LA    R2,SAVE
+ 00000E    ST    R2,8(,R13)
+ 000012    LR    R13,R2
+ 000014    OPEN  (INDCB,(INPUT),OUTDCB,(OUTPUT))     (expansion 000014-000027)
+ 000028    LOOP  GET INDCB,INREC                     (expansion 000028-000033)
+ 000034    PACK  PAMT,INAMT                          6 bytes
+ 00003A    AP    PTOTAL,PAMT                         6 bytes
+ 000040    AP    PCOUNT,=P'1'                        6 bytes
+ 000046    B     LOOP
+ 00004A    EOF   MVC OUTREC,BLANKS
+   ...
+ Data area: INREC (80)  INID CL8  INAMT CL7  PAMT PL4  PTOTAL PL6  PCOUNT PL3
 
  Reading a program check:
- PSW instruction address = address of the NEXT instruction
- ILC (instruction length code) = length of the failing instruction in bytes
- failing instruction address = PSW address - ILC
- offset in module = failing address - load point (entry point)
- Packed decimal: each byte = 2 digits, last nibble = sign (C/F = +, D = -)
- S0C7 (data exception) = a packed field has an invalid digit or sign
+   PSW instruction address = address of the NEXT instruction
+   ILC (instruction length code) = length of the failing instruction in bytes
+   failing instruction address = PSW address - ILC
+   offset in module            = failing address - load point (entry point)
+   Packed decimal: each byte = 2 digits, last nibble = sign (C/F = +, D = -)
+   S0C7 (data exception) = a packed field has an invalid digit or sign

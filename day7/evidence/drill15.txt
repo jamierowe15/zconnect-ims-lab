@@ -1,0 +1,5 @@
+Drill 15 - Assembler - S0C7 dump analysis
+Resolved: 2026-12-01 13:07:23
+Time to resolve: 1.3 min (target 30)
+Hints used: 0
+Environment: simulated on PC (see day7/README.md)

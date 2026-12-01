@@ -1,0 +1,5 @@
+Drill 13 - Parallel Sysplex - LPAR failure and VIPA takeover
+Resolved: 2026-12-01 13:01:47
+Time to resolve: 3.7 min (target 30)
+Hints used: 0
+Environment: simulated on PC (see day7/README.md)

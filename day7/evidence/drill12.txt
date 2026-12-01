@@ -1,0 +1,5 @@
+Drill 12 - System Automation - z/OS Connect restart loop
+Resolved: 2026-12-01 12:54:40
+Time to resolve: 2.1 min (target 30)
+Hints used: 0
+Environment: simulated on PC (see day7/README.md)

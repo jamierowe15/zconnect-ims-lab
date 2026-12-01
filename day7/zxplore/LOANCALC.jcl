@@ -1,0 +1,9 @@
+//LOANCALC JOB (ACCT),'DAY7 ASM',CLASS=A,MSGCLASS=X,NOTIFY=&SYSUID
+//* Assemble, link and run LOANCALC.  If ASMACLG is not found, use the
+//* assemble/link/go JCL from your Z Xplore ASM challenge and keep the
+//* C.SYSIN / G.INDD / G.OUTDD / G.SYSUDUMP lines below.
+//ASM      EXEC ASMACLG
+//C.SYSIN  DD DSN=Z67944.DAY7.SOURCE(LOANCALC),DISP=SHR
+//G.INDD   DD DSN=Z67944.DAY7.DATA(LOANSBAD),DISP=SHR
+//G.OUTDD  DD SYSOUT=*
+//G.SYSUDUMP DD SYSOUT=*

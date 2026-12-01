@@ -1,0 +1,5 @@
+Drill 14 - Db2 - lock timeout and bad access path
+Resolved: 2026-12-01 13:04:23
+Time to resolve: 0.8 min (target 30)
+Hints used: 0
+Environment: simulated on PC (see day7/README.md)

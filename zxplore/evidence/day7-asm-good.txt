@@ -1,0 +1,638 @@
+# Day 7 HLASM clean rerun - real z/OS (IBM Z Xplore), 2026-12-03 18:34
+# job JOB05112  retcode: CC 0000
+
+Spool file: JESMSGLG (ID #2, Step: JES2)
+1                   J E S 2  J O B  L O G  --  S Y S T E M  S 0 W 1  --  N O D E  S V S C J E S 2
+0
+ 17.34.48 JOB05112 ---- THURSDAY,  03 DEC 2026 ----
+ 17.34.48 JOB05112  IRR010I  USERID Z67944   IS ASSIGNED TO THIS JOB.
+ 17.34.49 JOB05112  ICH70001I Z67944   LAST ACCESS AT 17:34:40 ON THURSDAY, DECEMBER 3, 2026
+ 17.34.49 JOB05112  $HASP373 ZLDAY7G  STARTED - INIT 1    - CLASS A        - SYS S0W1
+ 17.34.49 JOB05112  -                                      -----TIMINGS (MINS.)------                          -----PAGING COUNTS----
+ 17.34.49 JOB05112  -STEPNAME PROCSTEP    RC   EXCP   CONN       TCB       SRB  CLOCK          SERV  WORKLOAD  PAGE  SWAP   VIO SWAPS
+ 17.34.49 JOB05112  -ASM                  00     78      9       .00       .00     .0            14  BATCH        0     0     0     0
+ 17.34.50 JOB05112  -LKED                 00     51      1       .00       .00     .0             5  BATCH        0     0     0     0
+ 17.34.50 JOB05112  -GO                   00     28      1       .00       .00     .0             3  BATCH        0     0     0     0
+ 17.34.50 JOB05112  -ZLDAY7G  ENDED.  NAME-DAY7 ASM             TOTAL TCB CPU TIME=      .00 TOTAL ELAPSED TIME=    .0
+ 17.34.50 JOB05112  $HASP395 ZLDAY7G  ENDED - RC=0000
+0------ JES2 JOB STATISTICS ------
+-  03 DEC 2026 JOB EXECUTION DATE
+-           21 CARDS READ
+-          612 SYSOUT PRINT RECORDS
+-            0 SYSOUT PUNCH RECORDS
+-           41 SYSOUT SPOOL KBYTES
+-         0.01 MINUTES EXECUTION TIME
+
+Spool file: JESJCL (ID #3, Step: JES2)
+        1 //ZLDAY7G JOB ,'DAY7 ASM'                                               JOB05112
+          //*  Day 7 - assemble (ASMA90), bind (IEWL) and run LOANCALC (HLASM)
+          //*  against LOANSGD. No catalogued procedure needed.
+        2 //ASM      EXEC PGM=ASMA90,PARM='OBJECT,NODECK'
+        3 //SYSLIB   DD DISP=SHR,DSN=SYS1.MACLIB
+        4 //         DD DISP=SHR,DSN=SYS1.MODGEN
+        5 //SYSUT1   DD UNIT=SYSDA,SPACE=(CYL,(1,1))
+        6 //SYSPRINT DD SYSOUT=*
+        7 //SYSLIN   DD DSN=&&OBJ,DISP=(NEW,PASS),UNIT=SYSDA,
+          //            SPACE=(TRK,(5,5)),DCB=(RECFM=FB,LRECL=80,BLKSIZE=3200)
+        8 //SYSIN    DD DISP=SHR,DSN=Z67944.SOURCE(LOANCALC)
+        9 //LKED     EXEC PGM=IEWL,PARM='LIST,MAP,XREF',COND=(4,LT,ASM)
+       10 //SYSLIN   DD DSN=&&OBJ,DISP=(OLD,DELETE)
+       11 //SYSLMOD  DD DISP=SHR,DSN=Z67944.LOAD(LOANCALC)
+       12 //SYSUT1   DD UNIT=SYSDA,SPACE=(CYL,(1,1))
+       13 //SYSPRINT DD SYSOUT=*
+       14 //GO       EXEC PGM=LOANCALC,COND=((4,LT,ASM),(4,LT,LKED))
+       15 //STEPLIB  DD DISP=SHR,DSN=Z67944.LOAD
+       16 //INDD     DD DISP=SHR,DSN=Z67944.SOURCE(LOANSGD)
+       17 //OUTDD    DD SYSOUT=*,RECFM=FB,LRECL=80
+       18 //SYSUDUMP DD DUMMY
+
+Spool file: JESYSMSG (ID #4, Step: JES2)
+ ICH70001I Z67944   LAST ACCESS AT 17:34:40 ON THURSDAY, DECEMBER 3, 2026
+ IEFA111I ZLDAY7G IS USING THE FOLLOWING JOB RELATED SETTINGS:
+          SWA=ABOVE,TIOT SIZE=32K,DSENQSHR=DISALLOW,GDGBIAS=JOB
+ IEF236I ALLOC. FOR ZLDAY7G ASM
+ IEF237I 1001 ALLOCATED TO SYSLIB
+ IEF237I 1001 ALLOCATED TO
+ IGD100I VIO ALLOCATED TO DDNAME SYSUT1   DATACLAS (        )
+ IEF237I JES2 ALLOCATED TO SYSPRINT
+ IGD100I VIO ALLOCATED TO DDNAME SYSLIN   DATACLAS (        )
+ IGD103I SMS ALLOCATED TO DDNAME SYSIN
+ IEF142I ZLDAY7G ASM - STEP WAS EXECUTED - COND CODE 0000
+ IEF285I   SYS1.MACLIB                                  KEPT
+ IEF285I   VOL SER NOS= VTMVSC.
+ IEF285I   SYS1.MODGEN                                  KEPT
+ IEF285I   VOL SER NOS= VTMVSC.
+ IEF285I   SYS26337.T173449.RA000.ZLDAY7G.R0109859      DELETED
+ IEF285I   Z67944.ZLDAY7G.JOB05112.D0000101.?           SYSOUT
+ IEF285I   SYS26337.T173449.RA000.ZLDAY7G.OBJ.H01       PASSED
+ IGD104I Z67944.SOURCE                                RETAINED,  DDNAME=SYSIN
+ IEF373I STEP/ASM     /START 2026337.1734
+ IEF032I STEP/ASM     /STOP  2026337.1734
+         CPU:     0 HR  00 MIN  00.01 SEC    SRB:     0 HR  00 MIN  00.00 SEC
+         VIRT:   256K  SYS:   268K  EXT:    32768K  SYS:    11664K
+         ATB- REAL:                  1292K  SLOTS:                     0K
+              VIRT- ALLOC:      21M SHRD:       0M
+ IEF236I ALLOC. FOR ZLDAY7G LKED
+ IEF237I VIO  ALLOCATED TO SYSLIN
+ IGD103I SMS ALLOCATED TO DDNAME SYSLMOD
+ IGD100I VIO ALLOCATED TO DDNAME SYSUT1   DATACLAS (        )
+ IEF237I JES2 ALLOCATED TO SYSPRINT
+ IEF142I ZLDAY7G LKED - STEP WAS EXECUTED - COND CODE 0000
+ IEF285I   SYS26337.T173449.RA000.ZLDAY7G.OBJ.H01       DELETED
+ IGD104I Z67944.LOAD                                  RETAINED,  DDNAME=SYSLMOD
+ IEF285I   SYS26337.T173449.RA000.ZLDAY7G.R0109860      DELETED
+ IEF285I   Z67944.ZLDAY7G.JOB05112.D0000102.?           SYSOUT
+ IEF373I STEP/LKED    /START 2026337.1734
+ IEF032I STEP/LKED    /STOP  2026337.1734
+         CPU:     0 HR  00 MIN  00.00 SEC    SRB:     0 HR  00 MIN  00.00 SEC
+         VIRT:    92K  SYS:   256K  EXT:     1640K  SYS:    11408K
+         ATB- REAL:                  1280K  SLOTS:                     0K
+              VIRT- ALLOC:      18M SHRD:       0M
+ IEF236I ALLOC. FOR ZLDAY7G GO
+ IGD103I SMS ALLOCATED TO DDNAME STEPLIB
+ IGD103I SMS ALLOCATED TO DDNAME INDD
+ IEF237I JES2 ALLOCATED TO OUTDD
+ IEF237I DMY  ALLOCATED TO SYSUDUMP
+ IEF142I ZLDAY7G GO - STEP WAS EXECUTED - COND CODE 0000
+ IGD104I Z67944.LOAD                                  RETAINED,  DDNAME=STEPLIB
+ IGD104I Z67944.SOURCE                                RETAINED,  DDNAME=INDD
+ IEF285I   Z67944.ZLDAY7G.JOB05112.D0000103.?           SYSOUT
+ IEF373I STEP/GO      /START 2026337.1734
+ IEF032I STEP/GO      /STOP  2026337.1734
+         CPU:     0 HR  00 MIN  00.00 SEC    SRB:     0 HR  00 MIN  00.00 SEC
+         VIRT:    48K  SYS:   260K  EXT:        4K  SYS:    11656K
+         ATB- REAL:                  1280K  SLOTS:                     0K
+              VIRT- ALLOC:      18M SHRD:       0M
+ IEF375I  JOB/ZLDAY7G /START 2026337.1734
+ IEF033I  JOB/ZLDAY7G /STOP  2026337.1734
+         CPU:     0 HR  00 MIN  00.01 SEC    SRB:     0 HR  00 MIN  00.00 SEC
+
+Spool file: SYSPRINT (ID #101, Step: ASM)
+»
+                                         High Level Assembler Option Summary                   (PTF UO07449)   Page    1
+                                                                                            HLASM R6.0  2026/12/03 17.34
+  No Overriding ASMAOPT Parameters
+  Overriding Parameters-  OBJECT,NODECK
+  No Process Statements
+
+
+  Options for this Assembly
+                    NOADATA
+                      ALIGN
+                    NOASA
+                      ASCII(00819)
+                      BATCH
+                      CA(LOCAL)
+                      CE(LOCAL)
+                      CODEPAGE(01148)
+                    NOCOMPAT
+                      CU(LOCAL)
+                    NODATAMAP
+                    NODBCS
+3 PARM/OPTION       NODECK
+                      DXREF
+                      EBCDIC(00037)
+                      ESD
+                    NOEXIT
+                      FAIL(NOMSG,NOMNOTE,MAXERRS(500))
+                      FLAG(0,ALIGN,CONT,EXLITW,NOIMPLEN,NOLONGER,NOPAGE0,PUSH,RECORD,RENT,NOSIGNED,NOSUBSTR,NOTRUNC,
+                           USING0)
+                    NOFOLD
+                    NOGOFF
+                      ILMA
+                    NOINFO
+                      LANGUAGE(EN)
+                    NOLIBMAC
+                      LINECOUNT(60)
+                      LIST(121)
+                      MACHINE(,NOLIST)
+                      MXREF(SOURCE)
+3 PARM/OPTION         OBJECT
+                      OPTABLE(UNI,NOLIST)
+                    NOPCONTROL
+                    NOPESTOP
+                    NOPROFILE
+                    NORA2
+                    NORENT
+                      RLD
+                      RXREF
+                      SECTALGN(8)
+                      SIZE(MAX)
+                    NOSUPRWARN
+                      SYSPARM()
+                    NOTERM
+                    NOTEST
+                      THREAD
+                    NOTRANSLATE
+                      TYPECHECK(MAGNITUDE,REGISTER,SIGNED)
+»
+                                         High Level Assembler Option Summary                   (PTF UO07449)   Page    2
+                                                                                            HLASM R6.0  2026/12/03 17.34
+                      UNICODE(01200)
+                      USING(NOLIMIT,MAP,WARN(15))
+                    NOWORKFILE
+                      XREF(SHORT,UNREFS)
+
+  No Overriding DD Names
+»
+                                              External Symbol Dictionary                                       Page    3
+Symbol   Type   Id     Address  Length   Owner Id Flags Alias-of                            HLASM R6.0  2026/12/03 17.34
+LOANCALC  SD 00000001 00000000 000002A5             01
+»
+                                                                                                               Page    4
+  Active Usings: None
+  Loc  Object Code    Addr1 Addr2  Stmt   Source Statement                                  HLASM R6.0  2026/12/03 17.34
+                                      1 *--------------------------------------------------------------------
+                                      2 * LOANCALC - total the loan amounts in a sequential file
+                                      3 *   INDD : FB 80, cols 1-8 loan id, cols 9-15 amount (zoned decimal)
+                                      4 *   OUTDD: one line "TOTAL LOANS nnnnnnnnnnn"
+                                      5 * A left-justified amount (trailing blank) gives an invalid packed
+                                      6 * sign, so the AP instruction abends S0C7 - that is the drill.
+                                      7 * Note: column 72 must stay blank (it marks a continuation).
+                                      8 *--------------------------------------------------------------------
+000000                00000 002A5     9 LOANCALC CSECT
+                                     10 LOANCALC AMODE 24
+                                     11 LOANCALC RMODE 24
+                                     12          YREGS
+                      00000          14+R0       EQU   0                                                        01-YREGS
+                      00001          15+R1       EQU   1                                                        01-YREGS
+                      00002          16+R2       EQU   2                                                        01-YREGS
+                      00003          17+R3       EQU   3                                                        01-YREGS
+                      00004          18+R4       EQU   4                                                        01-YREGS
+                      00005          19+R5       EQU   5                                                        01-YREGS
+                      00006          20+R6       EQU   6                                                        01-YREGS
+                      00007          21+R7       EQU   7                                                        01-YREGS
+                      00008          22+R8       EQU   8                                                        01-YREGS
+                      00009          23+R9       EQU   9                                                        01-YREGS
+                      0000A          24+R10      EQU   10                                                       01-YREGS
+                      0000B          25+R11      EQU   11                                                       01-YREGS
+                      0000C          26+R12      EQU   12                                                       01-YREGS
+                      0000D          27+R13      EQU   13                                                       01-YREGS
+                      0000E          28+R14      EQU   14                                                       01-YREGS
+                      0000F          29+R15      EQU   15                                                       01-YREGS
+000000 90EC D00C            0000C    31          STM   R14,R12,12(R13)    save caller's registers
+000004 05C0                          32          BALR  R12,0              establish base register
+                 R:C  00006          33          USING *,R12
+000006 50D0 C14A            00150    34          ST    R13,SAVE+4         chain save areas
+00000A 4120 C146            0014C    35          LA    R2,SAVE
+00000E 5020 D008            00008    36          ST    R2,8(,R13)
+000012 18D2                          37          LR    R13,R2
+                                     38          OPEN  (INDCB,(INPUT),OUTDCB,(OUTPUT))
+000014                               40+         CNOP  0,4                      Align list to word              01-OPEN
+000014 4D10 C01A            00020    41+         BAS   1,*+12                   Load reg 1 with list address    01-OPEN
+000018 00                            42+         DC    AL1(0)                   Option byte                     01-OPEN
+000019 00008C                        43+         DC    AL3(INDCB)               DCB or ACB address              01-OPEN
+00001C 8F                            44+         DC    AL1(143)                 Option byte                     01-OPEN
+00001D 0000EC                        45+         DC    AL3(OUTDCB)              DCB or ACB address              01-OPEN
+000020 0A13                          46+         SVC   19                       Issue OPEN SVC                  01-OPEN
+                                     47 LOOP     GET   INDCB,INREC        read next record
+000022 4110 C086            0008C    51+LOOP     LA    1,INDCB                           LOAD PARAMETER REG 1   02-IHBIN
+000026 4100 C18E            00194    52+         LA    0,INREC                           LOAD PARAMETER REG 0   02-IHBIN
+00002A 1FFF                          53+         SLR   15,15                    CLEAR REGISTER             @L1A 01-GET
+00002C BFF7 1031            00031    54+         ICM   15,7,49(1)               LOAD GET ROUTINE ADDR      @L1C 01-GET
+000030 0DEF                          55+         BASR  14,15                    LINK TO GET ROUTINE        @L3C 01-GET
+000032 F236 C1DE C196 001E4 0019C    56          PACK  PAMT,INAMT         zoned -> packed
+000038 FA53 C1E2 C1DE 001E8 001E4    57          AP    PTOTAL,PAMT        add to total <- S0C7 here
+00003E FA20 C1E8 C29E 001EE 002A4    58          AP    PCOUNT,=P'1'
+i000044 47F0 C01C            00022    59          B     LOOP
+                                                                                                               Page    5
+  Active Usings: LOANCALC+X'6',R12
+  Loc  Object Code    Addr1 Addr2  Stmt   Source Statement                                  HLASM R6.0  2026/12/03 17.34
+000048 D24F C1EB C23B 001F1 00241    60 EOF      MVC   OUTREC,BLANKS
+00004E D20B C1EB C292 001F1 00298    61          MVC   OUTLBL,=CL12'TOTAL LOANS '
+000054 F3A5 C1F7 C1E2 001FD 001E8    62          UNPK  OUTTOT,PTOTAL      packed -> zoned
+00005A 96F0 C201      00207          63          OI    OUTTOT+L'OUTTOT-1,X'F0'  printable last digit
+                                     64          PUT   OUTDCB,OUTREC
+00005E 4110 C0E6            000EC    68+         LA    1,OUTDCB                          LOAD PARAMETER REG 1   02-IHBIN
+000062 4100 C1EB            001F1    69+         LA    0,OUTREC                          LOAD PARAMETER REG 0   02-IHBIN
+000066 1FFF                          70+         SLR   15,15               CLEAR REGISTER FOR ICM          @L1A 01-PUT
+000068 BFF7 1031            00031    71+         ICM   15,7,49(1)          LOAD PUT ROUTINE ADDRESS        @L1C 01-PUT
+00006C 0DEF                          72+         BASR  14,15               LINK TO PUT ROUTINE             @L3C 01-PUT
+                                     73          CLOSE (INDCB,,OUTDCB)
+00006E 0700                          75+         CNOP  0,4                      ALIGN LIST TO FULLWORD          01-CLOSE
+000070 4D10 C076            0007C    76+         BAS   1,*+12                   LOAD REG1 W/LIST ADDR           01-CLOSE
+000074 00                            77+         DC    AL1(0)                   OPTION BYTE                     01-CLOSE
+000075 00008C                        78+         DC    AL3(INDCB)               DCB OR ACB ADDRESS              01-CLOSE
+000078 80                            79+         DC    AL1(128)                 OPTION BYTE                     01-CLOSE
+000079 0000EC                        80+         DC    AL3(OUTDCB)              DCB OR ACB ADDRESS              01-CLOSE
+00007C 0A14                          81+         SVC   20                       ISSUE CLOSE SVC                 01-CLOSE
+00007E 58D0 C14A            00150    82          L     R13,SAVE+4
+000082 98EC D00C            0000C    83          LM    R14,R12,12(R13)
+000086 1BFF                          84          SR    R15,R15            RC=0
+000088 07FE                          85          BR    R14
+                                     86 *--------------------------------------------------------------------
+                                     87 INDCB    DCB   DSORG=PS,MACRF=GM,DDNAME=INDD,EODAD=EOF
+                                     90+*                       DATA CONTROL BLOCK
+                                     91+*
+00008A 0000
+00008C                               92+INDCB    DC    0F'0'          ORIGIN ON WORD BOUNDARY                   01-DCB
+                                     93+*                       DIRECT ACCESS DEVICE INTERFACE
+00008C 0000000000000000              94+         DC    BL16'0'        FDAD, DVTBL                               01-DCB
+00009C 00000000                      95+         DC    A(0)           KEYLEN, DEVT, TRBAL                       01-DCB
+                                     96+*                       COMMON ACCESS METHOD INTERFACE
+0000A0 00                            97+         DC    AL1(0)         BUFNO, NUMBER OF BUFFERS                  01-DCB
+0000A1 000001                        98+         DC    AL3(1)         BUFCB, BUFFER POOL CONTROL BLOCK          01-DCB
+0000A4 0000                          99+         DC    AL2(0)         BUFL, BUFFER LENGTH                       01-DCB
+0000A6 4000                         100+         DC    BL2'0100000000000000' DSORG, DATA SET ORGANIZATION       01-DCB
+0000A8 00000001                     101+         DC    A(1)           IOBAD FOR EXCP OR RESERVED                01-DCB
+                                    102+*                       FOUNDATION EXTENSION
+0000AC 00                           103+         DC    BL1'00000000'  BFTEK, BFALN, DCBE INDICATORS             01-DCB
+0000AD 000048                       104+         DC    AL3(EOF)       EODAD (END OF DATA ROUTINE ADDRESS)       01-DCB
+0000B0 00                           105+         DC    BL1'00000000'  RECFM (RECORD FORMAT)                     01-DCB
+0000B1 000000                       106+         DC    AL3(0)         EXLST (EXIT LIST ADDRESS)                 01-DCB
+                                    107+*                       FOUNDATION BLOCK
+0000B4 C9D5C4C440404040             108+         DC    CL8'INDD'      DDNAME                                    01-DCB
+0000BC 02                           109+         DC    BL1'00000010'  OFLGS (OPEN FLAGS)                        01-DCB
+0000BD 00                           110+         DC    BL1'00000000'  IFLGS (IOS FLAGS)                         01-DCB
+0000BE 5000                         111+         DC    BL2'0101000000000000' MACR (MACRO FORMAT)                01-DCB
+                                    112+*                       BSAM-BPAM-QSAM INTERFACE
+0000C0 00                           113+         DC    BL1'00000000'  OPTCD, OPTION CODES                       01-DCB
+0000C1 000001                       114+         DC    AL3(1)         CHECK OR INTERNAL QSAM SYNCHRONIZING RTN. 01-DCB
+0000C4 00000001                     115+         DC    A(1)           SYNAD, SYNCHRONOUS ERROR RTN. (3 BYTES)   01-DCB
+0000C8 0000                         116+         DC    H'0'           INTERNAL ACCESS METHOD FLAGS              01-DCB
+0000CA 0000                         117+         DC    AL2(0)         BLKSIZE, BLOCK SIZE                       01-DCB
+i0000CC 00000000                     118+         DC    F'0'           INTERNAL ACCESS METHOD FLAGS              01-DCB
+                                                                                                               Page    6
+  Active Usings: LOANCALC+X'6',R12
+  Loc  Object Code    Addr1 Addr2  Stmt   Source Statement                                  HLASM R6.0  2026/12/03 17.34
+0000D0 00000001                     119+         DC    A(1)           INTERNAL ACCESS METHOD USE                01-DCB
+                                    120+*                            QSAM INTERFACE
+0000D4 00000001                     121+         DC    A(1)           EOBAD                                     01-DCB
+0000D8 00000001                     122+         DC    A(1)           RECAD                                     01-DCB
+0000DC 0000                         123+         DC    H'0'           QSWS (FLAGS) AND EITHER DIRCT OR BUFOFF   01-DCB
+0000DE 0000                         124+         DC    AL2(0)         LRECL                                     01-DCB
+0000E0 00                           125+         DC    BL1'00000000'  EROPT, ERROR OPTION                       01-DCB
+0000E1 000001                       126+         DC    AL3(1)         CNTRL                                     01-DCB
+0000E4 00000000                     127+         DC    H'0,0'         RESERVED AND PRECL                        01-DCB
+0000E8 00000001                     128+         DC    A(1)           EOB, INTERNAL ACCESS METHOD FIELD         01-DCB
+                                    129 OUTDCB   DCB   DSORG=PS,MACRF=PM,DDNAME=OUTDD,RECFM=FB,LRECL=80
+                                    132+*                       DATA CONTROL BLOCK
+                                    133+*
+0000EC                              134+OUTDCB   DC    0F'0'          ORIGIN ON WORD BOUNDARY                   01-DCB
+                                    135+*                       DIRECT ACCESS DEVICE INTERFACE
+0000EC 0000000000000000             136+         DC    BL16'0'        FDAD, DVTBL                               01-DCB
+0000FC 00000000                     137+         DC    A(0)           KEYLEN, DEVT, TRBAL                       01-DCB
+                                    138+*                       COMMON ACCESS METHOD INTERFACE
+000100 00                           139+         DC    AL1(0)         BUFNO, NUMBER OF BUFFERS                  01-DCB
+000101 000001                       140+         DC    AL3(1)         BUFCB, BUFFER POOL CONTROL BLOCK          01-DCB
+000104 0000                         141+         DC    AL2(0)         BUFL, BUFFER LENGTH                       01-DCB
+000106 4000                         142+         DC    BL2'0100000000000000' DSORG, DATA SET ORGANIZATION       01-DCB
+000108 00000001                     143+         DC    A(1)           IOBAD FOR EXCP OR RESERVED                01-DCB
+                                    144+*                       FOUNDATION EXTENSION
+00010C 00                           145+         DC    BL1'00000000'  BFTEK, BFALN, DCBE INDICATORS             01-DCB
+00010D 000001                       146+         DC    AL3(1)         EODAD (END OF DATA ROUTINE ADDRESS)       01-DCB
+000110 90                           147+         DC    BL1'10010000'  RECFM (RECORD FORMAT)                     01-DCB
+000111 000000                       148+         DC    AL3(0)         EXLST (EXIT LIST ADDRESS)                 01-DCB
+                                    149+*                       FOUNDATION BLOCK
+000114 D6E4E3C4C4404040             150+         DC    CL8'OUTDD'     DDNAME                                    01-DCB
+00011C 02                           151+         DC    BL1'00000010'  OFLGS (OPEN FLAGS)                        01-DCB
+00011D 00                           152+         DC    BL1'00000000'  IFLGS (IOS FLAGS)                         01-DCB
+00011E 0050                         153+         DC    BL2'0000000001010000' MACR (MACRO FORMAT)                01-DCB
+                                    154+*                       BSAM-BPAM-QSAM INTERFACE
+000120 00                           155+         DC    BL1'00000000'  OPTCD, OPTION CODES                       01-DCB
+000121 000001                       156+         DC    AL3(1)         CHECK OR INTERNAL QSAM SYNCHRONIZING RTN. 01-DCB
+000124 00000001                     157+         DC    A(1)           SYNAD, SYNCHRONOUS ERROR RTN. (3 BYTES)   01-DCB
+000128 0000                         158+         DC    H'0'           INTERNAL ACCESS METHOD FLAGS              01-DCB
+00012A 0000                         159+         DC    AL2(0)         BLKSIZE, BLOCK SIZE                       01-DCB
+00012C 00000000                     160+         DC    F'0'           INTERNAL ACCESS METHOD FLAGS              01-DCB
+000130 00000001                     161+         DC    A(1)           INTERNAL ACCESS METHOD USE                01-DCB
+                                    162+*                            QSAM INTERFACE
+000134 00000001                     163+         DC    A(1)           EOBAD                                     01-DCB
+000138 00000001                     164+         DC    A(1)           RECAD                                     01-DCB
+00013C 0000                         165+         DC    H'0'           QSWS (FLAGS) AND EITHER DIRCT OR BUFOFF   01-DCB
+00013E 0050                         166+         DC    AL2(80)        LRECL                                     01-DCB
+000140 00                           167+         DC    BL1'00000000'  EROPT, ERROR OPTION                       01-DCB
+000141 000001                       168+         DC    AL3(1)         CNTRL                                     01-DCB
+000144 00000000                     169+         DC    H'0,0'         RESERVED AND PRECL                        01-DCB
+000148 00000001                     170+         DC    A(1)           EOB, INTERNAL ACCESS METHOD FIELD         01-DCB
+00014C                              171 SAVE     DS    18F
+000194                              172 INREC    DS    0CL80
+000194                              173 INID     DS    CL8
+i00019C                              174 INAMT    DS    CL7
+                                                                                                               Page    7
+  Active Usings: LOANCALC+X'6',R12
+  Loc  Object Code    Addr1 Addr2  Stmt   Source Statement                                  HLASM R6.0  2026/12/03 17.34
+0001A3                              175          DS    CL65
+0001E4                              176 PAMT     DS    PL4
+0001E8 00000000000C                 177 PTOTAL   DC    PL6'0'
+0001EE 00000C                       178 PCOUNT   DC    PL3'0'
+0001F1                              179 OUTREC   DS    0CL80
+0001F1                              180 OUTLBL   DS    CL12
+0001FD                              181 OUTTOT   DS    CL11
+000208                              182          DS    CL57
+000241 4040404040404040             183 BLANKS   DC    CL80' '
+000298                              184          LTORG
+000298 E3D6E3C1D340D3D6             185                =CL12'TOTAL LOANS '
+0002A4 1C                           186                =P'1'
+000000                              187          END   LOANCALC
+»
+                                                 Relocation Dictionary                                         Page    8
+   Pos.Id   Rel.Id   Address  Type    Length  Action                                        HLASM R6.0  2026/12/03 17.34
+  00000001 00000001 00000019   A         3       +
+  00000001 00000001 0000001D   A         3       +
+  00000001 00000001 00000075   A         3       +
+  00000001 00000001 00000079   A         3       +
+  00000001 00000001 000000AD   A         3       +
+»
+                               Ordinary Symbol and Literal Cross Reference                                     Page    9
+Symbol   Length   Value     Id    R Type Asm  Program   Defn References                     HLASM R6.0  2026/12/03 17.34
+BLANKS       80 00000241 00000001     C  C               183   60
+EOF           6 00000048 00000001     I                   60  104
+INAMT         7 0000019C 00000001     C  C               174   56
+INDCB         4 0000008C 00000001     F  F                92   43    51    78
+INREC        80 00000194 00000001     C  C               172   52
+LOANCALC      1 00000000 00000001     J                    9   10    11   187
+LOOP          4 00000022 00000001     I                   51   59B
+OUTDCB        4 000000EC 00000001     F  F               134   45    68    80
+OUTLBL       12 000001F1 00000001     C  C               180   61M
+OUTREC       80 000001F1 00000001     C  C               179   60M   69
+OUTTOT       11 000001FD 00000001     C  C               181   62M   63M   63M
+PAMT          4 000001E4 00000001     P  P               176   56M   57
+PCOUNT        3 000001EE 00000001     P  P               178   58M
+PTOTAL        6 000001E8 00000001     P  P               177   57M   62
+R12           1 0000000C 00000001 A   U                   26   31    32M   33U   83M
+R13           1 0000000D 00000001 A   U                   27   31    34    36    37M   82M   83
+R14           1 0000000E 00000001 A   U                   28   31    83M   85B
+R15           1 0000000F 00000001 A   U                   29   84M   84
+R2            1 00000002 00000001 A   U                   16   35M   36    37
+SAVE          4 0000014C 00000001     F  F               171   34M   35    82
+=CL12'TOTAL LOANS '
+             12 00000298 00000001     C                  185   61
+=P'1'         1 000002A4 00000001     P                  186   58
+»
+                                  Unreferenced Symbols Defined in CSECTs                                       Page   10
+  Defn  Symbol                                                                              HLASM R6.0  2026/12/03 17.34
+   173  INID
+    14  R0
+    15  R1
+    24  R10
+    25  R11
+    17  R3
+    18  R4
+    19  R5
+    20  R6
+    21  R7
+    22  R8
+    23  R9
+»
+                                          Macro and Copy Code Source Summary                                   Page   11
+ Con Source                                        Volume    Members                        HLASM R6.0  2026/12/03 17.34
+  L1 SYS1.MACLIB                                   VTMVSC    CLOSE    DCB      GET      IHBINNRA IHB01    OPEN     PUT
+                                                             SYSSTATE YREGS
+»
+                                                      Using Map                                                Page   12
+                                                                                            HLASM R6.0  2026/12/03 17.34
+  Stmt  -----Location----- Action ----------------Using----------------- Reg Max     Last Label and Using Text
+          Count      Id           Type          Value    Range     Id        Disp    Stmt
+    33  00000006  00000001 USING  ORDINARY    00000006 00001000 00000001  12 0029E     82 *,R12
+»
+                                   General Purpose Register Cross Reference                                    Page   13
+ Register  References (M=modified, B=branch, U=USING, D=DROP, N=index)                      HLASM R6.0  2026/12/03 17.34
+    0(0)      31    52M   69M   83M
+    1(1)      31    41M   51M   54    68M   71    76M   83M
+    2(2)      31    35M   36    37    83M
+    3(3)      31    83M
+    4(4)      31    83M
+    5(5)      31    83M
+    6(6)      31    83M
+    7(7)      31    83M
+    8(8)      31    83M
+    9(9)      31    83M
+   10(A)      31    83M
+   11(B)      31    83M
+   12(C)      31    32M   33U   83M
+   13(D)      31    34    36    37M   82M   83
+   14(E)      31    55M   72M   83M   85B
+   15(F)      31    53M   53    54M   55B   70M   70    71M   72B   83M   84M   84
+»
+                                  Diagnostic Cross Reference and Assembler Summary                             Page   14
+                                                                                            HLASM R6.0  2026/12/03 17.34
+     No Statements Flagged in this Assembly
+HIGH LEVEL ASSEMBLER, 5696-234, RELEASE 6.0, PTF UO07449
+SYSTEM: z/OS 03.01.00              JOBNAME: ZLDAY7G     STEPNAME: ASM        PROCSTEP: (NOPROC)
+Unicode Module:   ASMA047C   From Page     1148   To Page    17584           ECECP: International 1
+Data Sets Allocated for this Assembly
+ Con DDname   Data Set Name                                Volume  Member
+  P1 SYSIN    Z67944.SOURCE                                ZXPM08  LOANCALC
+  L1 SYSLIB   SYS1.MACLIB                                  VTMVSC
+  L2          SYS1.MODGEN                                  VTMVSC
+     SYSLIN   SYS26337.T173449.RA000.ZLDAY7G.OBJ.H01
+     SYSPRINT Z67944.ZLDAY7G.JOB05112.D0000101.?
+
+  26804K allocated to Buffer Pool       Storage required     476K
+     53 Primary Input Records Read         3649 Library Records Read                  0 Work File Reads
+      0 ASMAOPT Records Read                357 Primary Print Records Written         0 Work File Writes
+     13 Object Records Written                0 ADATA Records Written
+Assembly Start Time: 17.34.49 Stop Time: 17.34.49 Processor Time: 00.00.00.0029
+Return Code 000
+
+Spool file: SYSPRINT (ID #102, Step: LKED)
+1z/OS V3 R1 BINDER     17:34:49 THURSDAY DECEMBER  3, 2026
+ BATCH EMULATOR  JOB(ZLDAY7G ) STEP(LKED    ) PGM= IEWL
+ IEW2278I B352 INVOCATION PARAMETERS - LIST,MAP,XREF
+
+1                         *** M O D U L E  M A P ***
+
+ ---------------
+ CLASS  B_TEXT            LENGTH =      2A5  ATTRIBUTES = CAT,   LOAD, RMODE= 24
+                          OFFSET =        0 IN SEGMENT 001     ALIGN = DBLWORD
+ ---------------
+
+  SECTION    CLASS                                      ------- SOURCE --------
+   OFFSET   OFFSET  NAME                TYPE    LENGTH  DDNAME   SEQ  MEMBER
+
+                 0  LOANCALC           CSECT       2A5  SYSLIN    01  **NULL**
+1          ***  DATA SET SUMMARY  ***
+
+ DDNAME    CONCAT   FILE IDENTIFICATION
+
+ SYSLIN      01     SYS26337.T173449.RA000.ZLDAY7G.OBJ.H01
+
+           *** E N D  O F  M O D U L E  M A P ***
+
+
+1                                       C R O S S - R E F E R E N C E  T A B L E
+                                        _________________________________________
+
+ TEXT CLASS = B_TEXT
+
+ ---------------  R E F E R E N C E  --------------------------  T A R G E T  -------------------------------------------
+   CLASS                            ELEMENT       |                                            ELEMENT                  |
+   OFFSET SECT/PART(ABBREV)          OFFSET  TYPE | SYMBOL(ABBREV)   SECTION (ABBREV)           OFFSET CLASS NAME       |
+                                                  |                                                                     |
+                                        *** E N D  O F  C R O S S  R E F E R E N C E ***
+
+
+
+                                 *** O P E R A T I O N   S U M M A R Y   R E P O R T ***
+
+1PROCESSING OPTIONS:
+
+    ALIASES             NO
+    ALIGN2              NO
+    AMODE               UNSPECIFIED
+    CALL                YES
+    CASE                UPPER
+    COMPAT              UNSPECIFIED
+    COMPRESS            AUTO
+    DCBS                NO
+    DYNAM               NO
+    EXTATTR             UNSPECIFIED
+    EXITS:              NONE
+    FILL                NONE
+    GID                 UNSPECIFIED
+    HOBSET              NO
+    INFO                NO
+    LET                 04
+    LINECT              060
+    LIST                SUMMARY
+    LISTPRIV            NO
+    LONGPARM            NO
+    MAP                 YES
+    MAXBLK              032760
+    MODMAP              NO
+    MSGLEVEL            00
+    OVLY                NO
+    PRINT               YES
+    RES                 NO
+    REUSABILITY         UNSPECIFIED
+    RMODE               UNSPECIFIED
+    RMODEX              NO
+    SIGN                NO
+    STORENX             NOREPLACE
+    STRIPCL             NO
+    STRIPSEC            NO
+    SYMTRACE
+    TERM                NO
+    TRAP                ON
+    UID                 UNSPECIFIED
+    UPCASE              NO
+    WKSPACE             000000K,000000K
+    XCAL                NO
+    XREF                YES
+    ***END OF OPTIONS***
+
+
+
+
+1SAVE OPERATION SUMMARY:
+
+    MEMBER NAME         LOANCALC
+    LOAD LIBRARY        Z67944.LOAD
+    PROGRAM TYPE        PROGRAM OBJECT(FORMAT 2)
+    VOLUME SERIAL       ZXPM03
+    DISPOSITION         REPLACED
+    TIME OF SAVE        17.34.50  DEC  3, 2026
+
+
+1SAVE MODULE ATTRIBUTES:
+
+    AC                  000
+    AMODE                24
+    COMPRESSION         NONE
+    DC                  NO
+    EDITABLE            YES
+    EXCEEDS 16MB        NO
+    EXECUTABLE          YES
+    LONGPARM            NO
+    MIGRATABLE          YES
+    OL                  NO
+    OVLY                NO
+    PACK,PRIME          NO,NO
+    PAGE ALIGN          NO
+    REFR                NO
+    RENT                NO
+    REUS                NO
+    RMODE                24
+    SCTR                NO
+    SIGN                NO
+    SSI
+    SYM GENERATED       NO
+    TEST                NO
+    XPLINK              NO
+    MODULE SIZE (HEX)   000002A8
+    DASD SIZE (HEX)     00001000
+
+
+1 ENTRY POINT AND ALIAS SUMMARY:
+
+  NAME:            ENTRY TYPE AMODE C_OFFSET CLASS NAME        STATUS
+
+  LOANCALC          MAIN_EP      24 00000000 B_TEXT
+
+                          *** E N D   O F   O P E R A T I O N   S U M M A R Y   R E P O R T ***
+
+
+
+
+1z/OS V3 R1 BINDER     17:34:49 THURSDAY DECEMBER  3, 2026
+ BATCH EMULATOR  JOB(ZLDAY7G ) STEP(LKED    ) PGM= IEWL
+ IEW2008I 0F03 PROCESSING COMPLETED.  RETURN CODE =  0.
+
+
+
+1----------------------
+ MESSAGE SUMMARY REPORT
+ ----------------------
+  TERMINAL MESSAGES      (SEVERITY = 16)
+  NONE
+
+  SEVERE MESSAGES        (SEVERITY = 12)
+  NONE
+
+  ERROR MESSAGES         (SEVERITY = 08)
+  NONE
+
+  WARNING MESSAGES       (SEVERITY = 04)
+  NONE
+
+  INFORMATIONAL MESSAGES (SEVERITY = 00)
+  2008  2278
+
+
+  **** END OF MESSAGE SUMMARY REPORT ****
+
+
+Spool file: OUTDD (ID #103, Step: GO)
+TOTAL LOANS 00000518105
+

@@ -1,0 +1,566 @@
+# Day 2 COBOL clean run - real z/OS (IBM Z Xplore), 2026-12-03 18:34
+# job JOB05107  retcode: CC 0000
+
+Spool file: JESMSGLG (ID #2, Step: JES2)
+1                   J E S 2  J O B  L O G  --  S Y S T E M  S 0 W 1  --  N O D E  S V S C J E S 2
+0
+ 17.34.21 JOB05107 ---- THURSDAY,  03 DEC 2026 ----
+ 17.34.21 JOB05107  IRR010I  USERID Z67944   IS ASSIGNED TO THIS JOB.
+ 17.34.22 JOB05107  IEF677I WARNING MESSAGE(S) FOR JOB ZLDAY2G  ISSUED
+ 17.34.23 JOB05107  ICH70001I Z67944   LAST ACCESS AT 17:34:11 ON THURSDAY, DECEMBER 3, 2026
+ 17.34.23 JOB05107  $HASP373 ZLDAY2G  STARTED - INIT 1    - CLASS A        - SYS S0W1
+ 17.34.28 JOB05107  -                                      -----TIMINGS (MINS.)------                          -----PAGING COUNTS----
+ 17.34.28 JOB05107  -STEPNAME PROCSTEP    RC   EXCP   CONN       TCB       SRB  CLOCK          SERV  WORKLOAD  PAGE  SWAP   VIO SWAPS
+ 17.34.28 JOB05107  -CLG      COBOL       00  17121    247       .00       .00     .0            69  BATCH        0     0     0     0
+ 17.34.29 JOB05107  -CLG      LKED        00    318     43       .00       .00     .0            68  BATCH        0     0     0     0
+ 17.34.29 JOB05107  -CLG      GO          00    294     45       .00       .00     .0           108  BATCH        0     0     0     0
+ 17.34.29 JOB05107  -ZLDAY2G  ENDED.  NAME-DAY2 COBOL           TOTAL TCB CPU TIME=      .00 TOTAL ELAPSED TIME=    .0
+ 17.34.29 JOB05107  $HASP395 ZLDAY2G  ENDED - RC=0000
+0------ JES2 JOB STATISTICS ------
+-  03 DEC 2026 JOB EXECUTION DATE
+-            7 CARDS READ
+-          554 SYSOUT PRINT RECORDS
+-            0 SYSOUT PUNCH RECORDS
+-           26 SYSOUT SPOOL KBYTES
+-         0.11 MINUTES EXECUTION TIME
+
+Spool file: JESJCL (ID #3, Step: JES2)
+        1 //ZLDAY2G JOB ,'DAY2 COBOL'                                             JOB05107
+          //*  Day 2 - compile, link and run LOANSUM (COBOL) against LOANSGD
+          //*  If IGYWCLG is not found, use the compile JCL from your Z Xplore
+          //*  COBOL challenge and keep the COBOL.SYSIN and GO.INDD lines.
+        2 //CLG      EXEC IGYWCLG
+        3 XXIGYWCLG PROC  LNGPRFX='IGY650',LIBPRFX='CEE',SRC='COBOL',
+          XX         DB2PRFX='DSND10',DB2SYS='DBDG'
+          XX*********************************************************************
+          XX*  IBM Enterprise COBOL for z/OS                                    *
+          XX*               Version 6 Release 5 Modification 0                  *
+          XX*********************************************************************
+        4 XXCOBOL   EXEC PGM=IGYCRCTL,REGION=0M
+        5 XXSTEPLIB  DD  DSNAME=&LNGPRFX..SIGYCOMP,DISP=SHR
+          IEFC653I SUBSTITUTION JCL - DSNAME=IGY650.SIGYCOMP,DISP=SHR
+        6 XX         DD  DSNAME=&LIBPRFX..SCEERUN,DISP=SHR
+          IEFC653I SUBSTITUTION JCL - DSNAME=CEE.SCEERUN,DISP=SHR
+        7 XX         DD  DSNAME=&LIBPRFX..SCEERUN2,DISP=SHR
+          IEFC653I SUBSTITUTION JCL - DSNAME=CEE.SCEERUN2,DISP=SHR
+        8 XX         DD  DSNAME=&DB2PRFX..&DB2SYS..SDSNEXIT,DISP=SHR
+          IEFC653I SUBSTITUTION JCL - DSNAME=DSND10.DBDG.SDSNEXIT,DISP=SHR
+        9 XX         DD  DSNAME=&DB2PRFX..SDSNLOAD,DISP=SHR
+          IEFC653I SUBSTITUTION JCL - DSNAME=DSND10.SDSNLOAD,DISP=SHR
+       10 XXIDIREPRT DD  DUMMY
+       11 //COBOL.SYSIN DD DISP=SHR,DSN=Z67944.SOURCE(LOANSUM)
+          X/SYSIN    DD  DSNAME=&SYSUID..CBL(&SRC),DISP=SHR
+          IEFC653I SUBSTITUTION JCL - DSNAME=Z67944.CBL(COBOL),DISP=SHR
+       12 XXSYSPRINT DD  SYSOUT=*
+       13 XXSYSLIN   DD  DSNAME=&&LOADSET,UNIT=SYSALLDA,
+          XX             DISP=(MOD,PASS),SPACE=(CYL,(1,1)),VOL=(,,,1)
+       14 XXSYSUT1   DD  UNIT=SYSALLDA,SPACE=(CYL,(1,1)),VOL=(,,,1)
+       15 XXSYSUT2   DD  UNIT=SYSALLDA,SPACE=(CYL,(1,1)),VOL=(,,,1)
+       16 XXSYSUT3   DD  UNIT=SYSALLDA,SPACE=(CYL,(1,1)),VOL=(,,,1)
+       17 XXSYSUT4   DD  UNIT=SYSALLDA,SPACE=(CYL,(1,1)),VOL=(,,,1)
+       18 XXSYSUT5   DD  UNIT=SYSALLDA,SPACE=(CYL,(1,1)),VOL=(,,,1)
+       19 XXSYSUT6   DD  UNIT=SYSALLDA,SPACE=(CYL,(1,1)),VOL=(,,,1)
+       20 XXSYSUT7   DD  UNIT=SYSALLDA,SPACE=(CYL,(1,1)),VOL=(,,,1)
+       21 XXSYSUT8   DD  UNIT=SYSALLDA,SPACE=(CYL,(1,1)),VOL=(,,,1)
+       22 XXSYSUT9   DD  UNIT=SYSALLDA,SPACE=(CYL,(1,1)),VOL=(,,,1)
+       23 XXSYSUT10  DD  UNIT=SYSALLDA,SPACE=(CYL,(1,1)),VOL=(,,,1)
+       24 XXSYSUT11  DD  UNIT=SYSALLDA,SPACE=(CYL,(1,1)),VOL=(,,,1)
+       25 XXSYSUT12  DD  UNIT=SYSALLDA,SPACE=(CYL,(1,1)),VOL=(,,,1)
+       26 XXSYSUT13  DD  UNIT=SYSALLDA,SPACE=(CYL,(1,1)),VOL=(,,,1)
+       27 XXSYSUT14  DD  UNIT=SYSALLDA,SPACE=(CYL,(1,1)),VOL=(,,,1)
+       28 XXSYSUT15  DD  UNIT=SYSALLDA,SPACE=(CYL,(1,1)),VOL=(,,,1)
+       29 XXSYSMDECK DD  UNIT=SYSALLDA,SPACE=(CYL,(1,1)),VOL=(,,,1)
+       30 XXCEEDUMP  DD DUMMY
+       31 XXSYSUDUMP DD DUMMY
+          XX*********************************************************************
+       32 XXSUCCESS IF RC < 8 THEN
+          XX*********************************************************************
+       33 XXLKED    EXEC PGM=IEWBLINK,REGION=0M
+       34 XXSYSLIB   DD  DSNAME=&LIBPRFX..SCEELKEX,DISP=SHR
+          IEFC653I SUBSTITUTION JCL - DSNAME=CEE.SCEELKEX,DISP=SHR
+       35 XX         DD  DSNAME=&LIBPRFX..SCEELKED,DISP=SHR
+          IEFC653I SUBSTITUTION JCL - DSNAME=CEE.SCEELKED,DISP=SHR
+       36 XX         DD  DSNAME=&DB2PRFX..&DB2SYS..SDSNEXIT,DISP=SHR
+          IEFC653I SUBSTITUTION JCL - DSNAME=DSND10.DBDG.SDSNEXIT,DISP=SHR
+       37 XX         DD  DSNAME=&DB2PRFX..SDSNLOAD,DISP=SHR
+          IEFC653I SUBSTITUTION JCL - DSNAME=DSND10.SDSNLOAD,DISP=SHR
+       38 XXSYSPRINT DD  SYSOUT=*
+       39 XXSYSLIN   DD  DSNAME=&&LOADSET,DISP=(OLD,DELETE)
+       40 XX         DD  DDNAME=SYSIN
+       41 XXSYSLMOD  DD  DSNAME=&SYSUID..LOAD(&SRC),DISP=SHR
+          IEFC653I SUBSTITUTION JCL - DSNAME=Z67944.LOAD(COBOL),DISP=SHR
+       42 XXCEEDUMP  DD DUMMY
+       43 XXSYSUDUMP DD DUMMY
+       44 XX        ENDIF
+          XX*********************************************************************
+       45 XXGOODMOD  IF RC < 8 THEN
+          XX*********************************************************************
+       46 XXGO      EXEC PGM=*.LKED.SYSLMOD,REGION=0M
+       47 XXSTEPLIB  DD  DSNAME=&LIBPRFX..SCEERUN,DISP=SHR
+          IEFC653I SUBSTITUTION JCL - DSNAME=CEE.SCEERUN,DISP=SHR
+       48 XX         DD  DSNAME=&LIBPRFX..SCEERUN2,DISP=SHR
+          IEFC653I SUBSTITUTION JCL - DSNAME=CEE.SCEERUN2,DISP=SHR
+       49 XX         DD  DSNAME=&DB2PRFX..&DB2SYS..SDSNEXIT,DISP=SHR
+          IEFC653I SUBSTITUTION JCL - DSNAME=DSND10.DBDG.SDSNEXIT,DISP=SHR
+       50 XX         DD  DSNAME=&DB2PRFX..SDSNLOAD,DISP=SHR
+          IEFC653I SUBSTITUTION JCL - DSNAME=DSND10.SDSNLOAD,DISP=SHR
+       51 XXIDIOFF   DD  DUMMY
+       52 XXSYSPRINT DD  SYSOUT=*
+       53 XXCEEDUMP  DD  DUMMY
+       54 XXSYSUDUMP DD  DUMMY
+       55 //GO.INDD  DD DISP=SHR,DSN=Z67944.SOURCE(LOANSGD)
+       56 XX        ENDIF
+
+Spool file: JESYSMSG (ID #4, Step: JES2)
+  STMT NO. MESSAGE
+         2 IEFC001I PROCEDURE IGYWCLG WAS EXPANDED USING SYSTEM LIBRARY VENDOR.PROCLIB
+        46 IEF686I DDNAME REFERRED TO ON DDNAME KEYWORD IN PRIOR STEP WAS NOT RESOLVED
+ ICH70001I Z67944   LAST ACCESS AT 17:34:11 ON THURSDAY, DECEMBER 3, 2026
+ IEFA111I ZLDAY2G IS USING THE FOLLOWING JOB RELATED SETTINGS:
+          SWA=ABOVE,TIOT SIZE=32K,DSENQSHR=DISALLOW,GDGBIAS=JOB
+ IEF236I ALLOC. FOR ZLDAY2G COBOL CLG
+ IEF237I 1926 ALLOCATED TO STEPLIB
+ IEF237I 1001 ALLOCATED TO
+ IEF237I 1001 ALLOCATED TO
+ IEF237I 0D73 ALLOCATED TO
+ IEF237I 0D70 ALLOCATED TO
+ IEF237I DMY  ALLOCATED TO IDIREPRT
+ IGD103I SMS ALLOCATED TO DDNAME SYSIN
+ IEF237I JES2 ALLOCATED TO SYSPRINT
+ IGD100I 0D32 ALLOCATED TO DDNAME SYSLIN   DATACLAS (        )
+ IGD100I 0D31 ALLOCATED TO DDNAME SYSUT1   DATACLAS (        )
+ IGD100I 0D30 ALLOCATED TO DDNAME SYSUT2   DATACLAS (        )
+ IGD100I 0D32 ALLOCATED TO DDNAME SYSUT3   DATACLAS (        )
+ IGD100I 0D31 ALLOCATED TO DDNAME SYSUT4   DATACLAS (        )
+ IGD100I 0D31 ALLOCATED TO DDNAME SYSUT5   DATACLAS (        )
+ IGD100I 0D31 ALLOCATED TO DDNAME SYSUT6   DATACLAS (        )
+ IGD100I 0D32 ALLOCATED TO DDNAME SYSUT7   DATACLAS (        )
+ IGD100I 0D31 ALLOCATED TO DDNAME SYSUT8   DATACLAS (        )
+ IGD100I 0D31 ALLOCATED TO DDNAME SYSUT9   DATACLAS (        )
+ IGD100I 0D30 ALLOCATED TO DDNAME SYSUT10  DATACLAS (        )
+ IGD100I 0D31 ALLOCATED TO DDNAME SYSUT11  DATACLAS (        )
+ IGD100I 0D30 ALLOCATED TO DDNAME SYSUT12  DATACLAS (        )
+ IGD100I 0D30 ALLOCATED TO DDNAME SYSUT13  DATACLAS (        )
+ IGD100I 0D32 ALLOCATED TO DDNAME SYSUT14  DATACLAS (        )
+ IGD100I 0D32 ALLOCATED TO DDNAME SYSUT15  DATACLAS (        )
+ IGD100I 0D30 ALLOCATED TO DDNAME SYSMDECK DATACLAS (        )
+ IEF237I DMY  ALLOCATED TO CEEDUMP
+ IEF237I DMY  ALLOCATED TO SYSUDUMP
+ IEF142I ZLDAY2G COBOL CLG - STEP WAS EXECUTED - COND CODE 0000
+ IEF285I   IGY650.SIGYCOMP                              KEPT
+ IEF285I   VOL SER NOS= VTIGYN.
+ IEF285I   CEE.SCEERUN                                  KEPT
+ IEF285I   VOL SER NOS= VTMVSC.
+ IEF285I   CEE.SCEERUN2                                 KEPT
+ IEF285I   VOL SER NOS= VTMVSC.
+ IEF285I   DSND10.DBDG.SDSNEXIT                         KEPT
+ IEF285I   VOL SER NOS= VPDD1B.
+ IEF285I   DSND10.SDSNLOAD                              KEPT
+ IEF285I   VOL SER NOS= VTDD1A.
+ IGD104I Z67944.SOURCE                                RETAINED,  DDNAME=SYSIN
+ IEF285I   Z67944.ZLDAY2G.JOB05107.D0000101.?           SYSOUT
+ IEF285I   SYS26337.T173422.RA000.ZLDAY2G.LOADSET.H01   PASSED
+ IEF285I   VOL SER NOS= VPWRKC.
+ IEF285I   SYS26337.T173422.RA000.ZLDAY2G.R0109825      DELETED
+ IEF285I   VOL SER NOS= VPWRKB.
+ IEF285I   SYS26337.T173422.RA000.ZLDAY2G.R0109826      DELETED
+ IEF285I   VOL SER NOS= VPWRKA.
+ IEF285I   SYS26337.T173422.RA000.ZLDAY2G.R0109827      DELETED
+ IEF285I   VOL SER NOS= VPWRKC.
+ IEF285I   SYS26337.T173422.RA000.ZLDAY2G.R0109828      DELETED
+ IEF285I   VOL SER NOS= VPWRKB.
+ IEF285I   SYS26337.T173422.RA000.ZLDAY2G.R0109829      DELETED
+ IEF285I   VOL SER NOS= VPWRKB.
+ IEF285I   SYS26337.T173422.RA000.ZLDAY2G.R0109830      DELETED
+ IEF285I   VOL SER NOS= VPWRKB.
+ IEF285I   SYS26337.T173422.RA000.ZLDAY2G.R0109831      DELETED
+ IEF285I   VOL SER NOS= VPWRKC.
+ IEF285I   SYS26337.T173422.RA000.ZLDAY2G.R0109832      DELETED
+ IEF285I   VOL SER NOS= VPWRKB.
+ IEF285I   SYS26337.T173422.RA000.ZLDAY2G.R0109833      DELETED
+ IEF285I   VOL SER NOS= VPWRKB.
+ IEF285I   SYS26337.T173422.RA000.ZLDAY2G.R0109834      DELETED
+ IEF285I   VOL SER NOS= VPWRKA.
+ IEF285I   SYS26337.T173422.RA000.ZLDAY2G.R0109835      DELETED
+ IEF285I   VOL SER NOS= VPWRKB.
+ IEF285I   SYS26337.T173422.RA000.ZLDAY2G.R0109836      DELETED
+ IEF285I   VOL SER NOS= VPWRKA.
+ IEF285I   SYS26337.T173422.RA000.ZLDAY2G.R0109837      DELETED
+ IEF285I   VOL SER NOS= VPWRKA.
+ IEF285I   SYS26337.T173422.RA000.ZLDAY2G.R0109838      DELETED
+ IEF285I   VOL SER NOS= VPWRKC.
+ IEF285I   SYS26337.T173422.RA000.ZLDAY2G.R0109839      DELETED
+ IEF285I   VOL SER NOS= VPWRKC.
+ IEF285I   SYS26337.T173422.RA000.ZLDAY2G.R0109840      DELETED
+ IEF285I   VOL SER NOS= VPWRKA.
+ IEF373I STEP/COBOL   /START 2026337.1734
+ IEF032I STEP/COBOL   /STOP  2026337.1734
+         CPU:     0 HR  00 MIN  00.04 SEC    SRB:     0 HR  00 MIN  00.00 SEC
+         VIRT:   512K  SYS:   792K  EXT:   183948K  SYS:    15608K
+         ATB- REAL:                  7204K  SLOTS:                     0K
+              VIRT- ALLOC:     540M SHRD:       0M
+ IEF236I ALLOC. FOR ZLDAY2G LKED CLG
+ IEF237I 1001 ALLOCATED TO SYSLIB
+ IEF237I 1001 ALLOCATED TO
+ IEF237I 0D73 ALLOCATED TO
+ IEF237I 0D70 ALLOCATED TO
+ IEF237I JES2 ALLOCATED TO SYSPRINT
+ IEF237I 0D32 ALLOCATED TO SYSLIN
+ IEF237I DMY  ALLOCATED TO
+ IGD103I SMS ALLOCATED TO DDNAME SYSLMOD
+ IEF237I DMY  ALLOCATED TO CEEDUMP
+ IEF237I DMY  ALLOCATED TO SYSUDUMP
+ IEF142I ZLDAY2G LKED CLG - STEP WAS EXECUTED - COND CODE 0000
+ IEF285I   CEE.SCEELKEX                                 KEPT
+ IEF285I   VOL SER NOS= VTMVSC.
+ IEF285I   CEE.SCEELKED                                 KEPT
+ IEF285I   VOL SER NOS= VTMVSC.
+ IEF285I   DSND10.DBDG.SDSNEXIT                         KEPT
+ IEF285I   VOL SER NOS= VPDD1B.
+ IEF285I   DSND10.SDSNLOAD                              KEPT
+ IEF285I   VOL SER NOS= VTDD1A.
+ IEF285I   Z67944.ZLDAY2G.JOB05107.D0000102.?           SYSOUT
+ IEF285I   SYS26337.T173422.RA000.ZLDAY2G.LOADSET.H01   DELETED
+ IEF285I   VOL SER NOS= VPWRKC.
+ IGD104I Z67944.LOAD                                  RETAINED,  DDNAME=SYSLMOD
+ IEF373I STEP/LKED    /START 2026337.1734
+ IEF032I STEP/LKED    /STOP  2026337.1734
+         CPU:     0 HR  00 MIN  00.01 SEC    SRB:     0 HR  00 MIN  00.00 SEC
+         VIRT:    92K  SYS:   288K  EXT:     1768K  SYS:    12040K
+         ATB- REAL:                  1308K  SLOTS:                     0K
+              VIRT- ALLOC:      22M SHRD:       0M
+ IEF236I ALLOC. FOR ZLDAY2G GO CLG
+ IGD103I SMS ALLOCATED TO DDNAME PGM=*.DD
+ IEF237I 1001 ALLOCATED TO STEPLIB
+ IEF237I 1001 ALLOCATED TO
+ IEF237I 0D73 ALLOCATED TO
+ IEF237I 0D70 ALLOCATED TO
+ IEF237I DMY  ALLOCATED TO IDIOFF
+ IEF237I JES2 ALLOCATED TO SYSPRINT
+ IEF237I DMY  ALLOCATED TO CEEDUMP
+ IEF237I DMY  ALLOCATED TO SYSUDUMP
+ IGD103I SMS ALLOCATED TO DDNAME INDD
+ IEF237I JES2 ALLOCATED TO SYSOUT
+ IEF285I   Z67944.ZLDAY2G.JOB05107.D0000104.?           SYSOUT
+ IEF142I ZLDAY2G GO CLG - STEP WAS EXECUTED - COND CODE 0000
+ IGD104I Z67944.LOAD                                  RETAINED,  DDNAME=PGM=*.DD
+ IEF285I   CEE.SCEERUN                                  KEPT
+ IEF285I   VOL SER NOS= VTMVSC.
+ IEF285I   CEE.SCEERUN2                                 KEPT
+ IEF285I   VOL SER NOS= VTMVSC.
+ IEF285I   DSND10.DBDG.SDSNEXIT                         KEPT
+ IEF285I   VOL SER NOS= VPDD1B.
+ IEF285I   DSND10.SDSNLOAD                              KEPT
+ IEF285I   VOL SER NOS= VTDD1A.
+ IEF285I   Z67944.ZLDAY2G.JOB05107.D0000103.?           SYSOUT
+ IGD104I Z67944.SOURCE                                RETAINED,  DDNAME=INDD
+ IEF373I STEP/GO      /START 2026337.1734
+ IEF032I STEP/GO      /STOP  2026337.1734
+         CPU:     0 HR  00 MIN  00.01 SEC    SRB:     0 HR  00 MIN  00.00 SEC
+         VIRT:    96K  SYS:   348K  EXT:     5444K  SYS:    11992K
+         ATB- REAL:                  1308K  SLOTS:                     0K
+              VIRT- ALLOC:      22M SHRD:       0M
+ IEF375I  JOB/ZLDAY2G /START 2026337.1734
+ IEF033I  JOB/ZLDAY2G /STOP  2026337.1734
+         CPU:     0 HR  00 MIN  00.06 SEC    SRB:     0 HR  00 MIN  00.00 SEC
+
+Spool file: SYSPRINT (ID #101, Step: CLG, ProcStep: COBOL)
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922                 Date 12/03/2026  Time 17:34:25   Page     1
+0Options in effect:
+  NOADATA
+    ADV
+    AFP(NOVOLATILE)
+    QUOTE
+    ARCH(11)
+    ARITH(COMPAT)
+  NOAWO
+  NOBLOCK0
+    BUFSIZE(4096)
+  NOCICS
+    CODEPAGE(1140)
+  NOCOMPILE(S)
+    CONDCOMP(NOSKIPSRC)
+  NOCOPYLOC
+  NOCOPYRIGHT
+  NOCURRENCY
+    DATA(31)
+    DBCS
+  NODECK
+  NODEFINE
+  NODIAGTRUNC
+    DISPSIGN(COMPAT)
+  NODLL
+  NODUMP
+  NODYNAM
+  NOEXIT
+  NOEXPORTALL
+  NOFASTSRT
+    FLAG(I,I)
+  NOFLAGSTD
+    HGPR(PRESERVE)
+  NOINITCHECK
+  NOINITIAL
+    INLINE
+    INTDATE(ANSI)
+  NOINVDATA
+  NOJAVAIOP
+    LANGUAGE(EN)
+    LINECOUNT(60)
+  NOLIST
+    LP(32)
+  NOLSACHECK
+  NOMAP
+    MAXPCF(100000)
+  NOMDECK
+  NONAME
+    NSYMBOL(NATIONAL)
+  NONUMBER
+  NONUMCHECK
+    NUMPROC(NOPFD)
+    OBJECT
+  NOOFFSET
+    OPTIMIZE(0)
+    OUTDD(SYSOUT)
+  NOPARMCHECK
+    PGMNAME(COMPAT)
+    QUALIFY(COMPAT)
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922                 Date 12/03/2026  Time 17:34:25   Page     2
+0   RENT
+    RMODE(AUTO)
+  NORULES
+  NOSERVICE
+    SEQUENCE
+    SMARTBIN(NONAMES)
+    SOURCE(DEC)
+    SPACE(1)
+  NOSQL
+    SQLCCSID
+  NOSQLIMS
+  NOSSRANGE
+  NOSTGOPT
+    SUPPRESS
+  NOTERM
+  NOTEST(NODWARF,NOSOURCE,NOSEPARATE)
+  NOTHREAD
+    TRUNC(STD)
+    TUNE(11)
+  NOVBREF
+    VLR(STANDARD)
+    VSAMOPENFS(COMPAT)
+  NOWORD
+    XMLPARSE(XMLSS)
+    XREF(FULL)
+    ZWB
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       LOANSUM   Date 12/03/2026  Time 17:34:25   Page     3
+   LineID  PL SL  ----+-*A-1-B--+----2----+----3----+----4----+----5----+----6----+----7-|--+----8 Map and Cross Reference
+0  000001               *----------------------------------------------------------------*
+   000002               * LOANSUM - Day 2 companion: total loan amounts in COBOL.        *
+   000003               * Validates each amount with IS NUMERIC instead of abending, so  *
+   000004               * the bad record that causes S0C7 in LOANCALC is rejected here.  *
+   000005               *----------------------------------------------------------------*
+   000006                IDENTIFICATION DIVISION.
+   000007                PROGRAM-ID. LOANSUM.
+   000008                ENVIRONMENT DIVISION.
+   000009                INPUT-OUTPUT SECTION.
+   000010                FILE-CONTROL.
+   000011                    SELECT LOAN-FILE ASSIGN TO INDD.                                      14
+   000012                DATA DIVISION.
+   000013                FILE SECTION.
+   000014                FD  LOAN-FILE RECORDING MODE F.
+   000015                01  LOAN-REC.
+   000016                    05  LOAN-ID          PIC X(8).
+   000017                    05  LOAN-AMT         PIC 9(7).
+   000018                    05  FILLER           PIC X(65).
+   000019                WORKING-STORAGE SECTION.
+   000020                01  WS-EOF               PIC X     VALUE 'N'.
+   000021                01  WS-COUNT             PIC 9(5)  VALUE 0.
+   000022                01  WS-BAD               PIC 9(5)  VALUE 0.
+   000023                01  WS-TOTAL             PIC 9(11) VALUE 0.
+   000024                PROCEDURE DIVISION.
+   000025                    OPEN INPUT LOAN-FILE                                                  14
+   000026                    PERFORM UNTIL WS-EOF = 'Y'                                            20
+   000027      1                READ LOAN-FILE                                                     14
+   000028      2                   AT END MOVE 'Y' TO WS-EOF                                       20
+   000029      1                   NOT AT END
+   000030      2                      IF LOAN-AMT IS NUMERIC                                       17
+   000031      3                         ADD LOAN-AMT TO WS-TOTAL                                  17 23
+   000032      3                         ADD 1 TO WS-COUNT                                         21
+   000033      2                      ELSE
+   000034      3                         ADD 1 TO WS-BAD                                           22
+   000035      3                         DISPLAY 'LOANSUM REJECTED ' LOAN-ID                       16
+   000036      2                      END-IF
+   000037      1                END-READ
+   000038                    END-PERFORM
+   000039                    CLOSE LOAN-FILE                                                       14
+   000040                    DISPLAY 'LOANSUM RECORDS ' WS-COUNT ' REJECTED ' WS-BAD               21 22
+   000041                    DISPLAY 'LOANSUM TOTAL LOANS ' WS-TOTAL                               23
+   000042                    IF WS-BAD > 0                                                         22
+   000043      1                MOVE 4 TO RETURN-CODE                                              IMP IMP
+   000044                    END-IF
+   000045                    GOBACK.
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       LOANSUM   Date 12/03/2026  Time 17:34:25   Page     4
+0An "M" preceding a data-name reference indicates that the data-name is modified by this reference.
+
+  Defined   Cross-reference of data names   References
+
+       17   LOAN-AMT . . . . . . . . . . .  30 31
+       14   LOAN-FILE. . . . . . . . . . .  11 25 27 39
+       16   LOAN-ID. . . . . . . . . . . .  35
+       15   LOAN-REC
+        0   RETURN-CODE. . . . . . . . . .  43 M43
+       22   WS-BAD . . . . . . . . . . . .  M34 40 42
+       21   WS-COUNT . . . . . . . . . . .  M32 40
+       20   WS-EOF . . . . . . . . . . . .  26 M28
+       23   WS-TOTAL . . . . . . . . . . .  M31 41
+1PP 5655-EC6 IBM Enterprise COBOL for z/OS  6.5.0 P260922       LOANSUM   Date 12/03/2026  Time 17:34:25   Page     5
+0 Defined   Cross-reference of programs     References
+
+        7   LOANSUM
+-* Statistics for COBOL program LOANSUM:
+ *    Source records = 45
+ *    Data Division statements = 7
+ *    Procedure Division statements = 15
+ *    Generated COBOL statements = 0
+ *    Program complexity factor = 16
+0End of compilation 1,  program LOANSUM,  no statements flagged.
+0Return code 0
+
+Spool file: SYSPRINT (ID #102, Step: CLG, ProcStep: LKED)
+1z/OS V3 R1 BINDER     17:34:28 THURSDAY DECEMBER  3, 2026
+ BATCH EMULATOR  JOB(ZLDAY2G ) STEP(CLG     ) PGM= IEWBLINK  PROCEDURE(LKED    )
+
+
+
+                                 *** O P E R A T I O N   S U M M A R Y   R E P O R T ***
+
+1PROCESSING OPTIONS:
+
+    ALIASES             NO
+    ALIGN2              NO
+    AMODE               UNSPECIFIED
+    CALL                YES
+    CASE                UPPER
+    COMPAT              UNSPECIFIED
+    COMPRESS            AUTO
+    DCBS                NO
+    DYNAM               NO
+    EXTATTR             UNSPECIFIED
+    EXITS:              NONE
+    FILL                NONE
+    GID                 UNSPECIFIED
+    HOBSET              NO
+    INFO                NO
+    LET                 04
+    LINECT              060
+    LIST                SUMMARY
+    LISTPRIV            NO
+    LONGPARM            NO
+    MAP                 NO
+    MAXBLK              032760
+    MODMAP              NO
+    MSGLEVEL            00
+    OVLY                NO
+    PRINT               YES
+    RES                 NO
+    REUSABILITY         UNSPECIFIED
+    RMODE               UNSPECIFIED
+    RMODEX              NO
+    SIGN                NO
+    STORENX             NOREPLACE
+    STRIPCL             NO
+    STRIPSEC            NO
+    SYMTRACE
+    TERM                NO
+    TRAP                ON
+    UID                 UNSPECIFIED
+    UPCASE              NO
+    WKSPACE             000000K,000000K
+    XCAL                NO
+    XREF                NO
+    ***END OF OPTIONS***
+
+
+
+
+1SAVE OPERATION SUMMARY:
+
+    MEMBER NAME         COBOL
+    LOAD LIBRARY        Z67944.LOAD
+    PROGRAM TYPE        PROGRAM OBJECT(FORMAT 3)
+    VOLUME SERIAL       ZXPM03
+    DISPOSITION         REPLACED
+    TIME OF SAVE        17.34.29  DEC  3, 2026
+
+
+1SAVE MODULE ATTRIBUTES:
+
+    AC                  000
+    AMODE                31
+    COMPRESSION         NONE
+    DC                  NO
+    EDITABLE            YES
+    EXCEEDS 16MB        NO
+    EXECUTABLE          YES
+    LONGPARM            NO
+    MIGRATABLE          NO
+    OL                  NO
+    OVLY                NO
+    PACK,PRIME          NO,NO
+    PAGE ALIGN          NO
+    REFR                NO
+    RENT                NO
+    REUS                NO
+    RMODE               ANY
+    SCTR                NO
+    SIGN                NO
+    SSI
+    SYM GENERATED       NO
+    TEST                NO
+    XPLINK              NO
+    MODULE SIZE (HEX)   00001E24
+    DASD SIZE (HEX)     0000D000
+
+
+1 ENTRY POINT AND ALIAS SUMMARY:
+
+  NAME:            ENTRY TYPE AMODE C_OFFSET CLASS NAME        STATUS
+
+  LOANSUM           MAIN_EP      31 00000000 C_CODE
+
+                          *** E N D   O F   O P E R A T I O N   S U M M A R Y   R E P O R T ***
+
+
+
+
+1z/OS V3 R1 BINDER     17:34:28 THURSDAY DECEMBER  3, 2026
+ BATCH EMULATOR  JOB(ZLDAY2G ) STEP(CLG     ) PGM= IEWBLINK  PROCEDURE(LKED    )
+ IEW2008I 0F03 PROCESSING COMPLETED.  RETURN CODE =  0.
+
+
+
+1----------------------
+ MESSAGE SUMMARY REPORT
+ ----------------------
+  TERMINAL MESSAGES      (SEVERITY = 16)
+  NONE
+
+  SEVERE MESSAGES        (SEVERITY = 12)
+  NONE
+
+  ERROR MESSAGES         (SEVERITY = 08)
+  NONE
+
+  WARNING MESSAGES       (SEVERITY = 04)
+  NONE
+
+  INFORMATIONAL MESSAGES (SEVERITY = 00)
+  2008
+
+
+  **** END OF MESSAGE SUMMARY REPORT ****
+
+
+Spool file: SYSOUT (ID #104, Step: CLG, ProcStep: GO)
+ LOANSUM RECORDS 00005 REJECTED 00000
+ LOANSUM TOTAL LOANS 00000518105
+

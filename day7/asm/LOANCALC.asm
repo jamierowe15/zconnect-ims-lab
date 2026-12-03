@@ -1,10 +1,11 @@
-*---------------------------------------------------------------------*
-* LOANCALC - total the loan amounts in a sequential file              *
-*   INDD : FB 80  cols 1-8 loan id, cols 9-15 amount (zoned decimal)  *
-*   OUTDD: FB 80  one line "TOTAL LOANS nnnnnnnnnnn"                   *
-* A left-justified amount (trailing blank) gives an invalid packed    *
-* sign and the AP instruction abends S0C7 - that is the drill.        *
-*---------------------------------------------------------------------*
+*--------------------------------------------------------------------
+* LOANCALC - total the loan amounts in a sequential file
+*   INDD : FB 80, cols 1-8 loan id, cols 9-15 amount (zoned decimal)
+*   OUTDD: one line "TOTAL LOANS nnnnnnnnnnn"
+* A left-justified amount (trailing blank) gives an invalid packed
+* sign, so the AP instruction abends S0C7 - that is the drill.
+* Note: column 72 must stay blank (it marks a continuation).
+*--------------------------------------------------------------------
 LOANCALC CSECT
 LOANCALC AMODE 24
 LOANCALC RMODE 24
@@ -17,23 +18,23 @@ LOANCALC RMODE 24
          ST    R2,8(,R13)
          LR    R13,R2
          OPEN  (INDCB,(INPUT),OUTDCB,(OUTPUT))
-LOOP     GET   INDCB,INREC        read next record (EOF -> EOF)
+LOOP     GET   INDCB,INREC        read next record
          PACK  PAMT,INAMT         zoned -> packed
-         AP    PTOTAL,PAMT        add to running total  <- S0C7 here
+         AP    PTOTAL,PAMT        add to total <- S0C7 here
          AP    PCOUNT,=P'1'
          B     LOOP
 EOF      MVC   OUTREC,BLANKS
          MVC   OUTLBL,=CL12'TOTAL LOANS '
          UNPK  OUTTOT,PTOTAL      packed -> zoned
-         OI    OUTTOT+L'OUTTOT-1,X'F0'  make last digit printable
+         OI    OUTTOT+L'OUTTOT-1,X'F0'  printable last digit
          PUT   OUTDCB,OUTREC
          CLOSE (INDCB,,OUTDCB)
          L     R13,SAVE+4
          LM    R14,R12,12(R13)
          SR    R15,R15            RC=0
          BR    R14
-*---------------------------------------------------------------------*
-INDCB    DCB   DSORG=PS,MACRF=GM,DDNAME=INDD,EODAD=EOF,RECFM=FB,LRECL=80
+*--------------------------------------------------------------------
+INDCB    DCB   DSORG=PS,MACRF=GM,DDNAME=INDD,EODAD=EOF
 OUTDCB   DCB   DSORG=PS,MACRF=PM,DDNAME=OUTDD,RECFM=FB,LRECL=80
 SAVE     DS    18F
 INREC    DS    0CL80

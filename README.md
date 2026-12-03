@@ -1,6 +1,10 @@
 # z/OS Connect & IMS Systems Programmer Lab
 
-A hands-on z/OS systems programming lab focused on IBM IMS and z/OS Connect - the kind of work done by Mainframe & Database Services teams that support banking-scale transaction systems. Most of the lab runs on an ordinary Windows, Linux or Mac PC with Python and Bash, using a simulated z/OS stack; selected exercises are designed to run on real z/OS through [IBM Z Xplore](https://www.ibm.com/z/resources/zxplore). Over seven days you install, configure, secure, patch, deploy, monitor, tune and troubleshoot IMS, z/OS Connect, CICS, MQ and Db2, then handle System Automation, Parallel Sysplex failover and Assembler dump analysis, working realistic on-call incidents end to end:
+<!-- BADGES:START -->
+[![CI](https://github.com/jamierowe15/zconnect-ims-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/jamierowe15/zconnect-ims-lab/actions/workflows/ci.yml) [![Day 7 self-test](https://github.com/jamierowe15/zconnect-ims-lab/actions/workflows/day7-selftest.yml/badge.svg)](https://github.com/jamierowe15/zconnect-ims-lab/actions/workflows/day7-selftest.yml) ![Real z/OS jobs](https://img.shields.io/badge/real%20z%2FOS%20jobs-6%20passed-0B6E4F) ![IBM Z Xplore](https://img.shields.io/badge/IBM%20Z%20Xplore-Concepts%20%2B%20Advanced-1F3864)
+<!-- BADGES:END -->
+
+A hands-on z/OS systems programming lab focused on IBM IMS and z/OS Connect - the kind of work done by Mainframe & Database Services teams that support banking-scale transaction systems. Most of the lab runs on an ordinary Windows, Linux or Mac PC with Python and Bash, using a simulated z/OS stack; selected exercises were run on real z/OS through [IBM Z Xplore](https://www.ibm.com/z/resources/zxplore). Over seven days you install, configure, secure, patch, deploy, monitor, tune and troubleshoot IMS, z/OS Connect, CICS, MQ and Db2, then handle System Automation, Parallel Sysplex failover and Assembler dump analysis, working realistic on-call incidents end to end:
 
 ```
 REST client ─▶ z/OS Connect (ZCSRV1) ─▶ IMS IMSA  (CUSTDB, transactions ACCTINQ / CUSTLST, COBOL)
@@ -27,6 +31,27 @@ checkpoint list.
 - **IBM Z Xplore Concepts badge (required).** Earn the IBM Z Xplore Fundamentals and Concepts badges before starting this lab. The real z/OS exercises assume you have completed them, and IBM Z Xplore's Terms of Use apply to all work done on its systems. Sign up free at https://www.ibm.com/z/resources/zxplore.
 - Python 3 and Bash (Git Bash, MSYS2 or WSL on Windows).
 - Git, plus the GitHub CLI (`gh`) if you want the scripts to open pull requests.
+
+<!-- REAL-ZOS:START -->
+## Ran on a real IBM mainframe
+
+These programs were compiled or assembled and run on **real z/OS through IBM Z Xplore** (December 2026). The full job output for every run - JES log, JCL, messages and return codes - is saved in [`zxplore/evidence/`](zxplore/evidence/). Source and JCL are in [`zxplore/`](zxplore/).
+
+| Day | Program | What it shows | Job | Result | Full output |
+|---|---|---|---|---|---|
+| 1 | JCL: IEBGENER + IDCAMS LISTCAT | Data sets, utilities, catalog | `JOB05105` | **CC 0000** | [day1-jcl.txt](zxplore/evidence/day1-jcl.txt) |
+| 2 | COBOL LOANSUM (bad data) | Compile, link, run; rejects the invalid record instead of abending | `JOB05106` | **CC 0004** | [day2-cobol-bad.txt](zxplore/evidence/day2-cobol-bad.txt) |
+| 2 | COBOL LOANSUM (clean data) | Correct total: 518,105 | `JOB05107` | **CC 0000** | [day2-cobol-good.txt](zxplore/evidence/day2-cobol-good.txt) |
+| 5 | REXX LOANCHK (TSO batch) | Pre-run data validation automation flags record 3 | `JOB05109` | **CC 0004** | [day5-rexx.txt](zxplore/evidence/day5-rexx.txt) |
+| 7 | HLASM LOANCALC (bad data) | Real S0C7 data exception - the drill 15 scenario on real z/OS | `JOB05110` | **ABEND S0C7** | [day7-asm-bad.txt](zxplore/evidence/day7-asm-bad.txt) |
+| 7 | HLASM LOANCALC (clean data) | Assembled with ASMA90, bound with IEWL, correct total | `JOB05112` | **CC 0000** | [day7-asm-good.txt](zxplore/evidence/day7-asm-good.txt) |
+
+### What the real system taught me
+- **Column 72 matters.** Two Assembler source lines were exactly 72 characters long, so z/OS treated them as continuations (`ASMA144E`, then `OUTDCB` undefined). The bad assembly still ran and abended `S0C4`. Fix: keep every line within column 71, and stop the job if the assembly fails (`COND=(4,LT,ASM)`).
+- **Procedures differ between systems.** `ASMACLG` doesn't exist on this system (`IEFC612I`), so the job calls the assembler (`ASMA90`) and binder (`IEWL`) directly.
+- **Storage policy can refuse allocations.** New data sets were rejected by SMS/ACS, so all members live in an existing PDSE library instead.
+- **Security is deliberate.** Running Db2's `DSNTEP2` returned `CSV025I ... USER UNAUTHORIZED`: it is RACF program-controlled for learner IDs, so Db2 stays in the simulated lab.
+<!-- REAL-ZOS:END -->
 
 ## Author's IBM Z Xplore badges
 
@@ -103,3 +128,34 @@ the IMS, CICS, z/OS Connect, SMP/E, Omegamon, WLM and RMF pieces are Python mode
 the product, PTF and APAR names are invented. `docs/real-zos.md` maps each
 lab command to its real-z/OS equivalent, and explains how to practise on a
 real mainframe for free with IBM Z Xplore.
+
+<!-- LAYOUT:START -->
+## Repository layout
+
+| Path | What it holds |
+|---|---|
+| `zlab/` | The z/OS simulator (Python standard library only) |
+| `zxplore/` | Programs, JCL and job output from the real z/OS runs (IBM Z Xplore) |
+| `jcl/` | JCL for batch, IMS and maintenance jobs |
+| `asm/` | HLASM source |
+| `cobol/` | COBOL batch and online programs |
+| `ims/` | IMS DBD/PSB definitions and system settings |
+| `db2/` | Db2 DDL and SQL |
+| `cics/` | CICS definitions |
+| `zosconnect/` | z/OS Connect server.xml, services and OpenAPI |
+| `smpe/` | SMP/E maintenance (FUNCTION + PTFs) |
+| `change/` | Change records |
+| `sa/` | System Automation policy |
+| `monitoring/` | Monitoring situations |
+| `parmlib/` | SYS1.PARMLIB members |
+| `wlm/` | WLM policy |
+| `perf/` | Performance model |
+| `oncall/` | On-call drills and incident notes |
+| `runbooks/` | Runbooks: what to do when paged |
+| `day7/` | Day 7: System Automation, Parallel Sysplex, Db2, HLASM |
+| `evidence/` | Output of the end-to-end lab runs |
+| `docs/` | Day-by-day guides |
+| `tests/` | Automated tests (run in GitHub Actions) |
+| `scripts/` | Helper scripts |
+| `zconnect-ims-day7.sh` | Day 7 self-executing script |
+<!-- LAYOUT:END -->

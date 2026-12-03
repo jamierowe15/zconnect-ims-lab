@@ -28,14 +28,26 @@ checkpoint list.
 - Python 3 and Bash (Git Bash, MSYS2 or WSL on Windows).
 - Git, plus the GitHub CLI (`gh`) if you want the scripts to open pull requests.
 
+## Author's IBM Z Xplore badges
+
+- [IBM Z Xplore - Concepts](https://www.credly.com/badges/e7149346-9b78-4f28-aed1-4855e8522ba0/public_url)
+- [IBM Z Xplore - Advanced](https://www.credly.com/badges/615b3bf8-6326-41aa-a46f-4f7984e9947b/public_url)
+
 ## Real z/OS vs simulated
 
 | Part | Where it runs |
 |---|---|
-| Days 1-6 (IMS, z/OS Connect, CICS, MQ, SMP/E, performance) | Simulated on PC |
+| Day 1 z/OS foundations (data sets, JCL, utilities) | Real z/OS - IBM Z Xplore (Dec 2026) |
+| Day 2 IMS and COBOL | COBOL batch: Real z/OS - IBM Z Xplore (Dec 2026); IMS: simulated on PC |
+| Day 3 z/OS Connect, CICS, MQ | Simulated on PC |
+| Day 4 SMP/E and change control | Simulated on PC |
+| Day 5 operations, monitoring, on-call | REXX automation: Real z/OS - IBM Z Xplore (Dec 2026); on-call drills: simulated on PC |
+| Day 6 z/OS architecture and performance | Simulated on PC |
 | Day 7 System Automation and Parallel Sysplex | Simulated on PC |
-| Day 7 Assembler (LOANCALC, real S0C7) | Real z/OS - IBM Z Xplore (after the Concepts badge) |
-| Day 7 Db2 catalog queries | Real z/OS - IBM Z Xplore (after the Concepts badge) |
+| Day 7 Assembler (LOANCALC, real S0C7) | Real z/OS - IBM Z Xplore (Dec 2026) |
+| Day 7 Db2 | Simulated on PC |
+
+Real z/OS jobs, source and output: [`zxplore/`](zxplore/).
 
 This is an independent learning project. It is not affiliated with or endorsed by IBM.
 

@@ -1,0 +1,2266 @@
+# Day 7 HLASM real S0C7 - real z/OS (IBM Z Xplore), 2026-12-03 18:34
+# job JOB05110  retcode: ABEND S0C7
+
+Spool file: JESMSGLG (ID #2, Step: JES2)
+1                   J E S 2  J O B  L O G  --  S Y S T E M  S 0 W 1  --  N O D E  S V S C J E S 2
+0
+ 17.34.39 JOB05110 ---- THURSDAY,  03 DEC 2026 ----
+ 17.34.39 JOB05110  IRR010I  USERID Z67944   IS ASSIGNED TO THIS JOB.
+ 17.34.40 JOB05110  ICH70001I Z67944   LAST ACCESS AT 17:34:34 ON THURSDAY, DECEMBER 3, 2026
+ 17.34.40 JOB05110  $HASP373 ZLDAY7B  STARTED - INIT 1    - CLASS A        - SYS S0W1
+ 17.34.40 JOB05110  -                                      -----TIMINGS (MINS.)------                          -----PAGING COUNTS----
+ 17.34.40 JOB05110  -STEPNAME PROCSTEP    RC   EXCP   CONN       TCB       SRB  CLOCK          SERV  WORKLOAD  PAGE  SWAP   VIO SWAPS
+ 17.34.40 JOB05110  -ASM                  00     78      9       .00       .00     .0            14  BATCH        0     0     0     0
+ 17.34.40 JOB05110  -LKED                 00     51      1       .00       .00     .0             5  BATCH        0     0     0     0
+ 17.34.42 JOB05110  +IDI0001I Fault Analyzer V15R1M10 (UO07033 2026/03/05) invoked by IDIXDCAP using SVTSC.PARMLIB(IDICNF00)
+ 17.34.43 JOB05110  +IDI0078E Open of fault history file ISM402.HIST failed because: MVS SAF check shows no Write access allowed
+ 17.34.43 JOB05110  +IDI0002I Module LOANCALC, CSECT LOANCALC, offset X'38': Abend S0C7-X'0' (Data Exception)
+ 17.34.44 JOB05110  IEA848I NO DUMP WAS PRODUCED FOR THIS ABEND, DUE TO SYSTEM OR INSTALLATION REQUEST
+ 17.34.44 JOB05110  IEF450I ZLDAY7B GO - ABEND=S0C7 U0000 REASON=00000000
+ 17.34.44 JOB05110  -GO                *S0C7   4559     75       .00       .00     .0            98  BATCH        0     0     0     0
+ 17.34.44 JOB05110  -ZLDAY7B  ENDED.  NAME-DAY7 ASM             TOTAL TCB CPU TIME=      .00 TOTAL ELAPSED TIME=    .0
+ 17.34.44 JOB05110  $HASP395 ZLDAY7B  ENDED - ABEND=S0C7
+0------ JES2 JOB STATISTICS ------
+-  03 DEC 2026 JOB EXECUTION DATE
+-           21 CARDS READ
+-        2,240 SYSOUT PRINT RECORDS
+-            0 SYSOUT PUNCH RECORDS
+-          152 SYSOUT SPOOL KBYTES
+-         0.07 MINUTES EXECUTION TIME
+
+Spool file: JESJCL (ID #3, Step: JES2)
+        1 //ZLDAY7B JOB ,'DAY7 ASM'                                               JOB05110
+          //*  Day 7 - assemble (ASMA90), bind (IEWL) and run LOANCALC (HLASM)
+          //*  against LOANSBAD. No catalogued procedure needed.
+        2 //ASM      EXEC PGM=ASMA90,PARM='OBJECT,NODECK'
+        3 //SYSLIB   DD DISP=SHR,DSN=SYS1.MACLIB
+        4 //         DD DISP=SHR,DSN=SYS1.MODGEN
+        5 //SYSUT1   DD UNIT=SYSDA,SPACE=(CYL,(1,1))
+        6 //SYSPRINT DD SYSOUT=*
+        7 //SYSLIN   DD DSN=&&OBJ,DISP=(NEW,PASS),UNIT=SYSDA,
+          //            SPACE=(TRK,(5,5)),DCB=(RECFM=FB,LRECL=80,BLKSIZE=3200)
+        8 //SYSIN    DD DISP=SHR,DSN=Z67944.SOURCE(LOANCALC)
+        9 //LKED     EXEC PGM=IEWL,PARM='LIST,MAP,XREF',COND=(4,LT,ASM)
+       10 //SYSLIN   DD DSN=&&OBJ,DISP=(OLD,DELETE)
+       11 //SYSLMOD  DD DISP=SHR,DSN=Z67944.LOAD(LOANCALC)
+       12 //SYSUT1   DD UNIT=SYSDA,SPACE=(CYL,(1,1))
+       13 //SYSPRINT DD SYSOUT=*
+       14 //GO       EXEC PGM=LOANCALC,COND=((4,LT,ASM),(4,LT,LKED))
+       15 //STEPLIB  DD DISP=SHR,DSN=Z67944.LOAD
+       16 //INDD     DD DISP=SHR,DSN=Z67944.SOURCE(LOANSBAD)
+       17 //OUTDD    DD SYSOUT=*,RECFM=FB,LRECL=80
+       18 //SYSUDUMP DD DUMMY
+
+Spool file: JESYSMSG (ID #4, Step: JES2)
+ ICH70001I Z67944   LAST ACCESS AT 17:34:34 ON THURSDAY, DECEMBER 3, 2026
+ IEFA111I ZLDAY7B IS USING THE FOLLOWING JOB RELATED SETTINGS:
+          SWA=ABOVE,TIOT SIZE=32K,DSENQSHR=DISALLOW,GDGBIAS=JOB
+ IEF236I ALLOC. FOR ZLDAY7B ASM
+ IEF237I 1001 ALLOCATED TO SYSLIB
+ IEF237I 1001 ALLOCATED TO
+ IGD100I VIO ALLOCATED TO DDNAME SYSUT1   DATACLAS (        )
+ IEF237I JES2 ALLOCATED TO SYSPRINT
+ IGD100I VIO ALLOCATED TO DDNAME SYSLIN   DATACLAS (        )
+ IGD103I SMS ALLOCATED TO DDNAME SYSIN
+ IEF142I ZLDAY7B ASM - STEP WAS EXECUTED - COND CODE 0000
+ IEF285I   SYS1.MACLIB                                  KEPT
+ IEF285I   VOL SER NOS= VTMVSC.
+ IEF285I   SYS1.MODGEN                                  KEPT
+ IEF285I   VOL SER NOS= VTMVSC.
+ IEF285I   SYS26337.T173440.RA000.ZLDAY7B.R0109857      DELETED
+ IEF285I   Z67944.ZLDAY7B.JOB05110.D0000101.?           SYSOUT
+ IEF285I   SYS26337.T173440.RA000.ZLDAY7B.OBJ.H01       PASSED
+ IGD104I Z67944.SOURCE                                RETAINED,  DDNAME=SYSIN
+ IEF373I STEP/ASM     /START 2026337.1734
+ IEF032I STEP/ASM     /STOP  2026337.1734
+         CPU:     0 HR  00 MIN  00.01 SEC    SRB:     0 HR  00 MIN  00.00 SEC
+         VIRT:   256K  SYS:   268K  EXT:    32768K  SYS:    11656K
+         ATB- REAL:                  1292K  SLOTS:                     0K
+              VIRT- ALLOC:      21M SHRD:       0M
+ IEF236I ALLOC. FOR ZLDAY7B LKED
+ IEF237I VIO  ALLOCATED TO SYSLIN
+ IGD103I SMS ALLOCATED TO DDNAME SYSLMOD
+ IGD100I VIO ALLOCATED TO DDNAME SYSUT1   DATACLAS (        )
+ IEF237I JES2 ALLOCATED TO SYSPRINT
+ IEF142I ZLDAY7B LKED - STEP WAS EXECUTED - COND CODE 0000
+ IEF285I   SYS26337.T173440.RA000.ZLDAY7B.OBJ.H01       DELETED
+ IGD104I Z67944.LOAD                                  RETAINED,  DDNAME=SYSLMOD
+ IEF285I   SYS26337.T173440.RA000.ZLDAY7B.R0109858      DELETED
+ IEF285I   Z67944.ZLDAY7B.JOB05110.D0000102.?           SYSOUT
+ IEF373I STEP/LKED    /START 2026337.1734
+ IEF032I STEP/LKED    /STOP  2026337.1734
+         CPU:     0 HR  00 MIN  00.00 SEC    SRB:     0 HR  00 MIN  00.00 SEC
+         VIRT:    92K  SYS:   256K  EXT:     1640K  SYS:    11408K
+         ATB- REAL:                  1280K  SLOTS:                     0K
+              VIRT- ALLOC:      18M SHRD:       0M
+ IEF236I ALLOC. FOR ZLDAY7B GO
+ IGD103I SMS ALLOCATED TO DDNAME STEPLIB
+ IGD103I SMS ALLOCATED TO DDNAME INDD
+ IEF237I JES2 ALLOCATED TO OUTDD
+ IEF237I DMY  ALLOCATED TO SYSUDUMP
+ IGD100I VIO ALLOCATED TO DDNAME SYS00002 DATACLAS (        )
+ IEF285I   SYS26337.T173441.RA000.ZLDAY7B.T6239849.H01  DELETED
+ IEF237I DMY  ALLOCATED TO IDITRACE
+ IEF237I 0D2F ALLOCATED TO SYS00003
+ IEF285I   VENDOR.PARMLIB                               KEPT
+ IEF285I   VOL SER NOS= VPMVSE.
+ IEF237I 1005 ALLOCATED TO SYS00004
+ IEF285I   SVTSC.PARMLIB                                KEPT
+ IEF285I   VOL SER NOS= VTMVSG.
+ IEF237I 100E ALLOCATED TO SYS00005
+ IEF285I   LVL0.PARMLIB                                 KEPT
+ IEF285I   VOL SER NOS= VTLVL0.
+ IEF237I 1000 ALLOCATED TO SYS00006
+ IEF285I   SYS1.PARMLIB                                 KEPT
+ IEF285I   VOL SER NOS= VIMVSB.
+ IEF237I 0D2F ALLOCATED TO SYS00007
+ IEF285I   VENDOR.PARMLIB                               KEPT
+ IEF285I   VOL SER NOS= VPMVSE.
+ IEF237I 1005 ALLOCATED TO SYS00008
+ IEF285I   SVTSC.PARMLIB                                KEPT
+ IEF285I   VOL SER NOS= VTMVSG.
+ IEF237I 100E ALLOCATED TO SYS00009
+ IEF285I   LVL0.PARMLIB                                 KEPT
+ IEF285I   VOL SER NOS= VTLVL0.
+ IEF237I 1000 ALLOCATED TO SYS00010
+ IEF285I   SYS1.PARMLIB                                 KEPT
+ IEF285I   VOL SER NOS= VIMVSB.
+ IEF237I 0D2F ALLOCATED TO SYS00011
+ IEF285I   VENDOR.PARMLIB                               KEPT
+ IEF285I   VOL SER NOS= VPMVSE.
+ IEF237I 1005 ALLOCATED TO SYS00012
+ IDI0001I Fault Analyzer V15R1M10 (UO07033 2026/03/05) invoked by IDIXDCAP using SVTSC.PARMLIB(IDICNF00)
+ IEF285I   SVTSC.PARMLIB                                KEPT
+ IEF285I   VOL SER NOS= VTMVSG.
+ IEF237I 1D70 ALLOCATED TO SYS00013
+ IEF285I   ISM402.SIDIDOC1                              KEPT
+ IEF285I   VOL SER NOS= VTISMH.
+ IEF237I 1D72 ALLOCATED TO SYS00014
+ IGD104I ISM402.IDIVSENU                              RETAINED,  DDNAME=SYS00014
+ IEF237I 1D70 ALLOCATED TO SYS00015
+ IEF285I   ISM402.SIDIMAPS                              KEPT
+ IEF285I   VOL SER NOS= VTISMH.
+ IGD103I SMS ALLOCATED TO DDNAME SYS00016
+ IGD104I Z67944.LOAD                                  RETAINED,  DDNAME=SYS00016
+ IEF237I 1D72 ALLOCATED TO SYS00018
+ IDI0078E Open of fault history file ISM402.HIST failed because: MVS SAF check shows no Write access allowed
+ IEF237I JES2 ALLOCATED TO IDIREPRT
+ IDI0002I Module LOANCALC, CSECT LOANCALC, offset X'38': Abend S0C7-X'0' (Data Exception)
+ IEF237I 1D70 ALLOCATED TO SYS00019
+ IEF237I 1D70 ALLOCATED TO SYS00020
+ IEF237I 1D72 ALLOCATED TO SYS00021
+ IGD103I SMS ALLOCATED TO DDNAME SYS00022
+ IGD104I Z67944.SOURCE                                RETAINED,  DDNAME=SYS00022
+ IEF237I 1D70 ALLOCATED TO SYS00023
+ IEF237I 1D70 ALLOCATED TO SYS00024
+ IEF285I   ISM402.SIDIDOC1                              KEPT
+ IEF285I   VOL SER NOS= VTISMH.
+ IEF237I DMY  ALLOCATED TO SYS00025
+ IEF237I 1D70 ALLOCATED TO SYS00026
+ IEF285I   ISM402.SIDIMAPS                              KEPT
+ IEF285I   VOL SER NOS= VTISMH.
+ IEF237I 1D72 ALLOCATED TO SYS00027
+ IGD104I ISM402.IDIVSENU                              RETAINED,  DDNAME=SYS00027
+ IEF285I   ISM402.HIST                                  KEPT
+ IEF285I   VOL SER NOS= VPISMH.
+ IEF285I   ISM402.SIDIDOC1                              KEPT
+ IEF285I   VOL SER NOS= VTISMH.
+ IEF285I   ISM402.SIDIDOC1                              KEPT
+ IEF285I   VOL SER NOS= VTISMH.
+ IEF285I   ISM402.SIDIDOC1                              KEPT
+ IEF285I   VOL SER NOS= VTISMH.
+ IGD104I ISM402.IDIVSENU                              RETAINED,  DDNAME=SYS00021
+ IEF285I   Z67944.ZLDAY7B.JOB05110.D0000104.?           SYSOUT
+ IEA848I NO DUMP WAS PRODUCED FOR THIS ABEND, DUE TO SYSTEM OR INSTALLATION REQUEST
+ IEF472I ZLDAY7B GO - COMPLETION CODE - SYSTEM=0C7 USER=0000 REASON=00000000
+ IGD104I Z67944.LOAD                                  RETAINED,  DDNAME=STEPLIB
+ IGD104I Z67944.SOURCE                                RETAINED,  DDNAME=INDD
+ IEF285I   Z67944.ZLDAY7B.JOB05110.D0000103.?           SYSOUT
+ IEF373I STEP/GO      /START 2026337.1734
+ IEF032I STEP/GO      /STOP  2026337.1734
+         CPU:     0 HR  00 MIN  00.08 SEC    SRB:     0 HR  00 MIN  00.00 SEC
+         VIRT:   196K  SYS:   284K  EXT:    18148K  SYS:    12200K
+         ATB- REAL:                  1348K  SLOTS:                     0K
+              VIRT- ALLOC:      23M SHRD:       0M
+ IEF375I  JOB/ZLDAY7B /START 2026337.1734
+ IEF033I  JOB/ZLDAY7B /STOP  2026337.1734
+         CPU:     0 HR  00 MIN  00.09 SEC    SRB:     0 HR  00 MIN  00.00 SEC
+
+Spool file: SYSPRINT (ID #101, Step: ASM)
+»
+                                         High Level Assembler Option Summary                   (PTF UO07449)   Page    1
+                                                                                            HLASM R6.0  2026/12/03 17.34
+  No Overriding ASMAOPT Parameters
+  Overriding Parameters-  OBJECT,NODECK
+  No Process Statements
+
+
+  Options for this Assembly
+                    NOADATA
+                      ALIGN
+                    NOASA
+                      ASCII(00819)
+                      BATCH
+                      CA(LOCAL)
+                      CE(LOCAL)
+                      CODEPAGE(01148)
+                    NOCOMPAT
+                      CU(LOCAL)
+                    NODATAMAP
+                    NODBCS
+3 PARM/OPTION       NODECK
+                      DXREF
+                      EBCDIC(00037)
+                      ESD
+                    NOEXIT
+                      FAIL(NOMSG,NOMNOTE,MAXERRS(500))
+                      FLAG(0,ALIGN,CONT,EXLITW,NOIMPLEN,NOLONGER,NOPAGE0,PUSH,RECORD,RENT,NOSIGNED,NOSUBSTR,NOTRUNC,
+                           USING0)
+                    NOFOLD
+                    NOGOFF
+                      ILMA
+                    NOINFO
+                      LANGUAGE(EN)
+                    NOLIBMAC
+                      LINECOUNT(60)
+                      LIST(121)
+                      MACHINE(,NOLIST)
+                      MXREF(SOURCE)
+3 PARM/OPTION         OBJECT
+                      OPTABLE(UNI,NOLIST)
+                    NOPCONTROL
+                    NOPESTOP
+                    NOPROFILE
+                    NORA2
+                    NORENT
+                      RLD
+                      RXREF
+                      SECTALGN(8)
+                      SIZE(MAX)
+                    NOSUPRWARN
+                      SYSPARM()
+                    NOTERM
+                    NOTEST
+                      THREAD
+                    NOTRANSLATE
+                      TYPECHECK(MAGNITUDE,REGISTER,SIGNED)
+»
+                                         High Level Assembler Option Summary                   (PTF UO07449)   Page    2
+                                                                                            HLASM R6.0  2026/12/03 17.34
+                      UNICODE(01200)
+                      USING(NOLIMIT,MAP,WARN(15))
+                    NOWORKFILE
+                      XREF(SHORT,UNREFS)
+
+  No Overriding DD Names
+»
+                                              External Symbol Dictionary                                       Page    3
+Symbol   Type   Id     Address  Length   Owner Id Flags Alias-of                            HLASM R6.0  2026/12/03 17.34
+LOANCALC  SD 00000001 00000000 000002A5             01
+»
+                                                                                                               Page    4
+  Active Usings: None
+  Loc  Object Code    Addr1 Addr2  Stmt   Source Statement                                  HLASM R6.0  2026/12/03 17.34
+                                      1 *--------------------------------------------------------------------
+                                      2 * LOANCALC - total the loan amounts in a sequential file
+                                      3 *   INDD : FB 80, cols 1-8 loan id, cols 9-15 amount (zoned decimal)
+                                      4 *   OUTDD: one line "TOTAL LOANS nnnnnnnnnnn"
+                                      5 * A left-justified amount (trailing blank) gives an invalid packed
+                                      6 * sign, so the AP instruction abends S0C7 - that is the drill.
+                                      7 * Note: column 72 must stay blank (it marks a continuation).
+                                      8 *--------------------------------------------------------------------
+000000                00000 002A5     9 LOANCALC CSECT
+                                     10 LOANCALC AMODE 24
+                                     11 LOANCALC RMODE 24
+                                     12          YREGS
+                      00000          14+R0       EQU   0                                                        01-YREGS
+                      00001          15+R1       EQU   1                                                        01-YREGS
+                      00002          16+R2       EQU   2                                                        01-YREGS
+                      00003          17+R3       EQU   3                                                        01-YREGS
+                      00004          18+R4       EQU   4                                                        01-YREGS
+                      00005          19+R5       EQU   5                                                        01-YREGS
+                      00006          20+R6       EQU   6                                                        01-YREGS
+                      00007          21+R7       EQU   7                                                        01-YREGS
+                      00008          22+R8       EQU   8                                                        01-YREGS
+                      00009          23+R9       EQU   9                                                        01-YREGS
+                      0000A          24+R10      EQU   10                                                       01-YREGS
+                      0000B          25+R11      EQU   11                                                       01-YREGS
+                      0000C          26+R12      EQU   12                                                       01-YREGS
+                      0000D          27+R13      EQU   13                                                       01-YREGS
+                      0000E          28+R14      EQU   14                                                       01-YREGS
+                      0000F          29+R15      EQU   15                                                       01-YREGS
+000000 90EC D00C            0000C    31          STM   R14,R12,12(R13)    save caller's registers
+000004 05C0                          32          BALR  R12,0              establish base register
+                 R:C  00006          33          USING *,R12
+000006 50D0 C14A            00150    34          ST    R13,SAVE+4         chain save areas
+00000A 4120 C146            0014C    35          LA    R2,SAVE
+00000E 5020 D008            00008    36          ST    R2,8(,R13)
+000012 18D2                          37          LR    R13,R2
+                                     38          OPEN  (INDCB,(INPUT),OUTDCB,(OUTPUT))
+000014                               40+         CNOP  0,4                      Align list to word              01-OPEN
+000014 4D10 C01A            00020    41+         BAS   1,*+12                   Load reg 1 with list address    01-OPEN
+000018 00                            42+         DC    AL1(0)                   Option byte                     01-OPEN
+000019 00008C                        43+         DC    AL3(INDCB)               DCB or ACB address              01-OPEN
+00001C 8F                            44+         DC    AL1(143)                 Option byte                     01-OPEN
+00001D 0000EC                        45+         DC    AL3(OUTDCB)              DCB or ACB address              01-OPEN
+000020 0A13                          46+         SVC   19                       Issue OPEN SVC                  01-OPEN
+                                     47 LOOP     GET   INDCB,INREC        read next record
+000022 4110 C086            0008C    51+LOOP     LA    1,INDCB                           LOAD PARAMETER REG 1   02-IHBIN
+000026 4100 C18E            00194    52+         LA    0,INREC                           LOAD PARAMETER REG 0   02-IHBIN
+00002A 1FFF                          53+         SLR   15,15                    CLEAR REGISTER             @L1A 01-GET
+00002C BFF7 1031            00031    54+         ICM   15,7,49(1)               LOAD GET ROUTINE ADDR      @L1C 01-GET
+000030 0DEF                          55+         BASR  14,15                    LINK TO GET ROUTINE        @L3C 01-GET
+000032 F236 C1DE C196 001E4 0019C    56          PACK  PAMT,INAMT         zoned -> packed
+000038 FA53 C1E2 C1DE 001E8 001E4    57          AP    PTOTAL,PAMT        add to total <- S0C7 here
+00003E FA20 C1E8 C29E 001EE 002A4    58          AP    PCOUNT,=P'1'
+i000044 47F0 C01C            00022    59          B     LOOP
+                                                                                                               Page    5
+  Active Usings: LOANCALC+X'6',R12
+  Loc  Object Code    Addr1 Addr2  Stmt   Source Statement                                  HLASM R6.0  2026/12/03 17.34
+000048 D24F C1EB C23B 001F1 00241    60 EOF      MVC   OUTREC,BLANKS
+00004E D20B C1EB C292 001F1 00298    61          MVC   OUTLBL,=CL12'TOTAL LOANS '
+000054 F3A5 C1F7 C1E2 001FD 001E8    62          UNPK  OUTTOT,PTOTAL      packed -> zoned
+00005A 96F0 C201      00207          63          OI    OUTTOT+L'OUTTOT-1,X'F0'  printable last digit
+                                     64          PUT   OUTDCB,OUTREC
+00005E 4110 C0E6            000EC    68+         LA    1,OUTDCB                          LOAD PARAMETER REG 1   02-IHBIN
+000062 4100 C1EB            001F1    69+         LA    0,OUTREC                          LOAD PARAMETER REG 0   02-IHBIN
+000066 1FFF                          70+         SLR   15,15               CLEAR REGISTER FOR ICM          @L1A 01-PUT
+000068 BFF7 1031            00031    71+         ICM   15,7,49(1)          LOAD PUT ROUTINE ADDRESS        @L1C 01-PUT
+00006C 0DEF                          72+         BASR  14,15               LINK TO PUT ROUTINE             @L3C 01-PUT
+                                     73          CLOSE (INDCB,,OUTDCB)
+00006E 0700                          75+         CNOP  0,4                      ALIGN LIST TO FULLWORD          01-CLOSE
+000070 4D10 C076            0007C    76+         BAS   1,*+12                   LOAD REG1 W/LIST ADDR           01-CLOSE
+000074 00                            77+         DC    AL1(0)                   OPTION BYTE                     01-CLOSE
+000075 00008C                        78+         DC    AL3(INDCB)               DCB OR ACB ADDRESS              01-CLOSE
+000078 80                            79+         DC    AL1(128)                 OPTION BYTE                     01-CLOSE
+000079 0000EC                        80+         DC    AL3(OUTDCB)              DCB OR ACB ADDRESS              01-CLOSE
+00007C 0A14                          81+         SVC   20                       ISSUE CLOSE SVC                 01-CLOSE
+00007E 58D0 C14A            00150    82          L     R13,SAVE+4
+000082 98EC D00C            0000C    83          LM    R14,R12,12(R13)
+000086 1BFF                          84          SR    R15,R15            RC=0
+000088 07FE                          85          BR    R14
+                                     86 *--------------------------------------------------------------------
+                                     87 INDCB    DCB   DSORG=PS,MACRF=GM,DDNAME=INDD,EODAD=EOF
+                                     90+*                       DATA CONTROL BLOCK
+                                     91+*
+00008A 0000
+00008C                               92+INDCB    DC    0F'0'          ORIGIN ON WORD BOUNDARY                   01-DCB
+                                     93+*                       DIRECT ACCESS DEVICE INTERFACE
+00008C 0000000000000000              94+         DC    BL16'0'        FDAD, DVTBL                               01-DCB
+00009C 00000000                      95+         DC    A(0)           KEYLEN, DEVT, TRBAL                       01-DCB
+                                     96+*                       COMMON ACCESS METHOD INTERFACE
+0000A0 00                            97+         DC    AL1(0)         BUFNO, NUMBER OF BUFFERS                  01-DCB
+0000A1 000001                        98+         DC    AL3(1)         BUFCB, BUFFER POOL CONTROL BLOCK          01-DCB
+0000A4 0000                          99+         DC    AL2(0)         BUFL, BUFFER LENGTH                       01-DCB
+0000A6 4000                         100+         DC    BL2'0100000000000000' DSORG, DATA SET ORGANIZATION       01-DCB
+0000A8 00000001                     101+         DC    A(1)           IOBAD FOR EXCP OR RESERVED                01-DCB
+                                    102+*                       FOUNDATION EXTENSION
+0000AC 00                           103+         DC    BL1'00000000'  BFTEK, BFALN, DCBE INDICATORS             01-DCB
+0000AD 000048                       104+         DC    AL3(EOF)       EODAD (END OF DATA ROUTINE ADDRESS)       01-DCB
+0000B0 00                           105+         DC    BL1'00000000'  RECFM (RECORD FORMAT)                     01-DCB
+0000B1 000000                       106+         DC    AL3(0)         EXLST (EXIT LIST ADDRESS)                 01-DCB
+                                    107+*                       FOUNDATION BLOCK
+0000B4 C9D5C4C440404040             108+         DC    CL8'INDD'      DDNAME                                    01-DCB
+0000BC 02                           109+         DC    BL1'00000010'  OFLGS (OPEN FLAGS)                        01-DCB
+0000BD 00                           110+         DC    BL1'00000000'  IFLGS (IOS FLAGS)                         01-DCB
+0000BE 5000                         111+         DC    BL2'0101000000000000' MACR (MACRO FORMAT)                01-DCB
+                                    112+*                       BSAM-BPAM-QSAM INTERFACE
+0000C0 00                           113+         DC    BL1'00000000'  OPTCD, OPTION CODES                       01-DCB
+0000C1 000001                       114+         DC    AL3(1)         CHECK OR INTERNAL QSAM SYNCHRONIZING RTN. 01-DCB
+0000C4 00000001                     115+         DC    A(1)           SYNAD, SYNCHRONOUS ERROR RTN. (3 BYTES)   01-DCB
+0000C8 0000                         116+         DC    H'0'           INTERNAL ACCESS METHOD FLAGS              01-DCB
+0000CA 0000                         117+         DC    AL2(0)         BLKSIZE, BLOCK SIZE                       01-DCB
+i0000CC 00000000                     118+         DC    F'0'           INTERNAL ACCESS METHOD FLAGS              01-DCB
+                                                                                                               Page    6
+  Active Usings: LOANCALC+X'6',R12
+  Loc  Object Code    Addr1 Addr2  Stmt   Source Statement                                  HLASM R6.0  2026/12/03 17.34
+0000D0 00000001                     119+         DC    A(1)           INTERNAL ACCESS METHOD USE                01-DCB
+                                    120+*                            QSAM INTERFACE
+0000D4 00000001                     121+         DC    A(1)           EOBAD                                     01-DCB
+0000D8 00000001                     122+         DC    A(1)           RECAD                                     01-DCB
+0000DC 0000                         123+         DC    H'0'           QSWS (FLAGS) AND EITHER DIRCT OR BUFOFF   01-DCB
+0000DE 0000                         124+         DC    AL2(0)         LRECL                                     01-DCB
+0000E0 00                           125+         DC    BL1'00000000'  EROPT, ERROR OPTION                       01-DCB
+0000E1 000001                       126+         DC    AL3(1)         CNTRL                                     01-DCB
+0000E4 00000000                     127+         DC    H'0,0'         RESERVED AND PRECL                        01-DCB
+0000E8 00000001                     128+         DC    A(1)           EOB, INTERNAL ACCESS METHOD FIELD         01-DCB
+                                    129 OUTDCB   DCB   DSORG=PS,MACRF=PM,DDNAME=OUTDD,RECFM=FB,LRECL=80
+                                    132+*                       DATA CONTROL BLOCK
+                                    133+*
+0000EC                              134+OUTDCB   DC    0F'0'          ORIGIN ON WORD BOUNDARY                   01-DCB
+                                    135+*                       DIRECT ACCESS DEVICE INTERFACE
+0000EC 0000000000000000             136+         DC    BL16'0'        FDAD, DVTBL                               01-DCB
+0000FC 00000000                     137+         DC    A(0)           KEYLEN, DEVT, TRBAL                       01-DCB
+                                    138+*                       COMMON ACCESS METHOD INTERFACE
+000100 00                           139+         DC    AL1(0)         BUFNO, NUMBER OF BUFFERS                  01-DCB
+000101 000001                       140+         DC    AL3(1)         BUFCB, BUFFER POOL CONTROL BLOCK          01-DCB
+000104 0000                         141+         DC    AL2(0)         BUFL, BUFFER LENGTH                       01-DCB
+000106 4000                         142+         DC    BL2'0100000000000000' DSORG, DATA SET ORGANIZATION       01-DCB
+000108 00000001                     143+         DC    A(1)           IOBAD FOR EXCP OR RESERVED                01-DCB
+                                    144+*                       FOUNDATION EXTENSION
+00010C 00                           145+         DC    BL1'00000000'  BFTEK, BFALN, DCBE INDICATORS             01-DCB
+00010D 000001                       146+         DC    AL3(1)         EODAD (END OF DATA ROUTINE ADDRESS)       01-DCB
+000110 90                           147+         DC    BL1'10010000'  RECFM (RECORD FORMAT)                     01-DCB
+000111 000000                       148+         DC    AL3(0)         EXLST (EXIT LIST ADDRESS)                 01-DCB
+                                    149+*                       FOUNDATION BLOCK
+000114 D6E4E3C4C4404040             150+         DC    CL8'OUTDD'     DDNAME                                    01-DCB
+00011C 02                           151+         DC    BL1'00000010'  OFLGS (OPEN FLAGS)                        01-DCB
+00011D 00                           152+         DC    BL1'00000000'  IFLGS (IOS FLAGS)                         01-DCB
+00011E 0050                         153+         DC    BL2'0000000001010000' MACR (MACRO FORMAT)                01-DCB
+                                    154+*                       BSAM-BPAM-QSAM INTERFACE
+000120 00                           155+         DC    BL1'00000000'  OPTCD, OPTION CODES                       01-DCB
+000121 000001                       156+         DC    AL3(1)         CHECK OR INTERNAL QSAM SYNCHRONIZING RTN. 01-DCB
+000124 00000001                     157+         DC    A(1)           SYNAD, SYNCHRONOUS ERROR RTN. (3 BYTES)   01-DCB
+000128 0000                         158+         DC    H'0'           INTERNAL ACCESS METHOD FLAGS              01-DCB
+00012A 0000                         159+         DC    AL2(0)         BLKSIZE, BLOCK SIZE                       01-DCB
+00012C 00000000                     160+         DC    F'0'           INTERNAL ACCESS METHOD FLAGS              01-DCB
+000130 00000001                     161+         DC    A(1)           INTERNAL ACCESS METHOD USE                01-DCB
+                                    162+*                            QSAM INTERFACE
+000134 00000001                     163+         DC    A(1)           EOBAD                                     01-DCB
+000138 00000001                     164+         DC    A(1)           RECAD                                     01-DCB
+00013C 0000                         165+         DC    H'0'           QSWS (FLAGS) AND EITHER DIRCT OR BUFOFF   01-DCB
+00013E 0050                         166+         DC    AL2(80)        LRECL                                     01-DCB
+000140 00                           167+         DC    BL1'00000000'  EROPT, ERROR OPTION                       01-DCB
+000141 000001                       168+         DC    AL3(1)         CNTRL                                     01-DCB
+000144 00000000                     169+         DC    H'0,0'         RESERVED AND PRECL                        01-DCB
+000148 00000001                     170+         DC    A(1)           EOB, INTERNAL ACCESS METHOD FIELD         01-DCB
+00014C                              171 SAVE     DS    18F
+000194                              172 INREC    DS    0CL80
+000194                              173 INID     DS    CL8
+i00019C                              174 INAMT    DS    CL7
+                                                                                                               Page    7
+  Active Usings: LOANCALC+X'6',R12
+  Loc  Object Code    Addr1 Addr2  Stmt   Source Statement                                  HLASM R6.0  2026/12/03 17.34
+0001A3                              175          DS    CL65
+0001E4                              176 PAMT     DS    PL4
+0001E8 00000000000C                 177 PTOTAL   DC    PL6'0'
+0001EE 00000C                       178 PCOUNT   DC    PL3'0'
+0001F1                              179 OUTREC   DS    0CL80
+0001F1                              180 OUTLBL   DS    CL12
+0001FD                              181 OUTTOT   DS    CL11
+000208                              182          DS    CL57
+000241 4040404040404040             183 BLANKS   DC    CL80' '
+000298                              184          LTORG
+000298 E3D6E3C1D340D3D6             185                =CL12'TOTAL LOANS '
+0002A4 1C                           186                =P'1'
+000000                              187          END   LOANCALC
+»
+                                                 Relocation Dictionary                                         Page    8
+   Pos.Id   Rel.Id   Address  Type    Length  Action                                        HLASM R6.0  2026/12/03 17.34
+  00000001 00000001 00000019   A         3       +
+  00000001 00000001 0000001D   A         3       +
+  00000001 00000001 00000075   A         3       +
+  00000001 00000001 00000079   A         3       +
+  00000001 00000001 000000AD   A         3       +
+»
+                               Ordinary Symbol and Literal Cross Reference                                     Page    9
+Symbol   Length   Value     Id    R Type Asm  Program   Defn References                     HLASM R6.0  2026/12/03 17.34
+BLANKS       80 00000241 00000001     C  C               183   60
+EOF           6 00000048 00000001     I                   60  104
+INAMT         7 0000019C 00000001     C  C               174   56
+INDCB         4 0000008C 00000001     F  F                92   43    51    78
+INREC        80 00000194 00000001     C  C               172   52
+LOANCALC      1 00000000 00000001     J                    9   10    11   187
+LOOP          4 00000022 00000001     I                   51   59B
+OUTDCB        4 000000EC 00000001     F  F               134   45    68    80
+OUTLBL       12 000001F1 00000001     C  C               180   61M
+OUTREC       80 000001F1 00000001     C  C               179   60M   69
+OUTTOT       11 000001FD 00000001     C  C               181   62M   63M   63M
+PAMT          4 000001E4 00000001     P  P               176   56M   57
+PCOUNT        3 000001EE 00000001     P  P               178   58M
+PTOTAL        6 000001E8 00000001     P  P               177   57M   62
+R12           1 0000000C 00000001 A   U                   26   31    32M   33U   83M
+R13           1 0000000D 00000001 A   U                   27   31    34    36    37M   82M   83
+R14           1 0000000E 00000001 A   U                   28   31    83M   85B
+R15           1 0000000F 00000001 A   U                   29   84M   84
+R2            1 00000002 00000001 A   U                   16   35M   36    37
+SAVE          4 0000014C 00000001     F  F               171   34M   35    82
+=CL12'TOTAL LOANS '
+             12 00000298 00000001     C                  185   61
+=P'1'         1 000002A4 00000001     P                  186   58
+»
+                                  Unreferenced Symbols Defined in CSECTs                                       Page   10
+  Defn  Symbol                                                                              HLASM R6.0  2026/12/03 17.34
+   173  INID
+    14  R0
+    15  R1
+    24  R10
+    25  R11
+    17  R3
+    18  R4
+    19  R5
+    20  R6
+    21  R7
+    22  R8
+    23  R9
+»
+                                          Macro and Copy Code Source Summary                                   Page   11
+ Con Source                                        Volume    Members                        HLASM R6.0  2026/12/03 17.34
+  L1 SYS1.MACLIB                                   VTMVSC    CLOSE    DCB      GET      IHBINNRA IHB01    OPEN     PUT
+                                                             SYSSTATE YREGS
+»
+                                                      Using Map                                                Page   12
+                                                                                            HLASM R6.0  2026/12/03 17.34
+  Stmt  -----Location----- Action ----------------Using----------------- Reg Max     Last Label and Using Text
+          Count      Id           Type          Value    Range     Id        Disp    Stmt
+    33  00000006  00000001 USING  ORDINARY    00000006 00001000 00000001  12 0029E     82 *,R12
+»
+                                   General Purpose Register Cross Reference                                    Page   13
+ Register  References (M=modified, B=branch, U=USING, D=DROP, N=index)                      HLASM R6.0  2026/12/03 17.34
+    0(0)      31    52M   69M   83M
+    1(1)      31    41M   51M   54    68M   71    76M   83M
+    2(2)      31    35M   36    37    83M
+    3(3)      31    83M
+    4(4)      31    83M
+    5(5)      31    83M
+    6(6)      31    83M
+    7(7)      31    83M
+    8(8)      31    83M
+    9(9)      31    83M
+   10(A)      31    83M
+   11(B)      31    83M
+   12(C)      31    32M   33U   83M
+   13(D)      31    34    36    37M   82M   83
+   14(E)      31    55M   72M   83M   85B
+   15(F)      31    53M   53    54M   55B   70M   70    71M   72B   83M   84M   84
+»
+                                  Diagnostic Cross Reference and Assembler Summary                             Page   14
+                                                                                            HLASM R6.0  2026/12/03 17.34
+     No Statements Flagged in this Assembly
+HIGH LEVEL ASSEMBLER, 5696-234, RELEASE 6.0, PTF UO07449
+SYSTEM: z/OS 03.01.00              JOBNAME: ZLDAY7B     STEPNAME: ASM        PROCSTEP: (NOPROC)
+Unicode Module:   ASMA047C   From Page     1148   To Page    17584           ECECP: International 1
+Data Sets Allocated for this Assembly
+ Con DDname   Data Set Name                                Volume  Member
+  P1 SYSIN    Z67944.SOURCE                                ZXPM08  LOANCALC
+  L1 SYSLIB   SYS1.MACLIB                                  VTMVSC
+  L2          SYS1.MODGEN                                  VTMVSC
+     SYSLIN   SYS26337.T173440.RA000.ZLDAY7B.OBJ.H01
+     SYSPRINT Z67944.ZLDAY7B.JOB05110.D0000101.?
+
+  26804K allocated to Buffer Pool       Storage required     476K
+     53 Primary Input Records Read         3649 Library Records Read                  0 Work File Reads
+      0 ASMAOPT Records Read                357 Primary Print Records Written         0 Work File Writes
+     13 Object Records Written                0 ADATA Records Written
+Assembly Start Time: 17.34.40 Stop Time: 17.34.40 Processor Time: 00.00.00.0029
+Return Code 000
+
+Spool file: SYSPRINT (ID #102, Step: LKED)
+1z/OS V3 R1 BINDER     17:34:40 THURSDAY DECEMBER  3, 2026
+ BATCH EMULATOR  JOB(ZLDAY7B ) STEP(LKED    ) PGM= IEWL
+ IEW2278I B352 INVOCATION PARAMETERS - LIST,MAP,XREF
+
+1                         *** M O D U L E  M A P ***
+
+ ---------------
+ CLASS  B_TEXT            LENGTH =      2A5  ATTRIBUTES = CAT,   LOAD, RMODE= 24
+                          OFFSET =        0 IN SEGMENT 001     ALIGN = DBLWORD
+ ---------------
+
+  SECTION    CLASS                                      ------- SOURCE --------
+   OFFSET   OFFSET  NAME                TYPE    LENGTH  DDNAME   SEQ  MEMBER
+
+                 0  LOANCALC           CSECT       2A5  SYSLIN    01  **NULL**
+1          ***  DATA SET SUMMARY  ***
+
+ DDNAME    CONCAT   FILE IDENTIFICATION
+
+ SYSLIN      01     SYS26337.T173440.RA000.ZLDAY7B.OBJ.H01
+
+           *** E N D  O F  M O D U L E  M A P ***
+
+
+1                                       C R O S S - R E F E R E N C E  T A B L E
+                                        _________________________________________
+
+ TEXT CLASS = B_TEXT
+
+ ---------------  R E F E R E N C E  --------------------------  T A R G E T  -------------------------------------------
+   CLASS                            ELEMENT       |                                            ELEMENT                  |
+   OFFSET SECT/PART(ABBREV)          OFFSET  TYPE | SYMBOL(ABBREV)   SECTION (ABBREV)           OFFSET CLASS NAME       |
+                                                  |                                                                     |
+                                        *** E N D  O F  C R O S S  R E F E R E N C E ***
+
+
+
+                                 *** O P E R A T I O N   S U M M A R Y   R E P O R T ***
+
+1PROCESSING OPTIONS:
+
+    ALIASES             NO
+    ALIGN2              NO
+    AMODE               UNSPECIFIED
+    CALL                YES
+    CASE                UPPER
+    COMPAT              UNSPECIFIED
+    COMPRESS            AUTO
+    DCBS                NO
+    DYNAM               NO
+    EXTATTR             UNSPECIFIED
+    EXITS:              NONE
+    FILL                NONE
+    GID                 UNSPECIFIED
+    HOBSET              NO
+    INFO                NO
+    LET                 04
+    LINECT              060
+    LIST                SUMMARY
+    LISTPRIV            NO
+    LONGPARM            NO
+    MAP                 YES
+    MAXBLK              032760
+    MODMAP              NO
+    MSGLEVEL            00
+    OVLY                NO
+    PRINT               YES
+    RES                 NO
+    REUSABILITY         UNSPECIFIED
+    RMODE               UNSPECIFIED
+    RMODEX              NO
+    SIGN                NO
+    STORENX             NOREPLACE
+    STRIPCL             NO
+    STRIPSEC            NO
+    SYMTRACE
+    TERM                NO
+    TRAP                ON
+    UID                 UNSPECIFIED
+    UPCASE              NO
+    WKSPACE             000000K,000000K
+    XCAL                NO
+    XREF                YES
+    ***END OF OPTIONS***
+
+
+
+
+1SAVE OPERATION SUMMARY:
+
+    MEMBER NAME         LOANCALC
+    LOAD LIBRARY        Z67944.LOAD
+    PROGRAM TYPE        PROGRAM OBJECT(FORMAT 2)
+    VOLUME SERIAL       ZXPM03
+    DISPOSITION         REPLACED
+    TIME OF SAVE        17.34.40  DEC  3, 2026
+
+
+1SAVE MODULE ATTRIBUTES:
+
+    AC                  000
+    AMODE                24
+    COMPRESSION         NONE
+    DC                  NO
+    EDITABLE            YES
+    EXCEEDS 16MB        NO
+    EXECUTABLE          YES
+    LONGPARM            NO
+    MIGRATABLE          YES
+    OL                  NO
+    OVLY                NO
+    PACK,PRIME          NO,NO
+    PAGE ALIGN          NO
+    REFR                NO
+    RENT                NO
+    REUS                NO
+    RMODE                24
+    SCTR                NO
+    SIGN                NO
+    SSI
+    SYM GENERATED       NO
+    TEST                NO
+    XPLINK              NO
+    MODULE SIZE (HEX)   000002A8
+    DASD SIZE (HEX)     00001000
+
+
+1 ENTRY POINT AND ALIAS SUMMARY:
+
+  NAME:            ENTRY TYPE AMODE C_OFFSET CLASS NAME        STATUS
+
+  LOANCALC          MAIN_EP      24 00000000 B_TEXT
+
+                          *** E N D   O F   O P E R A T I O N   S U M M A R Y   R E P O R T ***
+
+
+
+
+1z/OS V3 R1 BINDER     17:34:40 THURSDAY DECEMBER  3, 2026
+ BATCH EMULATOR  JOB(ZLDAY7B ) STEP(LKED    ) PGM= IEWL
+ IEW2008I 0F03 PROCESSING COMPLETED.  RETURN CODE =  0.
+
+
+
+1----------------------
+ MESSAGE SUMMARY REPORT
+ ----------------------
+  TERMINAL MESSAGES      (SEVERITY = 16)
+  NONE
+
+  SEVERE MESSAGES        (SEVERITY = 12)
+  NONE
+
+  ERROR MESSAGES         (SEVERITY = 08)
+  NONE
+
+  WARNING MESSAGES       (SEVERITY = 04)
+  NONE
+
+  INFORMATIONAL MESSAGES (SEVERITY = 00)
+  2008  2278
+
+
+  **** END OF MESSAGE SUMMARY REPORT ****
+
+
+Spool file: IDIREPRT (ID #104, Step: GO)
+********************************************************************************
+* IBM Fault Analyzer for z/OS V15R1M10 (UO07033 2026/03/05)                    *
+*                                                                              *
+*     Copyright IBM Corp. 2000, 2017.  All rights reserved.                    *
+*     Copyright HCL Technologies Ltd 2017, 2026.  All rights reserved.         *
+********************************************************************************
+
+JOBNAME: ZLDAY7B   SYSTEM ABEND: 0C7              S0W1      2026/12/03  17:34:41
+
+
+<H1> S Y N O P S I S
+
+
+A system abend 0C7 reason code X'0' occurred in module LOANCALC CSECT LOANCALC
+at offset X'38'.
+
+A program-interruption code 0007 (Data Exception) is associated with this abend
+and indicates that:
+
+  A decimal digit or sign was invalid.
+
+The abend was caused by machine instruction FA53C1E2C1DE (ADD DECIMAL).
+
+NOTE: Source code information for CSECT LOANCALC could not be presented because
+      no compiler listing or side-file data sets were provided.
+
+
+<H1> E V E N T   S U M M A R Y
+
+
+The following events are presented in chronological order.
+
+Event           Fail  Module   Program  EP
+#  Type         Point Name     Name     Name     Event Location (*) Description
+-- ------------ ----- -------- -------- -------- ------------------ --------------------------------------------
+ 1 Abend S0C7   ***** LOANCALC LOANCALC n/a      P+38               From Z67944.LOAD
+
+(*) One or more of the following abbreviations might appear in the "Event
+    Location" column:
+
+    F#n  Source file number (refer to detailed event information for file
+         identification)
+    L#n  Source file line number
+    S#n  Listing file statement number (refer to detailed event information for
+         file identification)
+    M+x  Offset from start of load module
+    P+x  Offset from start of program
+    E+x  Offset from start of entry point
+
+
+<H1> E V E N T   D E T A I L S
+
+
+================================================================================
+<H2> EVENT 1 OF 1: ABEND S0C7
+
+********************************************************************************
+***********************  P O I N T   O F   F A I L U R E  **********************
+********************************************************************************
+
+Abend Code. . . . . . . . . : S0C7-X'0'
+Program-Interruption Code . : 0007 (Data Exception)
+                              A decimal digit or sign was invalid.
+
+NOTE: Source code information for CSECT LOANCALC could not be presented because
+      no compiler listing or side-file data sets were provided.
+
+Load Module Name. . . . . . : Z67944.LOAD(LOANCALC)
+  At Address. . . . . . . . : 00008D58
+  Load Module Length. . . . : X'2A8'
+  Link-Edit Date and Time . : 2026/12/03  17:34:40
+
+CSECT Name. . . . . . . . . : LOANCALC
+  At Address. . . . . . . . : 00008D58 (Module LOANCALC offset X'0')
+  CSECT Length. . . . . . . : X'2A5'
+  CSECT Language. . . . . . : Assembler (Compiled using High Level Assembler V1
+                              R6 M0 on 2026/12/03)
+
+Machine Instruction . . . . : FA53C1E2C1DE  AP      482(6,R12),478(4,R12)
+  At Address. . . . . . . . : 00008D90 (CSECT LOANCALC offset X'38')
+  AMODE . . . . . . . . . . : 24
+  Failing Operand . . . . . : Second operand (Bad packed decimal sign: X'4')
+  First Operand Address . . : 40008F40 (Module LOANCALC CSECT LOANCALC + X'1E8';
+                              37056 bytes of storage addressable)
+  First Operand Length. . . : 6
+  First Operand Storage . . : 00000212 550C  *......*
+  Second Operand Address. . : 40008F3C (Module LOANCALC CSECT LOANCALC + X'1E4';
+                              37060 bytes of storage addressable)
+  Second Operand Length . . : 4
+  Second Operand Storage. . : 12345004   *..&.*
+
+Instructions around point of failure:
+
+  Offset   Hex            Instruction
+  -------- -------------- -----------------------------------------------------------------
+       -28 D008 18D2 4D10 TRTR    2258(9,R1),3344(R4)
+       -22 C01A 0000 8DE4 NIHF    R1,X'00008DE4'
+       -1C 8F00 8E44      SLDA    R0,3652(R8)
+       -18 0A13           SVC     19        (OPEN)
+       -16 4110 C086      LA      R1,134(,R12)
+       -12 4100 C18E      LA      R0,398(,R12)
+        -E 1FFF           SLR     R15,R15
+        -C BFF7 1031      ICM     R15,7,49(R1)
+        -8 0DEF           BASR    R14,R15
+        -6 F236 C1DE C196 PACK    478(4,R12),406(7,R12)
+  00008D90 FA53 C1E2 C1DE AP      482(6,R12),478(4,R12)
+        +6 FA20 C1E8 C29E AP      488(3,R12),670(1,R12)
+        +C 47F0 C01C      BC      15,28(,R12)
+       +10 D24F C1EB C23B MVC     491(80,R12),571(R12)
+       +16 D20B C1EB C292 MVC     491(12,R12),658(R12)
+       +1C F3A5 C1F7 C1E2 UNPK    503(11,R12),482(6,R12)
+       +22 96F0 C201      OI      513(R12),240
+
+Program Status Word (PSW) . : 078D2000 00008D96
+  PSW Summary . . . . . . . : Primary Space Mode, PSW Key 8, AMODE 24, Problem
+                              State
+Breaking Event Address
+Register (BEAR) . . . . . . : 00CECEC6 (Module IGG019AC + X'146')
+
+General Purpose Registers:
+  R0:  0_00008EEC (Module LOANCALC CSECT LOANCALC + X'194')
+  R1:  0_00008EEC (Module LOANCALC CSECT LOANCALC + X'194')
+  R2:  0_00008EA4 (Module LOANCALC CSECT LOANCALC + X'14C')
+  R3:  0_1B17A000 (Storage invalid)
+  R4:  0_007DBD40 (148160 bytes of storage addressable)
+  R5:  0_007FB040 (20416 bytes of storage addressable)
+  R6:  0_007C9FC8 (221240 bytes of storage addressable)
+  R7:  0_00F87800 (131225600 bytes of storage addressable)
+  R8:  0_007D45A8 (178776 bytes of storage addressable)
+  R9:  0_007B0CB0 (848 bytes of storage addressable)
+  R10: 0_01E19C00 (Module IGC00020 + X'CC00')
+  R11: 0_007F0001 (65535 bytes of storage addressable)
+  R12: 0_40008D5E (Module LOANCALC CSECT LOANCALC + X'6')
+  R13: 0_00008EA4 (Module LOANCALC CSECT LOANCALC + X'14C')
+  R14: 0_00008D8A (Module LOANCALC CSECT LOANCALC + X'32')
+  R15: 0_00CECD80 (Module IGG019AC + X'0')
+
+--------------------------------------------------------------------------------
+<H3> Associated Storage Areas
+
+See "System-Wide Information" - "Storage Areas" - "Hex-Dumped Storage" for
+unformatted storage areas related to this event.
+
+
+<H1> S Y S T E M - W I D E   I N F O R M A T I O N
+
+
+================================================================================
+<H2> OPEN FILES
+
+--------------------------------------------------------------------------------
+<H3> Non-Event-Related Open Files
+
+File Name . . . . . . . . . : INDD
+  Data Set Name . . . . . . : Z67944.SOURCE(LOANSBAD)
+  File Attributes . . . . . : ORGANIZATION=SEQUENTIAL, ACCESS MODE=n/a,
+                              RECFM=FIXED BLOCKED
+  Last I/O Function . . . . : READ
+  Open Status . . . . . . . : INPUT
+  EXCP (Start I/O) Count. . : 9
+  Channel Connect Time. . . : 0.0000 sec
+
+  Previous Record . . . . . : Record data length 80
+  Address  Offset     Hex                                 EBCDIC
+  -------- ---------  ----------------------------------- ------------------
+  000090D0            D3D5F0F0 F0F0F0F3 F1F2F3F4 F5404040 *LN00000312345   *
+  000090E0       +10  40404040 40404040 40404040 40404040 *                *
+           Lines 000090F0-00009110 (X'30' bytes) same as above
+
+  Current Record. . . . . . : Record data length 80
+  Address  Offset     Hex                                 EBCDIC
+  -------- ---------  ----------------------------------- ------------------
+  00009120            D3D5F0F0 F0F0F0F4 F0F2F5F0 F0F0F040 *LN0000040250000 *
+  00009130       +10  40404040 40404040 40404040 40404040 *                *
+           Lines 00009140-00009160 (X'30' bytes) same as above
+
+  Next Record . . . . . . . : Record data length 80
+  Address  Offset     Hex                                 EBCDIC
+  -------- ---------  ----------------------------------- ------------------
+  00009170            D3D5F0F0 F0F0F0F5 F0F0F4F3 F2F1F040 *LN0000050043210 *
+  00009180       +10  40404040 40404040 40404040 40404040 *                *
+           Lines 00009190-000091B0 (X'30' bytes) same as above
+
+
+================================================================================
+<H2> MESSAGES
+
+--------------------------------------------------------------------------------
+<H3> Non-Event-Related Messages
+
+-                                      -----TIMINGS (MINS.)------                          -----PAGING COUNTS----
+
+  Explanation not available
+
+-STEPNAME PROCSTEP    RC   EXCP   CONN       TCB       SRB  CLOCK          SERV  WORKLOAD  PAGE  SWAP   VIO SWAPS
+
+  Explanation not available
+
+-ASM                  00     78      9       .00       .00     .0            14  BATCH        0     0     0     0
+
+  Explanation not available
+
+-LKED                 00     51      1       .00       .00     .0             5  BATCH        0     0     0     0
+
+  Explanation not available
+
+
+================================================================================
+<H2> STORAGE AREAS
+
+--------------------------------------------------------------------------------
+<H3> Hex-Dumped Storage
+
+Address  Offset     Hex                                 EBCDIC
+-------- ---------  ----------------------------------- ------------------
+         Event 1 CSECT LOANCALC GPR 14 (Address 00008D8A)
+00008D8A                                  F236 C1DEC196 *          2.A.Ao*
+00008D90        +6  FA53C1E2 C1DE                       *..ASA.          *
+         Event 1 CSECT LOANCALC PSW (Address 00008D96)
+00008D96                         FA20 C1E8C29E 47F0C01C *      ..AYB..0{.*
+00008DA0        +A  D24FC1EB C23BD20B C1EBC292 F3A5C1F7 *K|A.B.K.A.Bk3vA7*
+00008DB0       +1A  C1E296F0 C2014110 C0E64100 C1EB1FFF *ASo0B...{W..A...*
+00008DC0       +2A  BFF71031 0DEF0700 4D10C076 00008DE4 *.7......(.{....U*
+00008DD0       +3A  80008E44 0A1458D0 C14A98EC D00C1BFF *.......}A¢q.}...*
+00008DE0       +4A  07FE0000 00001700 00000000 00000000 *................*
+00008DF0       +5A  17F43026 002F7FFF 01009028 00004000 *.4...."....... .*
+00008E00       +6A  00000001 02008DA0 90000000 002C5000 *..............&.*
+00008E10       +7A  007C29FC 12CECD80 00CEBC58 0A000001 *.@..............*
+00008E20       +8A  02097FD0 30013030 00007DD8 000091C0 *.."}......'Q..j{*
+00008E30       +9A  00009120 00000050 00000000 00000000 *..j....&........*
+00008E40       +AA  80E85A58 00000000 00000000 00000000 *.Y!.............*
+00008E50       +BA  00000000 00020000 01011FA8 00504000 *...........y.& .*
+00008E60       +CA  00007DB0 02000001 90000000 00400050 *..'.......... .&*
+00008E70       +DA  007C1940 92D91680 00000001 00000001 *.@. kR..........*
+00008E80       +EA  08090050 00000000 00007C50 00012000 *...&......@&....*
+00008E90       +FA  00012000 00000050 00000001 00000000 *.......&........*
+00008EA0      +10A  00000001                            *....            *
+         Event 1 CSECT LOANCALC GPR 13 (Address 00008EA4)
+         Event 1 CSECT LOANCALC GPR 2 (Address 00008EA4)
+00008EA4                     00000000 00007F68 00000000 *    ......".....*
+00008EB0        +C  00000000 00000000 00008D8A 00CECD80 *................*
+00008EC0       +1C  00008EEC 00008DE4 00008EA4 1B17A000 *.......U...u....*
+00008ED0       +2C  007DBD40 007FB040 007C9FC8 00F87800 *.'] .". .@.H.8..*
+00008EE0       +3C  007D45A8 00CECEF2 00CEBC58          *.'.y...2....    *
+         Event 1 CSECT LOANCALC GPR 0 (Address 00008EEC)
+         Event 1 CSECT LOANCALC GPR 1 (Address 00008EEC)
+00008EEC                                       D3D5F0F0 *            LN00*
+00008EF0        +4  F0F0F0F3 F1F2F3F4 F5404040 40404040 *000312345       *
+00008F00       +14  40404040 40404040 40404040 40404040 *                *
+         Lines 00008F10-00008F20 (X'20' bytes) same as above
+00008F30       +44  40404040 40404040 40404040 12345004 *            ..&.*
+00008F40       +54  00000212 550C0000 2C000000 00000000 *................*
+00008F50       +64  00000000 00000000 00000000 00000000 *................*
+         Lines 00008F60-00008F80 (X'30' bytes) same as above
+00008F90       +A4  00000000 00000000 00404040 40404040 *.........       *
+00008FA0       +B4  40404040 40404040 40404040 40404040 *                *
+         Lines 00008FB0-00008FD0 (X'30' bytes) same as above
+00008FE0       +F4  40404040 40404040 40000000 00000000 *         .......*
+00008FF0      +104  E3D6E3C1 D340D3D6 C1D5E240 1C800000 *TOTAL LOANS ....*
+00009000      +114  00000000 00000000 00000000 00000000 *................*
+00009010      +124  00000000 00000000 00000000 00000000 *................*
+00009020      +134  00000000 00000000 00000000 00017FD0 *.............."}*
+00009030      +144  D3D5F0F0 F0F0F0F1 F0F1F2F5 F0F0F040 *LN0000010125000 *
+00009040      +154  40404040 40404040 40404040 40404040 *                *
+         Lines 00009050-00009070 (X'30' bytes) same as above
+00009080      +194  D3D5F0F0 F0F0F0F2 F0F0F8F7 F5F5F040 *LN0000020087550 *
+00009090      +1A4  40404040 40404040 40404040 40404040 *                *
+         Lines 000090A0-000090C0 (X'30' bytes) same as above
+000090D0      +1E4  D3D5F0F0 F0F0F0F3 F1F2F3F4 F5404040 *LN00000312345   *
+000090E0      +1F4  40404040 40404040 40404040 40404040 *                *
+         Lines 000090F0-00009110 (X'30' bytes) same as above
+00009120      +234  D3D5F0F0 F0F0F0F4 F0F2F5F0 F0F0F040 *LN0000040250000 *
+00009130      +244  40404040 40404040 40404040 40404040 *                *
+         Lines 00009140-00009160 (X'30' bytes) same as above
+00009170      +284  D3D5F0F0 F0F0F0F5 F0F0F4F3 F2F1F040 *LN0000050043210 *
+00009180      +294  40404040 40404040 40404040 40404040 *                *
+         Lines 00009190-000091B0 (X'30' bytes) same as above
+000091C0      +2D4  00000000 00000000 00000000 00000000 *................*
+         Lines 000091D0-00009ED0 (X'D10' bytes) same as above
+00009EE0      +FF4  00000000 00000000 00000000          *............    *
+
+         Event 1 CSECT LOANCALC GPR 9 (Address 007B0CB0)
+007B0CB0            00000004 007FB040 007B0F80 7F525000 *.....". .#..".&.*
+007B0CC0       +10  FF000304 00000000 007B0C24 007B0C00 *.........#...#..*
+007B0CD0       +20  000003B9 00000000 00000000 00000000 *................*
+007B0CE0       +30  00000000 00000000 00608F1A 00608F27 *.........-...-..*
+007B0CF0       +40  000003CC 000000D1 000000D1 00000000 *.......J...J....*
+007B0D00       +50  00000013 00000000 00000000 00000000 *................*
+007B0D10       +60  00000000 00000000 00000000 00000000 *................*
+007B0D20       +70  00000000 00000000 00000000 00000000 *................*
+007B0D30       +80  00000000 00000000 00000000 7F5C1D18 *............"*..*
+007B0D40       +90  7F5C2C10 7F546000 007DBD40 00000000 *"*..".-..'] ....*
+007B0D50       +A0  00000000 00000000 00000000 00000000 *................*
+007B0D60       +B0  007B0FB4 00000000 03BAB198 00000000 *.#.........q....*
+007B0D70       +C0  03ABB028 F5000030 C7D64040 40404040 *....5...GO      *
+007B0D80       +D0  E3C3E340 40404040 80000000 00000000 *TCT     ........*
+007B0D90       +E0  00000000 7F5E71C8 7F5E7470 00000000 *....";.H";......*
+007B0DA0       +F0  00000000 00000000 00000000 00000000 *................*
+007B0DB0      +100  00000000 00000000 00000000 00608F1A *.............-..*
+007B0DC0      +110  0126337F 7F632000 7F632000 00FF1000 *...""...".......*
+007B0DD0      +120  00000001 0000000C 00000154 00000149 *................*
+007B0DE0      +130  00000000 00000000 000000FF 00000000 *................*
+007B0DF0      +140  00000000 00000000 00000000 00000000 *................*
+         Lines 007B0E00-007B0E20 (X'30' bytes) same as above
+007B0E30      +180  00000000 D1C5E2F2 7F5E7108 7F5C4348 *....JES2";.."*..*
+007B0E40      +190  7F5E8000 7F5C45D0 7F615000 7F5C4858 *";.."*.}"/&."*..*
+007B0E50      +1A0  E3AD37CD 6A858662 00000000 00000000 *T[..¦ef.........*
+007B0E60      +1B0  00000000 00000000 00000000 00000000 *................*
+         Lines 007B0E70-007B0E80 (X'20' bytes) same as above
+007B0E90      +1E0  00000000 0047BD8C 03BAB198 03ABB028 *......]....q....*
+007B0EA0      +1F0  7F5C4AE0 7F5C4E88 7F5C5230 7F5E7170 *"*¢\"*+h"*..";..*
+007B0EB0      +200  7F5C55D8 7F5C5850 7F5C5AC8 00000000 *"*.Q"*.&"*!H....*
+007B0EC0      +210  00000000 00000000 00000000 00000000 *................*
+007B0ED0      +220  00000000 00000000 00000000 000002DE *................*
+007B0EE0      +230  00000000 00000006 0000005E 00000000 *...........;....*
+007B0EF0      +240  00000000 00000000 00000000 7F5C5D40 *............"*) *
+007B0F00      +250  7F5C5F80 00000000 00000000 00000000 *"*^.............*
+007B0F10      +260  00000000 00000000 00000000 00000000 *................*
+         Lines 007B0F20-007B0F50 (X'40' bytes) same as above
+007B0F60      +2B0  00000000 7F524050 0000000B 00000000 *....". &........*
+007B0F70      +2C0  00000000 00000000 00000000 00000000 *................*
+007B0F80      +2D0  00031000 00047000 00000000 00006000 *..............-.*
+007B0F90      +2E0  00BEA000 011B9000 007FA000 64E00000 *........."...\..*
+007B0FA0      +2F0  00000200 00000000 00000000 00000C00 *................*
+007B0FB0      +300  01000000 00000000 00000000 00F10950 *.............1.&*
+007B0FC0      +310  8567765A 00000000 007B0630 00000001 *e..!.....#......*
+007B0FD0      +320  007BEF00 007C3944 00023B88 00FA52D0 *.#...@.....h...}*
+007B0FE0      +330  7F51A4C0 00FA52D0 7F51A4C0 00000000 *".u{...}".u{....*
+007B0FF0      +340  FFFFFFFD 00000001 056795F8 00000000 *..........n8....*
+         Address range 007B1000-007B1CAF invalid
+
+         Event 1 CSECT LOANCALC GPR 6 (Address 007C9FC8)
+007C9FC8                              007C9FD0 00007FE0 *        .@.}.."\*
+007C9FD0        +8  E9D3C4C1 E8F7C240 C7D64040 40404040 *ZLDAY7B GO      *
+007C9FE0       +18  40404040 40404040 14010100 E2E3C5D7 *        ....STEP*
+007C9FF0       +28  D3C9C240 00004F00 80FB69F0 14010100 *LIB ..|....0....*
+007CA000       +38  C9D5C4C4 40404040 00005900 80FB6D80 *INDD    ......_.*
+007CA010       +48  14010102 D6E4E3C4 C4404040 00005F00 *....OUTDD   ..^.*
+007CA020       +58  80000000 14010100 E2E8E2E4 C4E4D4D7 *........SYSUDUMP*
+007CA030       +68  00006500 80000000 14010100 C9C4C9E3 *............IDIT*
+007CA040       +78  D9C1C3C5 00008D00 80000000 14010100 *RACE............*
+007CA050       +88  E2E8E2F0 F0F0F1F8 00009500 80FA5400 *SYS00018..n.....*
+007CA060       +98  14010102 C9C4C9D9 C5D7D9E3 00009D00 *....IDIREPRT....*
+007CA070       +A8  80000000 14010100 E2E8E2F0 F0F0F1F9 *........SYS00019*
+007CA080       +B8  0000A300 80FA52D0 14010100 E2E8E2F0 *..t....}....SYS0*
+007CA090       +C8  F0F0F2F0 0000AB00 80FA52D0 14010100 *0020.......}....*
+007CA0A0       +D8  E2E8E2F0 F0F0F2F1 0000B300 80FA5400 *SYS00021........*
+007CA0B0       +E8  14010100 E2E8E2F0 F0F0F2F3 0000BB00 *....SYS00023....*
+007CA0C0       +F8  80FA52D0 00000000 14010100 E2E8E2C9 *...}........SYSI*
+007CA0D0      +108  D5404040 00003100 80FB6D80 00000000 *N   ......_.....*
+007CA0E0      +118  00000000 00000000 00000000 00000000 *................*
+         Lines 007CA0F0-007CAFB0 (X'ED0' bytes) same as above
+007CAFC0      +FF8  00000000 00000000                   *........        *
+
+         Event 1 CSECT LOANCALC GPR 8 (Address 007D45A8)
+007D45A8                              007B0A10 00000000 *        .#......*
+007D45B0        +8  007D45D8 007DBD40 007FB040 007C9FC8 *.'.Q.'] .". .@.H*
+007D45C0       +18  007D45CC 9B17A03C 00000000 807FB790 *.'..........."..*
+007D45D0       +28  00000000 00000000 007D45F4 00000000 *.........'.4....*
+007D45E0       +38  807D45CC 00000000 00000000 00000000 *.'..............*
+007D45F0       +48  000000C2 D3D6C1D5 C3C1D3C3 007D41B4 *...BLOANCALC.'..*
+007D4600       +58  00000000 00000000 007D4348 00000048 *.........'......*
+007D4610       +68  000000EC 02010000 00000000 00000000 *................*
+007D4620       +78  007D4630 00CC7D50 00010001 00000000 *.'....'&........*
+007D4630       +88  007C6E68 007D4640 00010001 00000000 *.@>..'. ........*
+007D4640       +98  007D4670 00000000 C9C4C9C3 E2E5F1F4 *.'......IDICSV14*
+007D4650       +A8  9B227000 007D4A18 000110FC 31224000 *.....'¢....... .*
+007D4660       +B8  00000000 00000000 00000000 7F5443C8 *............"..H*
+007D4670       +C8  00000000 00000000 C9C4C9C3 E2E5F0F9 *........IDICSV09*
+007D4680       +D8  9B209E10 007D4A00 000110FC 31224000 *.....'¢....... .*
+007D4690       +E8  00000000 00000000 00000000 7F544328 *............"...*
+007D46A0       +F8  00000010 00000001 800001F0 1B209E10 *...........0....*
+007D46B0      +108  00000000 00000000 00000010 00000001 *................*
+007D46C0      +118  80003000 1B227000 00000000 00000000 *................*
+007D46D0      +128  00000010 00000001 800001F0 1B209E10 *...........0....*
+007D46E0      +138  00000000 00000000 00000010 00000001 *................*
+007D46F0      +148  80003000 1B227000 00000000 00000000 *................*
+007D4700      +158  00000010 00000001 800001F0 1B209E10 *...........0....*
+007D4710      +168  00000000 00000000 00000010 00000001 *................*
+007D4720      +178  80003000 1B227000 20893000 0006C000 *.........i....{.*
+007D4730      +188  00000010 00000001 800001F0 1B209E10 *...........0....*
+007D4740      +198  00000000 00000000 00000010 00000001 *................*
+007D4750      +1A8  80003000 1B227000 20629000 00083000 *................*
+007D4760      +1B8  00000010 00000001 800001F0 1B209E10 *...........0....*
+007D4770      +1C8  00000000 00000000 00000010 00000001 *................*
+007D4780      +1D8  80003000 1B227000 20629000 0009E000 *..............\.*
+007D4790      +1E8  00000010 00000001 800001F0 1B209E10 *...........0....*
+007D47A0      +1F8  00000000 00000000 00000010 00000001 *................*
+007D47B0      +208  80003000 1B227000 20629000 0009E000 *..............\.*
+007D47C0      +218  00000010 00000001 800001F0 1B209E10 *...........0....*
+007D47D0      +228  00000000 00000000 00000010 00000001 *................*
+007D47E0      +238  80003000 1B227000 20629000 0007D000 *..............}.*
+007D47F0      +248  00000010 00000001 800001F0 1B209E10 *...........0....*
+007D4800      +258  00000000 00000000 00000010 00000001 *................*
+007D4810      +268  80003000 1B227000 00000000 00000000 *................*
+007D4820      +278  00000010 00000001 800001F0 1B209E10 *...........0....*
+007D4830      +288  00000000 00000000 00000010 00000001 *................*
+007D4840      +298  80003000 1B227000 00000000 00000000 *................*
+007D4850      +2A8  00000010 00000001 800001F0 1B209E10 *...........0....*
+007D4860      +2B8  00000000 00000000 00000010 00000001 *................*
+007D4870      +2C8  80003000 1B227000 20629000 00083000 *................*
+007D4880      +2D8  00000010 00000001 800001F0 1B209E10 *...........0....*
+007D4890      +2E8  00000000 00000000 00000010 00000001 *................*
+007D48A0      +2F8  80003000 1B227000 20629000 00083000 *................*
+007D48B0      +308  00000010 00000001 800001F0 1B209E10 *...........0....*
+007D48C0      +318  00000000 00000000 00000010 00000001 *................*
+007D48D0      +328  80003000 1B227000 20629000 00083000 *................*
+007D48E0      +338  00000010 00000001 800001F0 1B209E10 *...........0....*
+007D48F0      +348  00000000 00000000 00000010 00000001 *................*
+007D4900      +358  80003000 1B227000 20629000 00083000 *................*
+007D4910      +368  00000010 00000001 800001F0 1B209E10 *...........0....*
+007D4920      +378  00000000 00000000 00000010 00000001 *................*
+007D4930      +388  80003000 1B227000 00000000 00000000 *................*
+007D4940      +398  00000010 00000001 800001F0 1B209E10 *...........0....*
+007D4950      +3A8  00000000 00000000 00000010 00000001 *................*
+007D4960      +3B8  80003000 1B227000 00000000 00000000 *................*
+007D4970      +3C8  00000010 00000001 800001F0 1B209E10 *...........0....*
+007D4980      +3D8  00000000 00000000 00000010 00000001 *................*
+007D4990      +3E8  80003000 1B227000 20629000 00083000 *................*
+007D49A0      +3F8  00000010 00000001 800001F0 1B209E10 *...........0....*
+007D49B0      +408  00000000 00000000 00000010 00000001 *................*
+007D49C0      +418  80003000 1B227000 20629000 00083000 *................*
+007D49D0      +428  00000010 00000001 800001F0 1B209E10 *...........0....*
+007D49E0      +438  00000000 00000000 00000010 00000001 *................*
+007D49F0      +448  80003000 1B227000 20629000 00083000 *................*
+007D4A00      +458  00000010 00000001 800001F0 1B209E10 *...........0....*
+007D4A10      +468  00000000 00000000 00000010 00000001 *................*
+007D4A20      +478  80003000 1B227000 20629000 00083000 *................*
+007D4A30      +488  00000010 00000001 800001F0 1B209E10 *...........0....*
+007D4A40      +498  00000000 00000000 00000010 00000001 *................*
+007D4A50      +4A8  80003000 1B227000 00000000 00000000 *................*
+007D4A60      +4B8  00000010 00000001 800002A8 00008D58 *...........y....*
+007D4A70      +4C8  00000000 00000000 00000010 00000001 *................*
+007D4A80      +4D8  800001F0 1B209E10 00000000 00000000 *...0............*
+007D4A90      +4E8  00000010 00000001 80003000 1B227000 *................*
+007D4AA0      +4F8  00000000 00000000 00000010 00000001 *................*
+007D4AB0      +508  80F8F000 1B24A000 20629000 00083000 *.80.............*
+007D4AC0      +518  00000010 00000001 80000100 1B209C68 *................*
+007D4AD0      +528  00000000 00000000 00000010 00000001 *................*
+007D4AE0      +538  80001D08 1C23D2F8 00000000 00000000 *......K8........*
+007D4AF0      +548  00000010 00000001 80001CB0 1C25F350 *..............3&*
+007D4B00      +558  00000000 00000000 00000010 00000001 *................*
+007D4B10      +568  80010000 1C314000 00000000 00000000 *...... .........*
+007D4B20      +578  00000010 00000001 80002000 1C277000 *................*
+007D4B30      +588  00000000 00000000 00000010 00000001 *................*
+007D4B40      +598  80002000 1B254000 00000000 00000000 *...... .........*
+007D4B50      +5A8  00000010 00000001 80002000 1B257000 *................*
+007D4B60      +5B8  00000000 00000000 00000010 00000001 *................*
+007D4B70      +5C8  80002000 1B25A000 00000000 00000000 *................*
+007D4B80      +5D8  00000010 00000001 80024000 1B25D000 *.......... ...}.*
+007D4B90      +5E8  00000000 00000000 00000010 00000001 *................*
+007D4BA0      +5F8  80283000 1FD86000 00000000 00000000 *.....Q-.........*
+007D4BB0      +608  00000010 00000001 80003000 200AF000 *..............0.*
+007D4BC0      +618  00000000 00000000 00000010 00000001 *................*
+007D4BD0      +628  80003000 200C1000 00000000 00000000 *................*
+007D4BE0      +638  00000010 00000001 80003000 200C4000 *.............. .*
+007D4BF0      +648  00000000 00000000 00000010 00000001 *................*
+007D4C00      +658  80009000 200B2000 00000000 00000000 *................*
+007D4C10      +668  00000010 00000001 8000F000 20629000 *..........0.....*
+007D4C20      +678  00000000 00000000 00000010 00000001 *................*
+007D4C30      +688  809CD000 22643000 00000000 00000000 *..}.............*
+007D4C40      +698  00000010 00000001 83077000 23010000 *........c.......*
+007D4C50      +6A8  00000000 00000000 00000010 00000001 *................*
+007D4C60      +6B8  80214000 26367000 00000000 00000000 *.. .............*
+007D4C70      +6C8  00000010 00000001 80000100 200D0CF0 *...............0*
+007D4C80      +6D8  00000000 00000000 00000010 00000001 *................*
+007D4C90      +6E8  80010000 21805000 00000000 00000000 *......&.........*
+007D4CA0      +6F8  00000010 00000001 80002000 21769000 *................*
+007D4CB0      +708  00000000 00000000 00000010 00000001 *................*
+007D4CC0      +718  800002A0 200D0A50 00000000 00000000 *.......&........*
+007D4CD0      +728  00000010 00000001 80002000 21769000 *................*
+007D4CE0      +738  00000000 00000000 00000010 00000001 *................*
+007D4CF0      +748  800002A0 200D0A50 00000000 00000000 *.......&........*
+007D4D00      +758  00000000 00000000 00000000 00000000 *................*
+         Lines 007D4D10-007D4FF0 (X'2F0' bytes) same as above
+007D5000      +A58  E2E6C140 C2D3D6C3 D240D7D6 D6D340F3 *SWA BLOCK POOL 3*
+007D5010      +A68  40404040 40404040 00000001 007D20D8 *        .....'.Q*
+007D5020      +A78  7FFF8010 00000000 00000001 837D5028 *"...........c'&.*
+007D5030      +A88  000000B0 D1C3E340 7D502800 8000C190 *....JCT '&....A.*
+007D5040      +A98  E9D3C4C1 E8F7C240 00000000 00000000 *ZLDAY7B ........*
+007D5050      +AA8  00007900 000000C1 7D51A800 7D50E800 *..`....A'.y.'&Y.*
+007D5060      +AB8  7D556800 00000000 00000000 00000000 *'...............*
+007D5070      +AC8  00000000 00000000 00000000 00000000 *................*
+007D5080      +AD8  00000000 00000000 00000000 00000000 *................*
+007D5090      +AE8  00006D00 04000003 00000000 00000000 *.._.............*
+007D50A0      +AF8  00000000 00000012 7D5C2800 05004040 *........'*....  *
+007D50B0      +B08  40404040 40404040 40404040 40407D53 *              '.*
+007D50C0      +B18  E800E400 00000060 8F1A608E ED26337F *Y.U....-..-...."*
+007D50D0      +B28  00000000 0026337F E9F6F7F9 F4F44040 *......."Z67944  *
+007D50E0      +B38  00000000 00007F00 00000002 837D50E8 *......".....c'&Y*
+007D50F0      +B48  300000B0 D1C3E3E7 7D50E830 40404040 *....JCTX'&Y.    *
+007D5100      +B58  40404040 00000000 00000000 00000000 *    ............*
+007D5110      +B68  00000400 00000000 00000000 00000000 *................*
+007D5120      +B78  00000000 00000000 00000000 00000001 *................*
+007D5130      +B88  00000012 00000000 00000002 7F5BC020 *............"${.*
+007D5140      +B98  00000000 00000000 00000000 00000000 *................*
+007D5150      +BA8  0126337F 0126337F 00000000 00000000 *..."..."........*
+007D5160      +BB8  00000000 00000001 00000000 00000000 *................*
+007D5170      +BC8  00000000 00000000 00000000 00000000 *................*
+007D5180      +BD8  00000000 00000000 C1404040 40404040 *........A       *
+007D5190      +BE8  00000000 00000000 00000000 00000000 *................*
+007D51A0      +BF8  00000000 00000002 00000003 837D51A8 *............c'.y*
+007D51B0      +C08  020000B0 E2C3E340 7D51A802 00000000 *....SCT '.y.....*
+007D51C0      +C18  00000006 00001100 00000000 7D526800 *............'...*
+007D51D0      +C28  00002900 00000000 7D5B6800 00000000 *........'$......*
+007D51E0      +C38  00000000 40404040 40404040 C1E2D440 *....        ASM *
+007D51F0      +C48  40404040 00000000 01000020 7D532800 *    ........'...*
+007D5200      +C58  00000000 00000000 00000000 00000000 *................*
+007D5210      +C68  04000000 0006700B 00000000 00000000 *................*
+007D5220      +C78  00000000 C1E2D4C1 F9F04040 00000000 *....ASMA90  ....*
+007D5230      +C88  00000000 00000000 00000000 00000000 *................*
+         Lines 007D5240-007D5250 (X'20' bytes) same as above
+007D5260      +CB8  00000000 C0000400 00000004 837D5268 *....{.......c'..*
+007D5270      +CC8  020000B0 E2C3E340 7D526802 00000000 *....SCT '.......*
+007D5280      +CD8  00000004 00002F00 00000000 7D5C2800 *............'*..*
+007D5290      +CE8  00004100 00000000 7D5DA800 00000000 *........')y.....*
+007D52A0      +CF8  00000000 40404040 40404040 D3D2C5C4 *....        LKED*
+007D52B0      +D08  40404040 00000000 02000020 7D5AA800 *    ........'!y.*
+007D52C0      +D18  00000000 00000000 00000000 00000000 *................*
+007D52D0      +D28  04000000 0004500B 00000000 00000000 *......&.........*
+007D52E0      +D38  00000000 C9C5E6D3 40404040 00000004 *....IEWL    ....*
+007D52F0      +D48  407D51A8 00000000 00000000 00000000 * '.y............*
+007D5300      +D58  00000000 00000000 00000000 00000000 *................*
+007D5310      +D68  00000000 00000000 00000000 00000000 *................*
+007D5320      +D78  00000000 C0000400 00000005 837D5328 *....{.......c'..*
+007D5330      +D88  0C0000B0 E2C3E3E7 7D53280C D6C2D1C5 *....SCTX'...OBJE*
+007D5340      +D98  C3E36BD5 D6C4C5C3 D2000000 00000000 *CT,NODECK.......*
+007D5350      +DA8  00000000 00000000 00000000 00000000 *................*
+         Lines 007D5360-007D5390 (X'40' bytes) same as above
+007D53A0      +DF8  00000000 00002EE0 00000000 00000000 *.......\........*
+007D53B0      +E08  00000000 00000000 00000000 00000000 *................*
+007D53C0      +E18  00000000 00000000 00000000 00000000 *................*
+007D53D0      +E28  00000000 00000000 00000001 00000000 *................*
+007D53E0      +E38  00000000 00000000 00000006 837D53E8 *............c'.Y*
+007D53F0      +E48  1B0000B0 D1D4D940 E9D3C4C1 E8F7C240 *....JMR ZLDAY7B *
+007D5400      +E58  00608EA9 0126337F E2F0E6F1 40404040 *.-.z..."S0W1    *
+007D5410      +E68  40404040 03E402C1 80000000 00000000 *    .U.A........*
+007D5420      +E78  00608EB5 0126337F 00000000 0000E402 *.-....."......U.*
+007D5430      +E88  00000000 00200000 00013360 00000000 *...........-....*
+007D5440      +E98  0001339D C1404040 40404040 D1F0F0F0 *....A       J000*
+007D5450      +EA8  F5F1F1F0 E2E5E2C3 D1C5E2F2 C5F3C1C4 *5110SVSCJES2E3AD*
+007D5460      +EB8  F3F7C3C3 4B4B4B4B 4B4B4B7A 40404040 *37CC.......:    *
+007D5470      +EC8  40404040 40404040 40404040 40404040 *                *
+007D5480      +ED8  40404040 40404040 40404040 FAF6D303 *            .6L.*
+007D5490      +EE8  32CDB71E 00000000 00000000 00000000 *................*
+007D54A0      +EF8  00000000 00000000 00000009 037D54A8 *.............'.y*
+007D54B0      +F08  010000B0 C1C3E340 00000000 00000000 *....ACT ........*
+007D54C0      +F18  00000000 00000000 00000000 00000000 *................*
+         Lines 007D54D0-007D5550 (X'90' bytes) same as above
+007D5560      +FB8  00000000 00000000 0000000A 837D5568 *............c'..*
+007D5570      +FC8  010000B0 C1C3E340 7D556801 00000001 *....ACT '.......*
+007D5580      +FD8  C4C1E8F7 40C1E2D4 40404040 40404040 *DAY7 ASM        *
+007D5590      +FE8  40404040 00000001 00000000 00000000 *    ............*
+007D55A0      +FF8  00000000 00000000                   *........        *
+
+         Event 1 CSECT LOANCALC GPR 4 (Address 007DBD40)
+007DBD40            1B17A000 007D8B90 007FB040 00000000 *.....'...". ....*
+007DBD50       +10  007D5038 007D5C38 7D5C2800 D1C5E2F2 *.'&..'*.'*..JES2*
+007DBD60       +20  68000000 007DBD40 007C9FD0 00000000 *.....'] .@.}....*
+007DBD70       +30  007DBD40 00000000 00000000 00000000 *.'] ............*
+007DBD80       +40  00000000 00000000 00000000 00000000 *................*
+007DBD90       +50  00000001 00002EE0 00002EE0 00000000 *.......\...\....*
+007DBDA0       +60  007D4348 00000000 807D4348 00000000 *.'.......'......*
+007DBDB0       +70  007D83C0 84DBAEC6 04DBB628 007FB040 *.'c{d..F.....". *
+007DBDC0       +80  007D45A8 007D5578 7FF4F920 007DBD40 *.'.y.'.."49..'] *
+007DBDD0       +90  007DBF40 FFFFFEFF 007D5C38 007D45A8 *.'. .....'*..'.y*
+007DBDE0       +A0  007B0CB0 00F87800 007B0A10 04DBB570 *.#...8...#......*
+007DBDF0       +B0  007D5578 7D556801 000000B0 00000000 *.'..'...........*
+007DBE00       +C0  00000000 007D5568 00100000 007DBDF0 *.....'.......']0*
+007DBE10       +D0  007DBE0C 04DBB61C 00000000 007DBE20 *.'...........'..*
+007DBE20       +E0  007D50F8 7D50E800 000000B0 00000000 *.'&8'&Y.........*
+007DBE30       +F0  00000000 00000000 ED000000 00000000 *................*
+007DBE40      +100  03000000 000000BC 04000010 00000000 *................*
+007DBE50      +110  00A00000 1B0310A8 017DBDF0 00000000 *.......y.']0....*
+007DBE60      +120  00000000 00000000 007D5CF8 007FA6C8 *.........'*8."wH*
+007DBE70      +130  007D5278 00000000 00000000 007DBF40 *.'...........'. *
+007DBE80      +140  00F87800 00000000 00000000 00000000 *.8..............*
+007DBE90      +150  00000000 C1404040 40404040 00000000 *....A       ....*
+007DBEA0      +160  007D8D38 08000000 007D41B4 00000004 *.'.......'......*
+007DBEB0      +170  810A37A0 00000000 00000000 00000000 *a...............*
+007DBEC0      +180  00000000 00000000 007D50F8 7FF4F920 *.........'&8"49.*
+007DBED0      +190  7F5DAFBC 007D8CF8 7D502800 00000000 *")...'.8'&......*
+007DBEE0      +1A0  00000000 00180000 007C9FB0 00000000 *.........@......*
+007DBEF0      +1B0  00000000 007D1FB0 00000000 00867567 *.....'.......f..*
+007DBF00      +1C0  007D5C64 007D5C78 00000000 00000000 *.'*..'*.........*
+007DBF10      +1D0  00000000 00000000 00000000 00000000 *................*
+007DBF20      +1E0  00000000 00000000 00000000 00000000 *................*
+007DBF30      +1F0  00000000 00000000 C5D5C4D6 C6D3C3E3 *........ENDOFLCT*
+007DBF40      +200  C9D5C9E3 C6D7D5E3 80BF00C0 00CCE3B0 *INITFPNT...{..T.*
+007DBF50      +210  E0000EEC 80000080 C000F0C0 EE3FC000 *\.......{.0{..{.*
+007DBF60      +220  00000000 E63C0330 000000E0 E068009F *....W......\\...*
+007DBF70      +230  EFFE8000 00A0B87F E0000000 0077FFFF *......."\.......*
+007DBF80      +240  80000000 FFF88000 00000000 00000000 *.....8..........*
+007DBF90      +250  00000000 00000000 00000000 00000000 *................*
+007DBFA0      +260  06630000 00000000 00000014 00000014 *................*
+007DBFB0      +270  007DC000 00007FB0 00000000 007DBF90 *.'{..."......'..*
+007DBFC0      +280  00000001 00000001 007DBFD0 00007FE0 *.........'.}.."\*
+007DBFD0      +290  C9D5C9E3 40404040 40404040 40404040 *INIT            *
+007DBFE0      +2A0  E9D3C4C1 E8F7C240 14010100 C9C5C6C9 *ZLDAY7B ....IEFI*
+007DBFF0      +2B0  D5C4D4E8 00000900 80000000 00000000 *NDMY............*
+007DC000      +2C0  14010100 C9C5C6C9 D5C4D4E8 00000900 *....IEFINDMY....*
+007DC010      +2D0  80000000 00000000 00000000 00000000 *................*
+007DC020      +2E0  00000000 00000000 00000000 00000000 *................*
+         Lines 007DC030-007DCD30 (X'D10' bytes) same as above
+
+         Event 1 CSECT LOANCALC GPR 11 (Address 007F0001)
+         Address range 007F0001-007F1000 not in minidump
+
+         Event 1 CSECT LOANCALC GPR 5 (Address 007FB040)
+007FB040            007FB790 00000000 007C4D94 007DBFD0 *.".......@(m.'.}*
+007FB050       +10  00000000 40000000 7F5B8928 80000000 *.... ..."$i.....*
+007FB060       +20  0400FFFF 00000000 00000000 00000000 *................*
+007FB070       +30  00000001 FF82BA40 007DBF40 7FF4F920 *.....b. .'. "49.*
+007FB080       +40  007DBD40 007D45CC 007D45A8 007DBF40 *.'] .'...'.y.'. *
+007FB090       +50  007D45A8 007B0CB0 9B17A03C 04DBBBC0 *.'.y.#.........{*
+007FB0A0       +60  007D83C0 007D83C0 84DBAEC6 807FB790 *.'c{.'c{d..F."..*
+007FB0B0       +70  00000000 007B0A10 00000000 007FB040 *.....#.......". *
+007FB0C0       +80  00000000 007FED90 007B0A10 00000000 *....."...#......*
+007FB0D0       +90  007FEF4C 00000000 7FF16E2C 7F520160 *.".<...."1>."..-*
+007FB0E0       +A0  007FF560 807B0CB0 00000000 00000000 *."5-.#..........*
+007FB0F0       +B0  00000000 007FB5F4 007FAF10 00000000 *.....".4."......*
+007FB100       +C0  00000000 00000000 00000000 00000000 *................*
+007FB110       +D0  007FB198 00000000 7FFFDC10 007FED90 *.".q...."...."..*
+007FB120       +E0  00000000 00000000 00000000 00000002 *................*
+007FB130       +F0  00004000 00000000 7FFFE760 00000000 *.. .....".X-....*
+007FB140      +100  E3C3C240 00000000 00000000 7F659DD8 *TCB ........"..Q*
+007FB150      +110  0000FFFF 00048000 00000000 00000000 *................*
+007FB160      +120  7FF6EA60 00000000 7FF16E3C 7F491CA0 *"6.-...."1>."...*
+007FB170      +130  00000000 00000005 7F5E7878 0000004E *........";.....+*
+007FB180      +140  3A790AC7 00000000 00000003 00000000 *.`.G............*
+007FB190      +150  00000000 007FA6C8 00000000 00000000 *....."wH........*
+007FB1A0      +160  00000000 000A5FB6 00000000 00000000 *......^.........*
+007FB1B0      +170  00000000 00000000 007FB1F8 00000000 *.........".8....*
+007FB1C0      +180  C9C4C9C3 E2E5F1F4 9B227000 007D47A8 *IDICSV14.....'.y*
+007FB1D0      +190  000110FC 31224000 00000000 00000000 *...... .........*
+007FB1E0      +1A0  00000000 7F69B8C8 00000000 007FB1F8 *...."..H.....".8*
+007FB1F0      +1B0  00010001 00000012 00000000 00000000 *................*
+007FB200      +1C0  C9C4C9C3 E2E5F0F9 9B209E10 007D4790 *IDICSV09.....'..*
+007FB210      +1D0  000110FC 31224000 00000000 00000000 *...... .........*
+007FB220      +1E0  00000000 7F69B828 007FB248 00CC7D50 *...."...."....'&*
+007FB230      +1F0  00010001 00000000 007FB4A0 00CC7D50 *........."....'&*
+007FB240      +200  00010001 C6E3F1C1 007D4000 007FB258 *....FT1A.' .."..*
+007FB250      +210  00010001 80FDE21E 007FB288 00000000 *......S..".h....*
+007FB260      +220  C9C4C9C3 E2E5F1F4 9B227000 007D4778 *IDICSV14.....'..*
+007FB270      +230  000110FC 31224000 00000000 00000000 *...... .........*
+007FB280      +240  00000000 7F5EA8C8 00000000 00000000 *....";yH........*
+007FB290      +250  C9C4C9C3 E2E5F0F9 9B209E10 007D4760 *IDICSV09.....'.-*
+007FB2A0      +260  000110FC 31224000 00000000 00000000 *...... .........*
+007FB2B0      +270  00000000 7F5EA828 00000000 007FB2C8 *....";y......".H*
+007FB2C0      +280  00010001 00CE0E60 00000000 00000000 *.......-........*
+007FB2D0      +290  C9C4C9C3 E2E5F0F9 9B209E10 007D47C0 *IDICSV09.....'.{*
+007FB2E0      +2A0  000110FC 31224000 00000000 00000000 *...... .........*
+007FB2F0      +2B0  00000000 7F5E8828 807FB2FC 00000000 *....";h.."......*
+007FB300      +2C0  00000000 007C6FD0 00010001 00000000 *.....@?}........*
+007FB310      +2D0  007D4138 00CC7D50 00010001 00000000 *.'....'&........*
+007FB320      +2E0  007D4108 00000000 C9C4C9C3 E2E5F1F4 *.'......IDICSV14*
+007FB330      +2F0  9B227000 007D4868 000110FC 31224000 *.....'........ .*
+007FB340      +300  00000000 00000000 00000000 7F5E98C8 *............";qH*
+007FB350      +310  007FB360 00CC7D50 00010001 00000000 *.".-..'&........*
+007FB360      +320  007C6ED8 007FB370 00010001 00000000 *.@>Q."..........*
+007FB370      +330  007FB3A0 00000000 C9C4C9C3 E2E5F1F4 *."......IDICSV14*
+007FB380      +340  9B227000 007D4928 000110FC 31224000 *.....'........ .*
+007FB390      +350  00000000 00000000 00000000 7F5443C8 *............"..H*
+007FB3A0      +360  00000000 00000000 C9C4C9C3 E2E5F0F9 *........IDICSV09*
+007FB3B0      +370  9B209E10 007D4910 000110FC 31224000 *.....'........ .*
+007FB3C0      +380  00000000 00000000 00000000 7F544328 *............"...*
+007FB3D0      +390  00000000 007D4108 00010001 00000000 *.....'..........*
+007FB3E0      +3A0  007FB3F0 00CC7D50 00010001 80FDE220 *.".0..'&......S.*
+007FB3F0      +3B0  007FB1E8 007FB1B8 00010001 7FF16DF8 *.".Y."......"1_8*
+007FB400      +3C0  00000000 007FB4E0 00010001 00000000 *.....".\........*
+007FB410      +3D0  807FB414 00000000 007FB428 007D4088 *."......."...' h*
+007FB420      +3E0  00010001 007D5038 00000000 007D40B8 *.....'&......' .*
+007FB430      +3F0  00010001 00000000 007FB448 00CC7D50 *........."....'&*
+007FB440      +400  00010001 FFF72880 007FB2B8 007FB458 *.....7..."..."..*
+007FB450      +410  00010001 00000000 007FB2C8 00000000 *.........".H....*
+007FB460      +420  C9C4C9C3 E2E5F1F4 9B227000 007D47D8 *IDICSV14.....'.Q*
+007FB470      +430  000110FC 31224000 00000000 00000000 *...... .........*
+007FB480      +440  00000000 7F5E88C8 00000000 007FD650 *....";hH....."O&*
+007FB490      +450  00010001 00000000 807FB49C 00000000 *........."......*
+007FB4A0      +460  007FB400 007FB4B0 00010001 007FB1E0 *."...".......".\*
+007FB4B0      +470  007FB4E0 00000000 C9C4C9C3 E2E5F1F4 *.".\....IDICSV14*
+007FB4C0      +480  9B227000 007D4748 000110FC 31224000 *.....'........ .*
+007FB4D0      +490  00000000 00000000 00000000 7F5EA8C8 *............";yH*
+007FB4E0      +4A0  00000000 00000000 C9C4C9C3 E2E5F0F9 *........IDICSV09*
+007FB4F0      +4B0  9B209E10 007D4730 000110FC 31224000 *.....'........ .*
+007FB500      +4C0  00000000 00000000 00000000 7F5EA828 *............";y.*
+007FB510      +4D0  007FD590 00CC7D50 00010001 00000000 *."N...'&........*
+007FB520      +4E0  007FB550 00000000 C9C4C9C3 E2E5F1F4 *.".&....IDICSV14*
+007FB530      +4F0  9B227000 007D46E8 000110FC 31224000 *.....'.Y...... .*
+007FB540      +500  00000000 00000000 00000000 7F5EA8C8 *............";yH*
+007FB550      +510  00000000 00000000 C9C4C9C3 E2E5F0F9 *........IDICSV09*
+007FB560      +520  9B209E10 007D46D0 000110FC 31224000 *.....'.}...... .*
+007FB570      +530  00000000 00000000 00000000 7F5EA828 *............";y.*
+007FB580      +540  C2C1E340 00000000 0700FF00 00000000 *BAT ............*
+007FB590      +550  1AD02420 00000000 42000000 7F7FB5C8 *.}.........."".H*
+007FB5A0      +560  7F6319A0 0C000000 7F631938 507FB620 *"......."...&"..*
+007FB5B0      +570  00000000 00000000 00000000 4F000301 *............|...*
+007FB5C0      +580  00C8A308 7F000000 7F000000 C2C5C3C2 *.Ht."..."...BECB*
+007FB5D0      +590  00000000 00000000 00000000 F47FB598 *............4".q*
+007FB5E0      +5A0  007FD6A0 007FB5E8 C9D6C2C5 01807700 *."O..".YIOBE....*
+007FB5F0      +5B0  00000000 007FB618 80000000 00000000 *....."..........*
+007FB600      +5C0  00000000 00000000 00000000 00000000 *................*
+007FB610      +5D0  00000000 00000000 C9C5C4C2 01007F00 *........IEDB..".*
+007FB620      +5E0  00000000 00000000 00000000 00000000 *................*
+007FB630      +5F0  00000000 00000000 00000000 00000000 *................*
+007FB640      +600  00000000 00000000 0000A000 007FB658 *............."..*
+007FB650      +610  10000000 00000000 00000000 04000000 *................*
+007FB660      +620  88000000 03000002 01000000 00000000 *h...............*
+007FB670      +630  1F7FB620 04C87A38 02682530 5800004F *."...H:........|*
+007FB680      +640  0003004F 00033A6B 00000000 00000000 *...|...,........*
+007FB690      +650  00000000 7F617700 7F631780 00000000 *...."/..".......*
+007FB6A0      +660  7F631780 7F63199F 7F5C74E0 FF5D2FFF *"..."..."*.\.)..*
+007FB6B0      +670  00000000 00000000 00000000 00000000 *................*
+007FB6C0      +680  00000000 007FED90 00000000 7F5A7010 *....."......"!..*
+007FB6D0      +690  00000000 00000000 01000000 00000000 *................*
+007FB6E0      +6A0  00000000 00000000 007ECE38 00000000 *.........=......*
+007FB6F0      +6B0  00000000 15C26A00 007E4028 00000000 *.....B¦..= .....*
+007FB700      +6C0  01920000 00000000 00000000 00000000 *.k..............*
+007FB710      +6D0  00000000 42000000 00000000 007E5FB0 *.............=^.*
+007FB720      +6E0  00000000 00000000 00000000 00000000 *................*
+007FB730      +6F0  007FEBFC 007E3FB0 00000000 007E41A8 *."...=.......=.y*
+007FB740      +700  007DBFB0 00000000 00000000 000100EC *.'..............*
+007FB750      +710  007D41B4 00000000 007EAF30 C9C5C6C9 *.'.......=..IEFI*
+007FB760      +720  C9C34040 00000000 00F88864 00000000 *IC  .....8h.....*
+007FB770      +730  7FFFDC10 00000080 00000000 00000000 *"...............*
+007FB780      +740  00000000 00000000 42800004 00020001 *................*
+007FB790      +750  00000000 00000000 00110083 00CCDB70 *...........c....*
+007FB7A0      +760  070C1000 84DBB746 00000000 017FB040 *....d........". *
+007FB7B0      +770  00000064 00006FF8 00000040 007ECD64 *......?8... .=..*
+007FB7C0      +780  007ECD40 007FED90 007DBFC8 00F87800 *.=. ."...'.H.8..*
+007FB7D0      +790  007FEF28 007FB360 01E19C00 007F0001 *."...".-....."..*
+007FB7E0      +7A0  04DBB570 00007F68 007FEF74 007FEF58 *......".."..."..*
+007FB7F0      +7B0  C9C5C6C9 C9C34040 08080000 00000000 *IEFIIC  ........*
+007FB800      +7C0  C080C9C5 C5D9C7D5 00000000 00000000 *{.IEERGN........*
+007FB810      +7D0  00000000 00000000 00000000 00000000 *................*
+         Lines 007FB820-007FC030 (X'820' bytes) same as above
+
+         Event 1 CSECT LOANCALC GPR 15 (Address 00CECD80)
+00CECD80            47FF0016 00FF0000 D5031048 104C07DE *........N....<..*
+00CECD90       +10  96F01044 07FE90E8 D014188F 54808270 *o0.....Y}.....b.*
+00CECDA0       +20  18211B33 BF372045 98452048 47F08052 *........q....0..*
+00CECDB0       +30  20C9C7C7 F0F1F9C1 C3F0F361 F2F061F2 *.IGG019AC03/20/2*
+00CECDC0       +40  F3C8C4E9 F1F1C6F0 40D5D6D5 C5404040 *3HDZ11F0 NONE   *
+00CECDD0       +50  4000954C 20114770 807A9150 20134710 * .n<.....:j&....*
+00CECDE0       +60  806A9160 201347E0 807A9110 205047E0 *.¦j-...\.:j..&.\*
+00CECDF0       +70  810A94EF 205047F0 816A91F0 20444710 *a.m..&.0a¦j0....*
+00CECE00       +80  810A1945 47D0816A 91082034 478080A8 *a....}a¦j......y*
+00CECE10       +90  48702052 12774780 80A81865 1BFFBFF8 *.........y.....8*
+00CECE20       +A0  82680F6E 4780816A 48602052 1B774370 *b..>..a¦.-......*
+00CECE30       +B0  2042581D 001C47F0 80CED200 10005000 *.......0..K...&.*
+00CECE40       +C0  D2FF1000 50004155 01004111 01004B60 *K...&..........-*
+00CECE50       +D0  80C84720 80C04A60 80041266 4740815E *.H...{¢-..... a;*
+00CECE60       +E0  446080BA 91102024 47108148 D203204C *.-..j.....a.K..<*
+00CECE70       +F0  2048954C 20114770 810A9150 20134710 *..n<....a.j&....*
+00CECE80      +100  813A9160 20134710 813A1B77 43702042 *a.j-....a.......*
+00CECE90      +110  58F0205C 0DEF91F0 20444710 816A954C *.0.*..j0....a¦n<*
+00CECEA0      +120  20114770 813A9150 20134710 816A9160 *....a.j&....a¦j-*
+00CECEB0      +130  201347E0 813A47F0 816A9828 D024581D *...\a..0a¦q.}...*
+00CECEC0      +140  001C58ED 001407FE 5850204C 4A502052 *.........&.<¢&..*
+00CECED0      +150  5050204C 194547D0 810A47F0 813A1B77 *&&.<...}a..0a...*
+00CECEE0      +160  43702042 58F0205C 0DEF1BFF BFF72035 *.....0.*.....7..*
+00CECEF0      +170  0DEF9550 30044780 815E1B77 43702042 *..n&....a;......*
+00CECF00      +180  41173000 1B55BF57 10019104 10044780 *..........j.....*
+00CECF10      +190  81965855 00001B11 BF173011 4B108278 *ao............b.*
+00CECF20      +1A0  1B66BF63 10061BFF BFF33016 1B6FBFF7 *.........3...?.7*
+00CECF30      +1B0  10019104 10044780 81BE58FF 00004146 *..j.....a.......*
+00CECF40      +1C0  F00019F5 478081CC 1BF51A6F 18451A46 *0..5..a..5.?....*
+00CECF50      +1D0  91082034 47808202 95002051 478081EA *j.....b.n.....a.*
+00CECF60      +1E0  1B114310 20511B61 1A5191C0 20244710 *......./..j{....*
+00CECF70      +1F0  824A1816 1B004870 20521D07 1B4047F0 *b¢........... .0*
+00CECF80      +200  825A9190 20244710 82429184 202047E0 *b!j.....b.jd...\*
+00CECF90      +210  82425870 200041F0 822456F0 827441E0 *b......0b..0b..\*
+00CECFA0      +220  822A0BEF 91207010 0B0E4780 824241F0 *b...j.......b..0*
+00CECFB0      +230  000411FF 1AF3506F 00004960 82664720 *.....3&?...-b...*
+00CECFC0      +240  824E91C0 20244740 824E4060 20521845 *b+j{... b+ -....*
+00CECFD0      +250  1A4691C0 202447B0 825E4860 20529035 *..j{....b;.-....*
+00CECFE0      +260  204447F0 80B27FF8 5F000700 47000700 *...0.."8^.......*
+00CECFF0      +270  00FFFFFF 80000000 00080000 00000000 *................*
+00CED000      +280  00000000 00000000 A7F4000C 12C9C4C1 *........x4...IDA*
+00CED010      +290  C9C9C6C2 C64040F2 F0F2F34B F0F7F900 *IIFBF  2023.079.*
+00CED020      +2A0  18BF47F0 B04020C9 C4C1C9C9 C6C2C6F0 *...0. .IDAIIFBF0*
+00CED030      +2B0  F361F2F0 61F2F3C8 C4E9F1F1 C3F040D5 *3/20/23HDZ11C0 N*
+00CED040      +2C0  D6D5C540 40404000 181250E0 50745870 *ONE    ...&\&...*
+00CED050      +2D0  501C9101 7011A7E4 000F58F0 B16018FF *&.j...xU...0.-..*
+00CED060      +2E0  0A0C5890 021C5850 900058E0 507407FE *.......&...\&...*
+00CED070      +2F0  A7F4000D E3705061 0094B20A 7000A7E5 *x4..T.&/.m....xV*
+00CED080      +300  0007B20A 000058E0 507407FE 41110000 *.......\&.......*
+00CED090      +310  186E1881 A7080048 1F110610 0A0A18D1 *.>.ax..........J*
+00CED0A0      +320  1818A7E5 001C1233 A7840011 18134100 *..xV....xd......*
+00CED0B0      +330  000458F1 001858FF 00080DEF 18315810 *...1............*
+00CED0C0      +340  305094FE 10199200 305CA708 0048181D *.&m...k..*x.....*
+00CED0D0      +350  41101000 0A0A18E6 07FE5840 10081799 *.......W... ...r*
+00CED0E0      +360  5870402C BF97702D 58A0900C 5830A00C *.. ..p..........*
+00CED0F0      +370  A7F40009 55103050 A7740003 07FE5830 *x4.....&x.......*
+00CED100      +380  30581233 A774FFF8 A7F4FFFA D7C1E3C3 *....x..8x4..PATC*
+00CED110      +390  C840C1D9 C5C14060 40C9C4C1 C9C9C6C2 *H AREA - IDAIIFB*
+00CED120      +3A0  C640F2F0 F2F34BF0 F7F94000 B124B126 *F 2023.079 .....*
+00CED130      +3B0  B128B12A B12CB12E B130B132 B134B136 *................*
+00CED140      +3C0  B138B13A B13CB13E B140B142 B144B146 *......... ......*
+00CED150      +3D0  B148B14A B14CB14E B150B152 B1540000 *...¢.<.+.&......*
+00CED160      +3E0  00000000 00000000 00CED08C 00000000 *..........}.....*
+00CED170      +3F0  07000000 00000000 00CED1C0 A7F40017 *..........J{x4..*
+00CED180      +400  28C9C7C7 C1C6D4C1 E3F0F361 F2F061F2 *.IGGAFMAT03/20/2*
+00CED190      +410  F3C8C4E9 F3F3F1F0 40D5D6D5 C5404040 *3HDZ3310 NONE   *
+00CED1A0      +420  40F1F77A F0F97AF5 F700B219 00000B0E * 17:09:57.......*
+00CED1B0      +430  00000000 00000000 00000050 00000000 *...........&....*
+00CED1C0      +440  C9C7C7C1 C6D4C1E3 00000048 01000000 *IGGAFMAT........*
+00CED1D0      +450  00000003 00000002 C9C7C7C1 C6D4C1E3 *........IGGAFMAT*
+00CED1E0      +460  40630000 00000300 00000000 80CED178 * .............J.*
+00CED1F0      +470  C9C7C7E2 F0D9D8D9 C01F0000 0000031F *IGGS0RQR{.......*
+00CED200      +480  00000000 80CED210 07000000 00000000 *......K.........*
+00CED210      +490  A7F4000C 12C9C7C7 E2F0D9D8 D94040F2 *x4...IGGS0RQR  2*
+00CED220      +4A0  F0F2F34B F0F7F900 41D0D000 41F0F000 *023.079..}}..00.*
+00CED230      +4B0  0BE090EC D00C010D 18CF47F0 C05020C9 *.\..}......0{&.I*
+00CED240      +4C0  C7C7E2F0 D9D8D9F0 F361F2F0 61F2F3C8 *GGS0RQR03/20/23H*
+00CED250      +4D0  C4E9F1F1 C3F040D5 D6D5C540 40404000 *DZ11C0 NONE    .*
+00CED260      +4E0  18601881 17BB184B 187BE330 10180012 *.-.a.....#T.....*
+00CED270      +4F0  A7840030 1722BF27 302D1222 A784002A *xd..........xd..*
+00CED280      +500  9101200E A7E40026 1832A73A FFF85890 *j...xU....x..8..*
+00CED290      +510  30009120 903DA7E4 001D58A0 904CD507 *..j...xU.....<N.*
+00CED2A0      +520  A000C1D0 A7740016 5800A020 5820A018 *..A}x...........*
+00CED2B0      +530  1836186D 58D0A038 58F0A01C 0DEF18D6 *..._.}...0.....O*
+00CED2C0      +540  184FA7FE 0004A7D4 00121870 A7F4000F *.|x...xM....x4..*
+00CED2D0      +550  A7280008 4220800D 9244800F 9201800C *x.......k...k...*
+00CED2E0      +560  42B0800E 1842A7F4 00401277 A784003D *......x4. ..xd..*
+00CED2F0      +570  BF6F7001 91207000 A7E40010 E3208004 *.?..j...xU..T...*
+00CED300      +580  0012A784 00325060 20F04100 60001B11 *..xd..&-.0..-...*
+00CED310      +590  0A081860 A7F40008 5850D00C C05B8000 *...-x4...&}.{$..*
+00CED320      +5A0  00001665 181818F6 982CD01C 0CEF05C0 *.......6q.}....{*
+00CED330      +5B0  58C0C008 0B0C0000 80CED33C 58C0C094 *.{{.......L..{{m*
+00CED340      +5C0  1881E340 100D0094 E3201004 0012A784 *.aT ...mT.....xd*
+00CED350      +5D0  000CE330 20F00012 A7840007 186350B0 *..T..0..xd....&.*
+00CED360      +5E0  20F01806 0A0918F4 58E0D00C 980CD014 *.0.....4.\}.q.}.*
+00CED370      +5F0  0B0EB219 000098EC D00C0B0E D7C1E3C3 *......q.}...PATC*
+00CED380      +600  C840C1D9 C5C14060 40C9C7C7 E2F0D9D8 *H AREA - IGGS0RQ*
+00CED390      +610  D940F2F0 F2F34BF0 F7F94000 C18CC18E *R 2023.079 .A.A.*
+00CED3A0      +620  C190C192 C194C196 C198C19A C19CC19E *A.AkAmAoAqA.A.A.*
+00CED3B0      +630  C1A0C1A2 C1A4C1A6 C1A8C1AA C1ACC1AE *A.AsAuAwAyA.A.A.*
+00CED3C0      +640  C1B0C1B2 C1B4C1B6 C1B8C1BA C1BC0000 *A.A.A.A.A.A.A...*
+00CED3D0      +650  00CED210 00000000 00000000 00000000 *..K.............*
+00CED3E0      +660  C9C7C7E2 E7C3C240 00000050 00000000 *IGGSXCB ...&....*
+00CED3F0      +670  07000000 00000000 05604160 600047F0 *.........-.--..0*
+00CED400      +680  602A20C9 C7C3F0F0 F0F5C7F0 F361F2F0 *-..IGC0005G03/20*
+00CED410      +690  61F2F3C8 C4E9F1F1 C2F040D5 D6D5C540 */23HDZ11B0 NONE *
+00CED420      +6A0  40404000 18701884 1841D72F 50605060 *   ....d..P.&-&-*
+00CED430      +6B0  50E05064 58B0501C 43B0B011 42B05061 *&\&...&.......&/*
+00CED440      +6C0  43205061 B20A2000 9120401A B20A0000 *..&/....j. .....*
+00CED450      +6D0  47E060B6 D217507C 6256010D 4110507C *.\-.K.&@......&@*
+00CED460      +6E0  94BF1000 96101000 50501004 94F71000 *m...o...&&..m7..*
+00CED470      +6F0  94E4100C 9201100D D701100E 100E4100 *mU..k...P.......*
+00CED480      +700  01000A3C 010C4320 5061B20A 200058A0 *........&/......*
+00CED490      +710  7010B20A 000012AA 478061BC 43205061 *........../...&/*
+00CED4A0      +720  B20A2000 91047004 B20A0000 478061BC *....j........./.*
+00CED4B0      +730  43205061 B20A2000 5830402C 9120401A *..&/...... .j. .*
+00CED4C0      +740  B20A0000 471060E4 43205061 B20A2000 *......-U..&/....*
+00CED4D0      +750  9180401A B20A0000 471060E4 07FE58E0 *j. .......-U...\*
+00CED4E0      +760  02FC58DE 024805ED 43205061 B20A2000 *..........&/....*
+00CED4F0      +770  BD473019 B20A0000 477061D0 41130000 *]........./}....*
+00CED500      +780  18A858B0 001058B0 B14858F0 B00805EF *.y.........0....*
+00CED510      +790  47F06122 41200002 47F061E0 18311807 *.0/......0/\....*
+00CED520      +7A0  181441F3 00004BF0 626E58FF 00009120 *...3...0.>....j.*
+00CED530      +7B0  F0104710 614C9180 F0104710 61AC4120 *0.../<j.0.../...*
+00CED540      +7C0  000347F0 61E058F0 301C58F0 F0044590 *...0/\.0...00...*
+00CED550      +7D0  61C44320 5061B20A 200058A0 700C9180 */D..&/........j.*
+00CED560      +7E0  70054780 617058A0 701441AA 0000BDA7 *..../.........]x*
+00CED570      +7F0  40154740 61D81BCC BFC74015 58B0C00C * .. /Q...G ...{.*
+00CED580      +800  918080CA 47106194 41E00040 1BBE1ACB *j...../m.\. ....*
+00CED590      +810  06C015AC 472061D8 B20A0000 45EF0008 *.{..../Q........*
+00CED5A0      +820  58E05064 07FE1827 58F0302C 58F0F010 *.\&......0...00.*
+00CED5B0      +830  459061C4 05EF1BFF 58E05064 07FE58E0 *../D.....\&....\*
+00CED5C0      +840  02FC58DE 025405ED 07F94120 000147F0 *.........9.....0*
+00CED5D0      +850  61E0B20A 00004120 000458E0 02FC58DE */\.........\....*
+00CED5E0      +860  025405ED 41000084 0A3C4110 033918F2 *.......d.......2*
+00CED5F0      +870  89100014 88100008 41000084 89000018 *i...h......di...*
+00CED600      +880  16100A0D 41F0000C 19F0078E 90ECD00C *.....0...0....}.*
+00CED610      +890  05C0D207 112CC096 D2071134 C0365810 *.{K...{oK...{...*
+00CED620      +8A0  00105820 10084100 C0364110 20000A08 *........{.......*
+00CED630      +8B0  18504100 C0360A09 18F558ED 000C980C *.&..{....5....q.*
+00CED640      +8C0  D01407FF 00000000 C9C7C3E3 F0F0F5C7 *}.......IGCT005G*
+00CED650      +8D0  16000000 00000000 00000000 20010000 *................*
+00CED660      +8E0  00000000 00CED604 00080000 00000000 *......O.........*
+00CED670      +8F0  00000000 00000000 00000000 00000000 *................*
+00CED680      +900  00000000 00000000 0000C9C7 C3F0F0F0 *..........IGC000*
+00CED690      +910  F5C7F0F3 61F2F061 F2F3D5D6 D5C54040 *5G03/20/23NONE  *
+00CED6A0      +920  40400000 00000000 C9C7C3F0 F0F0F5C7 *  ......IGC0005G*
+00CED6B0      +930  47F0602C 00000000 05605860 62C21BDD *.0-......-.-.B..*
+00CED6C0      +940  4D30603E C9C7C3F0 F0F0F4F0 F0F661F1 *(.-.IGC0004006/1*
+00CED6D0      +950  F961F9F2 40C8C2C2 F4F4F3F0 1FDDBFD7 *9/92 HBB4430...P*
+00CED6E0      +960  501D583D 001443DD 001154D0 62DC5870 *&..........}....*
+00CED6F0      +970  02241BCC 18A141F0 622C5810 038090E3 *.....~.0.......T*
+00CED700      +980  1010180F 181158F0 001058FF 011458FF *.......0........*
+00CED710      +990  000405EF 98E31010 182DB20A 20001233 *....qT..........*
+00CED720      +9A0  47406078 54A062E8 58C062D4 988AA000 *. -....Y.{.Mq...*
+00CED730      +9B0  1BCC1233 4740608C 548062E8 54A062E0 *..... -....Y...\*
+00CED740      +9C0  41990000 12991814 478060D4 58C062D4 *.r...r....-M.{.M*
+00CED750      +9D0  58909000 1BCC4190 90001814 18315810 *................*
+00CED760      +9E0  30881211 478060C2 15194780 60D447F0 *.h....-B....-M.0*
+00CED770      +9F0  60AC5810 30801543 478061C8 58330084 *-........./H...d*
+00CED780      +A00  47F060B2 18914129 00304530 62184120 *.0-..j..........*
+00CED790      +A10  00201122 1A294530 62181B22 45306218 *................*
+00CED7A0      +A20  5829008C 12224780 610A5822 00085420 *......../.......*
+00CED7B0      +A30  62E85822 000C5420 62EC4530 62181B22 *.Y..............*
+00CED7C0      +A40  BF239022 45306218 58290010 45306218 *................*
+00CED7D0      +A50  5829000C 45306218 581900B4 12214780 *................*
+00CED7E0      +A60  613E5410 62E85821 01744122 00084530 */....Y..........*
+00CED7F0      +A70  62185817 003C4120 63241211 47806154 *............../.*
+00CED800      +A80  41206325 45306218 581900B4 12214780 *................*
+00CED810      +A90  616A5410 62E85821 01084530 62185817 */¦...Y..........*
+00CED820      +AA0  003C1221 4780617E 1B22BF23 70244530 *....../=........*
+00CED830      +AB0  6218BF23 70244530 6218B20A 00005810 *................*
+00CED840      +AC0  03805821 000C5521 00004780 61C290E3 *............/B.T*
+00CED850      +AD0  10101811 58F00010 58FF0114 58FF0038 *.....0..........*
+00CED860      +AE0  05EF98E3 101047F0 61C298E3 1010947F *..qT...0/BqT..m"*
+00CED870      +AF0  049D5830 001007FE B20A0000 58100380 *................*
+00CED880      +B00  5821000C 55210000 47806200 90E31010 *.............T..*
+00CED890      +B10  181158F0 001058FF 011458FF 003805EF *...0............*
+00CED8A0      +B20  98E31010 47F06200 98E31010 947F049D *qT...0..qT..m"..*
+00CED8B0      +B30  581062D8 89100014 88100008 41000080 *...Qi...h.......*
+00CED8C0      +B40  89000018 16100A0D 1EAA07C3 58C062D0 *i..........C.{.}*
+00CED8D0      +B50  50280000 1BCC4188 000407F3 05605860 *&......h...3.-.-*
+00CED8E0      +B60  609E5800 10049140 10E84780 62824120 *-.....j .Y...b..*
+00CED8F0      +B70  62CC4130 62D84122 00041923 47806282 *.....Q.........b*
+00CED900      +B80  D5031048 20004770 62465822 0000185E *N..............;*
+00CED910      +B90  920010FC 947F10FD 96801004 18E2BEE7 *k...m"..o....S.X*
+00CED920      +BA0  100558E0 117058E0 E0049680 E03D18E5 *...\...\\.o.\..V*
+00CED930      +BB0  07FED207 112462F0 D207112C 62F8D207 *..K....0K....8K.*
+00CED940      +BC0  113462F8 58201170 58202004 D2042000 *...8........K...*
+00CED950      +BD0  6308D203 20386326 D2162005 630DD207 *..K.....K.....K.*
+00CED960      +BE0  201C601C D2072024 6024D207 20306300 *..-.K...-.K.....*
+00CED970      +BF0  920010FC 968010FD 07FE0000 00CED6B0 *k...o.........O.*
+00CED980      +C00  80128000 80228000 00000328 FFFFFFF0 *...............0*
+00CED990      +C10  FFF00000 FF0FFFFF 00FFFFFF 7FFFFFFE *.0.........."...*
+00CED9A0      +C20  C9C7C3F0 F0F0F4C0 C9C5C1E5 E3C2F0F0 *IGC0004{IEAVTB00*
+00CED9B0      +C30  C5E7C6D9 D9404040 E2C3F1C3 D3C5E7E3 *EXFRR   SC1CLEXT*
+00CED9C0      +C40  D9C1C3E3 40E2C5D9 E5C9C3C5 40D9D6E4 *RACT SERVICE ROU*
+00CED9D0      +C50  E3C9D5C5 0080F5F7 F5F2C4F3 F0400000 *TINE..5752D30 ..*
+00CED9E0      +C60  00000000 00000000 00000000 00000000 *................*
+         Lines 00CED9F0-00CEDA00 (X'20' bytes) same as above
+00CEDA10      +C90  00000000 00000000 D3898385 95A28584 *........Licensed*
+00CEDA20      +CA0  40D481A3 85998981 93A24060 40D79996 * Materials - Pro*
+00CEDA30      +CB0  978599A3 A8409686 40C9C2D4 40F5F6F5 *perty of IBM 565*
+00CEDA40      +CC0  F560E9D6 E240C396 97994B40 C9C2D440 *5-ZOS Copr. IBM *
+00CEDA50      +CD0  C3969997 4B40F1F9 F9F16BF2 F0F2F34B *Corp. 1991,2023.*
+00CEDA60      +CE0  40E4E240 C796A585 99959485 95A340E4 * US Government U*
+00CEDA70      +CF0  A28599A2 40D985A2 A3998983 A3858440 *sers Restricted *
+00CEDA80      +D00  D9898788 A3A260E4 A2856B40 84A49793 *Rights-Use, dupl*
+00CEDA90      +D10  898381A3 89969540 96994084 89A28393 *ication or discl*
+00CEDAA0      +D20  96A2A499 85409985 A2A39989 83A38584 *osure restricted*
+00CEDAB0      +D30  4082A840 C7E2C140 C1C4D740 E2838885 * by GSA ADP Sche*
+00CEDAC0      +D40  84A49385 40C39695 A3998183 A340A689 *dule Contract wi*
+00CEDAD0      +D50  A38840C9 C2D440C3 9699974B 47000700 *th IBM Corp.....*
+00CEDAE0      +D60  00000000 00000000 00000000 00000000 *................*
+         Lines 00CEDAF0-00CEDB00 (X'20' bytes) same as above
+00CEDB10      +D90  00000000 00000000 1F015810 D054902F *............}...*
+00CEDB20      +DA0  100C1841 05C0A7F4 000ED4E5 D7D6C6D3 *.....{x4..MVPOFL*
+00CEDB30      +DB0  D6E6F0F4 61F2F061 F2F1C8C9 D7F6F3F1 *OW04/20/21HIP631*
+00CEDB40      +DC0  F040A7F4 0014F5F6 F4F760C1 F0F140C3 *0 x4..5647-A01 C*
+00CEDB50      +DD0  9697994B 40C9C2D4 40C39699 974B40F1 *opr. IBM Corp. 1*
+00CEDB60      +DE0  F9F9F16B 40F1F9F9 F7001851 58601000 *991, 1997....-..*
+00CEDB70      +DF0  47F0C054 18565860 60001266 4780C068 *.0{....--.....{.*
+00CEDB80      +E00  41700070 1E705570 60044720 C04E1266 *........-...{+..*
+00CEDB90      +E10  4770C0B4 18604130 00701E30 58A05008 *..{..-........&.*
+00CEDBA0      +E20  15A347B0 C08218A3 183A0700 47F0C08E *.t..{b.t.....0{.*
+00CEDBB0      +E30  00000056 180358F0 C08A1B11 0A785010 *.......0{.....&.*
+00CEDBC0      +E40  50005820 50001777 50702000 50302004 *&...&...&...&...*
+00CEDBD0      +E50  58705008 50702008 18065850 50004110 *..&.&......&&...*
+00CEDBE0      +E60  50701871 1E705070 50B818A5 5EA05004 *&.....&.&..v;.&.*
+00CEDBF0      +E70  50A050BC 505050C4 4170C0E2 507050C0 *&.&.&&&D..{S&.&{*
+00CEDC00      +E80  982F400C 47FE000A 00CEDB18 00000000 *q. .............*
+00CEDC10      +E90  00000000 00000000 07000000 00000000 *................*
+00CEDC20      +EA0  47F0F0DA 12D4E5D7 E3C1E2D2 404040F2 *.00..MVPTASK   2*
+00CEDC30      +EB0  F0F2F14B F1F1F0D3 89838595 A2858440 *021.110Licensed *
+00CEDC40      +EC0  D481A385 99898193 A2406040 D7999697 *Materials - Prop*
+00CEDC50      +ED0  8599A3A8 40968640 C9C2D440 F5F6F5F5 *erty of IBM 5655*
+00CEDC60      +EE0  60C8C1D3 C39697A8 99898788 A340C9C2 *-HALCopyright IB*
+00CEDC70      +EF0  D440C396 99974B40 F1F9F9F4 E4E240C7 *M Corp. 1994US G*
+00CEDC80      +F00  96A58599 95948595 A340E4A2 8599A240 *overnment Users *
+00CEDC90      +F10  D985A2A3 998983A3 858440D9 898788A3 *Restricted Right*
+00CEDCA0      +F20  A2406040 E4A2856B 4084A497 93898381 *s - Use, duplica*
+00CEDCB0      +F30  A3899695 40969940 8489A283 9396A2A4 *tion or disclosu*
+00CEDCC0      +F40  99854099 85A2A399 8983A385 844082A8 *re restricted by*
+00CEDCD0      +F50  40C7E2C1 40C1C4D7 40E28388 8584A493 * GSA ADP Schedul*
+00CEDCE0      +F60  8540C396 95A39981 83A340A6 89A38840 *e Contract with *
+00CEDCF0      +F70  C9C2D440 C3969997 4B4090EC D00C18CF *IBM Corp. ..}...*
+00CEDD00      +F80  41F00000 5800C394 5E00C0FC 5500C104 *.0....Cm;.{...A.*
+00CEDD10      +F90  4720C0F8 5800C104 47F0C108 00000070 *..{8..A..0A.....*
+00CEDD20      +FA0  00CEDB18 00003000 18B00700 47F0C114 *.............0A.*
+00CEDD30      +FB0  00001200 180018FF 89F00008 BFFDC110 *........i0....A.*
+00CEDD40      +FC0  1B110A78 D7031000 100050B0 1004D203 *....P.....&...K.*
+00CEDD50      +FD0  1008C104 1EB150B0 10BC5010 10C41F00 *..A...&...&..D..*
+00CEDD60      +FE0  BF07C391 5E00C0FC 1E015000 10B84100 *..Cj;.{...&.....*
+00CEDD70      +FF0  C1005000 10C058BD 00344111 007018FD *A.&..{.]........*
+
+         Event 1 CSECT LOANCALC GPR 7 (Address 00F87800)
+00F87800            C1E2C3C2 00F81580 00F22100 00000000 *ASCB.8...2......*
+00F87810       +10  00000000 00000000 00000000 00000000 *................*
+00F87820       +20  000090CA 01920100 000100F4 00000000 *.....k.....4....*
+00F87830       +30  7FF16DF8 00200000 15C26A00 00000000 *"1_8.....B¦.....*
+00F87840       +40  00000000 10B5332D E3AD37CF F77DB056 *........T[..7'..*
+00F87850       +50  00000073 807FFF98 E3ACDC0B 00000000 *.....".qT.......*
+00F87860       +60  007FF068 FFFF0000 00000000 007FD000 *."0.........."}.*
+00F87870       +70  DD090000 00000000 00000000 007FD6A0 *............."O.*
+00F87880       +80  00000000 00000000 00000000 40000000 *............ ...*
+00F87890       +90  033B1400 0334A798 00000380 00000741 *......xq........*
+00F878A0       +A0  00000000 00000000 00000000 00FA4958 *................*
+00F878B0       +B0  00F8887C 00000000 00000000 00000000 *.8h@............*
+00F878C0       +C0  00000007 000141DD 00000000 003612FA *................*
+00F878D0       +D0  00000000 00000000 00000001 00000000 *................*
+00F878E0       +E0  007FE458 F4FFFFF4 00000000 00000000 *."U.4..4........*
+00F878F0       +F0  0000023C 00000000 027B6480 7FF76000 *.........#.."7-.*
+00F87900      +100  7FF77D70 00000000 00000000 007FE468 *"7'.........."U.*
+00F87910      +110  00000000 00000000 031BAAC8 007B0A10 *...........H.#..*
+00F87920      +120  00000000 0399E300 00000000 0611A4E3 *.....rT.......uT*
+00F87930      +130  E3AD37CC FC6B6662 00000000 00000000 *T[...,..........*
+00F87940      +140  000011AA 000001F4 00000000 03062190 *.......4........*
+00F87950      +150  031BA000 00000000 00000000 00000000 *................*
+00F87960      +160  00000000 000011AA 0000005C 032F4CE0 *...........*..<\*
+00F87970      +170  00000000 00000000 032F4B00 00000232 *................*
+00F87980      +180  C1E2C3C2 00F81280 00F1F280 00000000 *ASCB.8...12.....*
+00F87990      +190  00000000 00000000 00000000 00000000 *................*
+00F879A0      +1A0  00000430 015E0100 000100FF 00000000 *.....;..........*
+00F879B0      +1B0  7FF16DF8 00200000 15C26100 00000000 *"1_8.....B/.....*
+00F879C0      +1C0  00000000 15307679 E3AD3359 20827956 *.......`T[...b`.*
+00F879D0      +1D0  7A1CAC07 00000000 00000000 00000000 *:...............*
+00F879E0      +1E0  007FF068 FFFF8F80 00000000 007FD000 *."0.........."}.*
+00F879F0      +1F0  4FFF1000 00000000 00000000 007FD6A0 *|............"O.*
+00F87A00      +200  00000000 00000000 807FFF98 40000000 *.........".q ...*
+00F87A10      +210  03114400 03831E98 00000380 000006C6 *.....c.q.......F*
+00F87A20      +220  00000000 00000000 00000000 00FA4AC0 *..............¢{*
+00F87A30      +230  00F88738 00000000 00000000 00000000 *.8g.............*
+00F87A40      +240  00010007 0D286880 00000000 000B45D6 *...............O*
+00F87A50      +250  00000000 00000000 00000000 00000000 *................*
+00F87A60      +260  007FE458 FFFFFFF6 00000000 00000000 *."U....6........*
+00F87A70      +270  00000096 00000000 027B5780 7FF76000 *...o.....#.."7-.*
+00F87A80      +280  7FF77D70 00000000 00000000 007FE468 *"7'.........."U.*
+00F87A90      +290  00000000 00000000 02F1CAC8 007FB2F8 *.........1.H.".8*
+00F87AA0      +2A0  01000000 031B9198 00000000 00CC2E00 *......jq........*
+00F87AB0      +2B0  E3AD334D 4720A681 00000000 00000000 *T[.(..wa........*
+00F87AC0      +2C0  000006A2 000001F4 00000000 03B78140 *...s...4......a *
+00F87AD0      +2D0  02F1C000 00000000 00000000 00000000 *.1{.............*
+00F87AE0      +2E0  00000000 000006A2 0000005F 0356BCE0 *.......s...^...\*
+00F87AF0      +2F0  00000000 00000000 0356BB00 0000002B *................*
+00F87B00      +300  00000000 00000000 00000000 00000000 *................*
+         Lines 00F87B10-00F87C70 (X'170' bytes) same as above
+00F87C80      +480  C1E2C3C2 00F7E500 00F7FC80 00000000 *ASCB.7V..7......*
+00F87C90      +490  00000000 00000000 00000000 00000000 *................*
+00F87CA0      +4A0  000008C0 02480100 000100FF 00000000 *...{............*
+00F87CB0      +4B0  7FF16DF8 00200000 15C24400 00000000 *"1_8.....B......*
+00F87CC0      +4C0  00000000 001DA186 E3AD36DF 91A9DE0E *......~fT[..jz..*
+00F87CD0      +4D0  00000000 00000000 00000000 00000000 *................*
+00F87CE0      +4E0  007FF068 FFFF8F80 00000000 007FD000 *."0.........."}.*
+00F87CF0      +4F0  C6951020 00000000 00000000 007FD6A0 *Fn..........."O.*
+00F87D00      +500  00000000 00000000 807FFF98 40000000 *.........".q ...*
+00F87D10      +510  032FC400 0336BC18 00000380 0000000C *..D.............*
+00F87D20      +520  00000000 00000000 00000000 00000000 *................*
+00F87D30      +530  00F88324 00000000 00000000 00000000 *.8c.............*
+00F87D40      +540  00010007 000141DD 00000000 00003B5A *...............!*
+00F87D50      +550  00000000 00000000 00000000 00000000 *................*
+00F87D60      +560  007FE458 FFFFFFFE 00000000 00000000 *."U.............*
+00F87D70      +570  00000001 00000000 027B9200 7FF76000 *.........#k."7-.*
+00F87D80      +580  7FF77D70 00000000 00000000 007FE468 *"7'.........."U.*
+00F87D90      +590  00000000 00000000 03200AC8 007FB040 *...........H.". *
+00F87DA0      +5A0  01000000 038B7008 00000000 00000000 *................*
+00F87DB0      +5B0  00000000 00000000 00000000 00000000 *................*
+00F87DC0      +5C0  000000C3 000001F4 00000000 038EA078 *...C...4........*
+00F87DD0      +5D0  03200000 00000000 00000000 00000000 *................*
+00F87DE0      +5E0  00000000 000000C3 0000005F 031FFCE0 *.......C...^...\*
+00F87DF0      +5F0  00000000 00000000 031FFB00 0000001F *................*
+00F87E00      +600  00000000 00000000 00000000 440C0030 *................*
+00F87E10      +610  00000000 440B0028 00000000 00030012 *................*
+00F87E20      +620  00000000 04090014 00000000 04080010 *................*
+00F87E30      +630  00000000 00030000 1B16897C E000C000 *..........i@\.{.*
+00F87E40      +640  C9D5E3C5 D9D5C1D3 00000000 00000000 *INTERNAL........*
+00F87E50      +650  00000000 00F87E28 00000000 00000000 *.....8=.........*
+00F87E60      +660  00000000 00000000 C3E2C3E7 01000000 *........CSCX....*
+00F87E70      +670  00F87E7C 00000000 00000000 00000000 *.8=@............*
+00F87E80      +680  E2E2C8C4 F8404040 15C22300 C3E2C3E7 *SSHD8   .B..CSCX*
+00F87E90      +690  01000000 00F87EA0 00000000 00000000 *.....8=.........*
+00F87EA0      +6A0  00000000 C9C2D4F0 F0F0F1F1 15C22400 *....IBM00011.B..*
+00F87EB0      +6B0  C3E2C3E7 01000000 00F87EC4 00000000 *CSCX.....8=D....*
+00F87EC0      +6C0  40404040 00000000 C2D7E7C1 E2404040 *    ....BPXAS   *
+00F87ED0      +6D0  15C22500 C3E2C3E7 01000000 00F87EE8 *.B..CSCX.....8=Y*
+00F87EE0      +6E0  00000000 00000000 00000000 E9F6F7F0 *............Z670*
+00F87EF0      +6F0  F5F5F640 15C22600 C3E2C3E7 01000000 *556 .B..CSCX....*
+00F87F00      +700  00F87F0C 00000000 00000000 807A8DB0 *.8"..........:..*
+00F87F10      +710  C3E7E9F7 F1F1F5F8 15C22700 C3E2C3E7 *CXZ71158.B..CSCX*
+00F87F20      +720  01000000 00F87F30 00000000 00000000 *.....8".........*
+00F87F30      +730  00000000 E2E2C8C4 F9404040 15C22800 *....SSHD9   .B..*
+00F87F40      +740  C3E2C3E7 01000000 00F87F54 00F9F0C0 *CSCX.....8"..90{*
+00F87F50      +750  958E45F8 00000000 C4C2C4C7 C4C9E2E3 *n..8....DBDGDIST*
+00F87F60      +760  15C22900 C3E2C3E7 01000000 00F87F78 *.B..CSCX.....8".*
+00F87F70      +770  00000000 00000000 00000000 C9C2D4F0 *............IBM0*
+00F87F80      +780  F0F0F1F2 15C22A00 C3E2C3E7 01000000 *0012.B..CSCX....*
+00F87F90      +790  00F87F9C 00000000 00000000 00000000 *.8".............*
+00F87FA0      +7A0  C9C2D4F0 F0F0F1F8 15C22B00 C3E2C3E7 *IBM00018.B..CSCX*
+00F87FB0      +7B0  01000000 00F87FC0 00000000 00000000 *.....8"{........*
+00F87FC0      +7C0  00000000 E2E2C8C4 F9404040 15C22C00 *....SSHD9   .B..*
+00F87FD0      +7D0  C3E2C3E7 01000000 00F87FE4 00000000 *CSCX.....8"U....*
+00F87FE0      +7E0  00000000 807D6200 C4C2C4C7 C1C4D4E3 *.....'..DBDGADMT*
+00F87FF0      +7F0  15C22D00 C3E2C3E7 01000000 00F88008 *.B..CSCX.....8..*
+00F88000      +800  00000000 00000000 00000000 E2E2C8C4 *............SSHD*
+00F88010      +810  F2404040 15C22E00 C3E2C3E7 01000000 *2   .B..CSCX....*
+00F88020      +820  00F8802C 00000000 00000000 00000000 *.8..............*
+00F88030      +830  E9F6F7F8 F5F94040 15C22F00 C3E2C3E7 *Z67859  .B..CSCX*
+00F88040      +840  01000000 00F88050 00000000 00000000 *.....8.&........*
+00F88050      +850  807A9DC0 C3E7E9F7 F9F3F7F6 15C23000 *.:.{CXZ79376.B..*
+00F88060      +860  C3E2C3E7 01000000 00F88074 00000000 *CSCX.....8......*
+00F88070      +870  00000000 00000000 E9F6F9F1 F7F64040 *........Z69176  *
+00F88080      +880  15C23100 C3E2C3E7 01000000 00F88098 *.B..CSCX.....8.q*
+00F88090      +890  00000000 00000000 00000000 C9C2D4F0 *............IBM0*
+00F880A0      +8A0  F0F0F1F9 15C23200 C3E2C3E7 01000000 *0019.B..CSCX....*
+00F880B0      +8B0  00F880BC 00000000 00000000 00000000 *.8..............*
+00F880C0      +8C0  E2E2C8C4 F4404040 15C23300 C3E2C3E7 *SSHD4   .B..CSCX*
+00F880D0      +8D0  01000000 00F880E0 00000000 00000000 *.....8.\........*
+00F880E0      +8E0  00000000 C9C2D4F0 F0F0F1F1 15C23400 *....IBM00011.B..*
+00F880F0      +8F0  C3E2C3E7 01000000 00F88104 00000000 *CSCX.....8a.....*
+00F88100      +900  40404040 00000000 C2D7E7C1 E2404040 *    ....BPXAS   *
+00F88110      +910  15C23500 C3E2C3E7 01000000 00F88128 *.B..CSCX.....8a.*
+00F88120      +920  00000000 40404040 00000000 C2D7E7C1 *....    ....BPXA*
+00F88130      +930  E2404040 15C23600 C3E2C3E7 01000000 *S   .B..CSCX....*
+00F88140      +940  00F8814C 00000000 00000000 00000000 *.8a<............*
+00F88150      +950  E9F6F7F8 F5F9F640 15C23700 C3E2C3E7 *Z678596 .B..CSCX*
+00F88160      +960  01000000 00F88170 00000000 00000000 *.....8a.........*
+00F88170      +970  00000000 C9C2D4F0 F0F0F1F2 15C23800 *....IBM00012.B..*
+00F88180      +980  C3E2C3E7 01000000 00F88194 00000000 *CSCX.....8am....*
+00F88190      +990  00000000 00000000 E2E2C8C4 F2404040 *........SSHD2   *
+00F881A0      +9A0  15C23900 C3E2C3E7 01000000 00F881B8 *.B..CSCX.....8a.*
+00F881B0      +9B0  00000000 00000000 00000000 E2E2C8C4 *............SSHD*
+00F881C0      +9C0  F7404040 15C23A00 C3E2C3E7 01000000 *7   .B..CSCX....*
+00F881D0      +9D0  00F881DC 00000000 40404040 00000000 *.8a.....    ....*
+00F881E0      +9E0  C2D7E7C1 E2404040 15C23B00 C3E2C3E7 *BPXAS   .B..CSCX*
+00F881F0      +9F0  01000000 00F88200 00000000 00000000 *.....8b.........*
+00F88200      +A00  00000000 E2E2C8C4 F7404040 15C23C00 *....SSHD7   .B..*
+00F88210      +A10  C3E2C3E7 01000000 00F88224 00000000 *CSCX.....8b.....*
+00F88220      +A20  00000000 00000000 C9C2D4F0 F0F0F1F3 *........IBM00013*
+00F88230      +A30  15C23D00 C3E2C3E7 01000000 00F88248 *.B..CSCX.....8b.*
+00F88240      +A40  00000000 40404040 00000000 C2D7E7C1 *....    ....BPXA*
+00F88250      +A50  E2404040 15C23E00 C3E2C3E7 01000000 *S   .B..CSCX....*
+00F88260      +A60  00F8826C 00000000 40404040 00000000 *.8b%....    ....*
+00F88270      +A70  C2D7E7C1 E2404040 15C23F00 C3E2C3E7 *BPXAS   .B..CSCX*
+00F88280      +A80  01000000 00F88290 00000000 00000000 *.....8b.........*
+00F88290      +A90  00000000 40404040 40404040 15C24000 *....        .B .*
+00F882A0      +AA0  C3E2C3E7 01000000 00F882B4 00000000 *CSCX.....8b.....*
+00F882B0      +AB0  00000000 00000000 40404040 40404040 *........        *
+00F882C0      +AC0  15C24100 C3E2C3E7 01000000 00F882D8 *.B..CSCX.....8bQ*
+00F882D0      +AD0  00000000 00000000 00000000 40404040 *............    *
+00F882E0      +AE0  40404040 15C24200 C3E2C3E7 01000000 *    .B..CSCX....*
+00F882F0      +AF0  00F882FC 00000000 00000000 00000000 *.8b.............*
+00F88300      +B00  E9F6F8F9 F5F2F540 15C24300 C3E2C3E7 *Z689525 .B..CSCX*
+00F88310      +B10  01000000 00F88320 00000000 40404040 *.....8c.....    *
+00F88320      +B20  00000000 C2D7E7C1 E2404040 15C24400 *....BPXAS   .B..*
+00F88330      +B30  C3E2C3E7 01000000 00F88344 00000000 *CSCX.....8c.....*
+00F88340      +B40  00000000 00000000 C9C2D4F0 F0F0F1F7 *........IBM00017*
+00F88350      +B50  15C24500 C3E2C3E7 01000000 00F88368 *.B..CSCX.....8c.*
+00F88360      +B60  00000000 00000000 00000000 E9F6F9F7 *............Z697*
+00F88370      +B70  F3F64040 15C24600 C3E2C3E7 01000000 *36  .B..CSCX....*
+00F88380      +B80  00F8838C 00000000 00000000 00000000 *.8c.............*
+00F88390      +B90  E9F7F5F1 F8F74040 15C24700 C3E2C3E7 *Z75187  .B..CSCX*
+00F883A0      +BA0  01000000 00F883B0 00000000 00000000 *.....8c.........*
+00F883B0      +BB0  00000000 E2E2C8C4 F4404040 15C24800 *....SSHD4   .B..*
+00F883C0      +BC0  C3E2C3E7 01000000 00F883D4 00000000 *CSCX.....8cM....*
+00F883D0      +BD0  00000000 00000000 C9C2D4F0 F0F0F1F1 *........IBM00011*
+00F883E0      +BE0  15C24900 C3E2C3E7 01000000 00F883F8 *.B..CSCX.....8c8*
+00F883F0      +BF0  00000000 40404040 00000000 C2D7E7C1 *....    ....BPXA*
+00F88400      +C00  E2404040 15C24A00 C3E2C3E7 01000000 *S   .B¢.CSCX....*
+00F88410      +C10  00F8841C 00000000 00000000 00000000 *.8d.............*
+00F88420      +C20  C9C2D4F0 F0F0F140 15C24B00 C3E2C3E7 *IBM0001 .B..CSCX*
+00F88430      +C30  01000000 00F88440 00000000 00000000 *.....8d ........*
+00F88440      +C40  00000000 E9F6F9F7 F3F6F340 15C24C00 *....Z697363 .B<.*
+00F88450      +C50  C3E2C3E7 01000000 00F88464 00000000 *CSCX.....8d.....*
+00F88460      +C60  40404040 00000000 C2D7E7C1 E2404040 *    ....BPXAS   *
+00F88470      +C70  15C24D00 C3E2C3E7 01000000 00F88488 *.B(.CSCX.....8dh*
+00F88480      +C80  00000000 40404040 00000000 C2D7E7C1 *....    ....BPXA*
+00F88490      +C90  E2404040 15C24E00 C3E2C3E7 01000000 *S   .B+.CSCX....*
+00F884A0      +CA0  00F884AC 00000000 40404040 00000000 *.8d.....    ....*
+00F884B0      +CB0  C2D7E7C1 E2404040 15C24F00 C3E2C3E7 *BPXAS   .B|.CSCX*
+00F884C0      +CC0  01000000 00F884D0 00000000 40404040 *.....8d}....    *
+00F884D0      +CD0  00000000 C2D7E7C1 E2404040 15C25000 *....BPXAS   .B&.*
+00F884E0      +CE0  C3E2C3E7 01000000 00F884F4 00000000 *CSCX.....8d4....*
+00F884F0      +CF0  40404040 00000000 C2D7E7C1 E2404040 *    ....BPXAS   *
+00F88500      +D00  15C25100 C3E2C3E7 01000000 00F88518 *.B..CSCX.....8e.*
+00F88510      +D10  00000000 00000000 00000000 C9C2D4F0 *............IBM0*
+00F88520      +D20  F0F0F1F9 15C25200 C3E2C3E7 01000000 *0019.B..CSCX....*
+00F88530      +D30  00F8853C 00000000 00000000 00000000 *.8e.............*
+00F88540      +D40  C9C2D4F0 F0F0F140 15C25300 C3E2C3E7 *IBM0001 .B..CSCX*
+00F88550      +D50  01000000 00F88560 00000000 40404040 *.....8e-....    *
+00F88560      +D60  00000000 C2D7E7C1 E2404040 15C25400 *....BPXAS   .B..*
+00F88570      +D70  C3E2C3E7 01000000 00F88584 00000000 *CSCX.....8ed....*
+00F88580      +D80  40404040 00000000 C2D7E7C1 E2404040 *    ....BPXAS   *
+00F88590      +D90  15C25500 C3E2C3E7 01000000 00F885A8 *.B..CSCX.....8ey*
+00F885A0      +DA0  00000000 00000000 00000000 E9F6F9F7 *............Z697*
+00F885B0      +DB0  F3F6F240 15C25600 C3E2C3E7 01000000 *362 .B..CSCX....*
+00F885C0      +DC0  00F885CC 00000000 40404040 00000000 *.8e.....    ....*
+00F885D0      +DD0  C2D7E7C1 E2404040 15C25700 C3E2C3E7 *BPXAS   .B..CSCX*
+00F885E0      +DE0  01000000 00F885F0 00000000 40404040 *.....8e0....    *
+00F885F0      +DF0  00000000 C2D7E7C1 E2404040 15C25800 *....BPXAS   .B..*
+00F88600      +E00  C3E2C3E7 01000000 00F88614 00000000 *CSCX.....8f.....*
+00F88610      +E10  40404040 00000000 C2D7E7C1 E2404040 *    ....BPXAS   *
+00F88620      +E20  15C25900 C3E2C3E7 01000000 00F88638 *.B..CSCX.....8f.*
+00F88630      +E30  00000000 00000000 00000000 E2E2C8C4 *............SSHD*
+00F88640      +E40  F5404040 15C25A00 C3E2C3E7 01000000 *5   .B!.CSCX....*
+00F88650      +E50  00F8865C 00000000 00000000 00000000 *.8f*............*
+00F88660      +E60  E9F6F6F9 F7F0F140 15C25B00 C3E2C3E7 *Z669701 .B$.CSCX*
+00F88670      +E70  01000000 00F88680 00000000 00000000 *.....8f.........*
+00F88680      +E80  00000000 E9F6F7F9 F4F4F840 15C25C00 *....Z679448 .B*.*
+00F88690      +E90  C3E2C3E7 01000000 00F886A4 00000000 *CSCX.....8fu....*
+00F886A0      +EA0  00000000 00000000 E9F6F8F9 F5F2F540 *........Z689525 *
+00F886B0      +EB0  15C25D00 C3E2C3E7 01000000 00F886C8 *.B).CSCX.....8fH*
+00F886C0      +EC0  00000000 40404040 00000000 C2D7E7C1 *....    ....BPXA*
+00F886D0      +ED0  E2404040 15C25E00 C3E2C3E7 01000000 *S   .B;.CSCX....*
+00F886E0      +EE0  00F886EC 00000000 40404040 00000000 *.8f.....    ....*
+00F886F0      +EF0  C2D7E7C1 E2404040 15C25F00 C3E2C3E7 *BPXAS   .B^.CSCX*
+00F88700      +F00  01000000 00F88710 00000000 40404040 *.....8g.....    *
+00F88710      +F10  00000000 C2D7E7C1 E2404040 15C26000 *....BPXAS   .B-.*
+00F88720      +F20  C3E2C3E7 01000000 00F88734 00000000 *CSCX.....8g.....*
+00F88730      +F30  40404040 00000000 C2D7E7C1 E2404040 *    ....BPXAS   *
+00F88740      +F40  15C26100 C3E2C3E7 01000000 00F88758 *.B/.CSCX.....8g.*
+00F88750      +F50  00000000 40404040 00000000 C2D7E7C1 *....    ....BPXA*
+00F88760      +F60  E2404040 15C26200 C3E2C3E7 01000000 *S   .B..CSCX....*
+00F88770      +F70  00F8877C 00000000 40404040 00000000 *.8g@....    ....*
+00F88780      +F80  C2D7E7C1 E2404040 15C26300 C3E2C3E7 *BPXAS   .B..CSCX*
+00F88790      +F90  01000000 00F887A0 00000000 00000000 *.....8g.........*
+00F887A0      +FA0  00000000 C9D4E2F1 F5D4F1F1 15C26400 *....IMS15M11.B..*
+00F887B0      +FB0  C3E2C3E7 01000000 00F887C4 00000000 *CSCX.....8gD....*
+00F887C0      +FC0  00000000 00000000 E9F6F7F2 F7F54040 *........Z67275  *
+00F887D0      +FD0  15C26500 C3E2C3E7 01000000 00F887E8 *.B..CSCX.....8gY*
+00F887E0      +FE0  00000000 00000000 00000000 E2E2C8C4 *............SSHD*
+00F887F0      +FF0  F9404040 15C26600 C3E2C3E7 01000000 *9   .B..CSCX....*
+
+         Event 1 CSECT LOANCALC GPR 10 (Address 01E19C00)
+01E19C00            E2E5E3E7 014FF674 0299B000 81480228 *SVTX.|6..r..a...*
+01E19C10       +10  81480790 814FCE18 814FDD76 814FDDCC *a...a|..a|..a|..*
+01E19C20       +20  814FDDDA 810C7200 81480990 814FF5AA *a|..a...a...a|5.*
+01E19C30       +30  03993B00 00859709 84C6A8CC 00C80000 *.r...ep.dFy..H..*
+01E19C40       +40  00000000 00000000 817307D8 01777BB0 *........a..Q..#.*
+01E19C50       +50  025952A0 00000612 02594058 00000E94 *.......... ....m*
+01E19C60       +60  02595000 00000018 01FF0004 00000000 *..&.............*
+01E19C70       +70  00000400 0272C300 005E56C8 0391A330 *......C..;.H.jt.*
+01E19C80       +80  00000022 002D0019 00000009 02225000 *..............&.*
+01E19C90       +90  00000001 002D0019 00000000 00F94FA8 *.............9|y*
+01E19CA0       +A0  0260DB00 02973060 017565F6 8175B4F0 *.-...p.-...6a..0*
+01E19CB0       +B0  80000100 00000001 00000000 00000000 *................*
+01E19CC0       +C0  00000000 00000000 00000000 00000000 *................*
+01E19CD0       +D0  01000003 00025C00 02594000 00000000 *......*... .....*
+01E19CE0       +E0  00A50025 07430006 00000000 00000000 *.v..............*
+01E19CF0       +F0  00000000 02728A80 000000A5 00000012 *...........v....*
+01E19D00      +100  0000775C 00000024 000000A5 029A8B58 *...*.......v....*
+01E19D10      +110  00000001 00000000 00000000 00000000 *................*
+01E19D20      +120  0299A800 00000004 0299A000 00000000 *.ry......r......*
+01E19D30      +130  00000000 00000000 00000000 00000000 *................*
+01E19D40      +140  00000000 00000000 00000000 00000000 *................*
+01E19D50      +150  01481CC0 017566F8 017567E8 00000000 *...{...8...Y....*
+01E19D60      +160  F3F9F3F1 01E3EA60 00000000 02728AC0 *3931.T.-.......{*
+01E19D70      +170  00000000 00000000 00000000 00000000 *................*
+         Lines 01E19D80-01E19DD0 (X'60' bytes) same as above
+01E19DE0      +1E0  00000000 00000000 00000000 81751B12 *............a...*
+01E19DF0      +1F0  81751AE8 0275B008 01A31138 00000000 *a..Y.....t......*
+01E19E00      +200  02BF943D 0366D158 0000005B 007D0055 *..m...J....$.'..*
+01E19E10      +210  00000000 00000000 01060200 10000000 *................*
+01E19E20      +220  00000000 00000000 00000000 00000000 *................*
+01E19E30      +230  00000000 00000000 00000000 00000000 *................*
+01E19E40      +240  00000000 00000000 807EEC80 00000000 *.........=......*
+01E19E50      +250  01000000 00000000 00000000 00020000 *................*
+01E19E60      +260  00000000 00000000 00000000 00000000 *................*
+01E19E70      +270  01482D08 00000000 00000000 00000000 *................*
+01E19E80      +280  00000000 00000000 00000000 00000000 *................*
+         Lines 01E19E90-01E19EA0 (X'20' bytes) same as above
+01E19EB0      +2B0  00000000 02728BC0 00000000 00000000 *.......{........*
+01E19EC0      +2C0  00000000 00000000 00000000 00000000 *................*
+         Lines 01E19ED0-01E19EF0 (X'30' bytes) same as above
+01E19F00      +300  0020D47C 03CDD038 00000008 002D0019 *..M@..}.........*
+01E19F10      +310  00000000 00000000 00000000 00000000 *................*
+         Lines 01E19F20-01E19FF0 (X'E0' bytes) same as above
+01E1A000      +400  055DC87B 03CE5798 0000001D 002D0019 *.)H#...q........*
+01E1A010      +410  00000000 00000000 00000000 00000000 *................*
+         Lines 01E1A020-01E1A1F0 (X'1E0' bytes) same as above
+01E1A200      +600  C9C5C1E5 E2E5E3E7 F0F561F0 F261F2F2 *IEAVSVTX05/02/22*
+01E1A210      +610  C8C2C2F7 F7C5F040 D6D7E9C1 000E0000 *HBB77E0 OPZA....*
+01E1A220      +620  00000000 00000000 00000000 00000000 *................*
+         Lines 01E1A230-01E1A280 (X'60' bytes) same as above
+01E1A290      +690  00000000 80440000 00000000 00000000 *................*
+01E1A2A0      +6A0  00000000 00000000 00000000 00000000 *................*
+         Lines 01E1A2B0-01E1A310 (X'70' bytes) same as above
+01E1A320      +720  00000000 00000000 00000000 0E000000 *................*
+01E1A330      +730  00000000 00000000 00000000 00000000 *................*
+         Lines 01E1A340-01E1ABF0 (X'8C0' bytes) same as above
+
+         Event 1 CSECT LOANCALC GPR 3 (Address 1B17A000)
+1B17A000            00000000 00200008 E9D3C4C1 E8F7C240 *........ZLDAY7B *
+1B17A010       +10  E9D3C4C1 E8F7C240 40404000 02000192 *ZLDAY7B    ....k*
+1B17A020       +20  40404040 40404040 00000000 00000000 *        ........*
+1B17A030       +30  00000000 00000000 00000000 807FB790 *............."..*
+1B17A040       +40  C7D64040 40404040 00000000 00000000 *GO      ........*
+1B17A050       +50  00000000 00000000 00000000 00000000 *................*
+         Lines 1B17A060-1B17A0C0 (X'70' bytes) same as above
+1B17A0D0       +D0  00040000 1B179100 C3E2C3C2 00FA4940 *......j.CSCB... *
+1B17A0E0       +E0  00000000 00000000 00000000 40404040 *............    *
+1B17A0F0       +F0  00000000 00000000 00000000 00000000 *................*
+1B17A100      +100  1B16FE00 04200008 C4C2C4C7 D4E2E3D9 *........DBDGMSTR*
+1B17A110      +110  C4C2C4C7 D4E2E3D9 40404000 020000FF *DBDGMSTR   .....*
+1B17A120      +120  C9C5C6D7 D9D6C340 C4C2C4C7 D4E2E3D9 *IEFPROC DBDGMSTR*
+1B17A130      +130  6BC1E2C3 00000000 7EE8C5E2 807FEB38 *,ASC....=YES."..*
+1B17A140      +140  00404040 40404040 00000000 00000000 *.       ........*
+1B17A150      +150  40404040 40404040 40404040 40404040 *                *
+         Lines 1B17A160-1B17A190 (X'40' bytes) same as above
+1B17A1A0      +1A0  40404040 00000000 00000000 00000000 *    ............*
+1B17A1B0      +1B0  00000000 48000000 E000C000 00000000 *........\.{.....*
+1B17A1C0      +1C0  00000000 00000000 00000000 00000000 *................*
+1B17A1D0      +1D0  00050000 1B176300 C3E2C3C2 00FA4964 *........CSCB....*
+1B17A1E0      +1E0  C4C2C4C7 D4E2E3D9 00000000 40404040 *DBDGMSTR....    *
+1B17A1F0      +1F0  1A28AA80 E2F0E6F1 40404040 00000000 *....S0W1    ....*
+1B17A200      +200  15C22900 04200008 C4C2C4C7 C4C2D4F1 *.B......DBDGDBM1*
+1B17A210      +210  C4C2C4C7 C4C2D4F1 40404000 020000E7 *DBDGDBM1   ....X*
+1B17A220      +220  C9C5C6D7 D9D6C340 C4C2C4C7 C4C2D4F1 *IEFPROC DBDGDBM1*
+1B17A230      +230  6BC1E2C3 00000000 7EE8C5E2 807FEB38 *,ASC....=YES."..*
+1B17A240      +240  00404040 40404040 00000000 00000000 *.       ........*
+1B17A250      +250  40404040 40404040 40404040 40404040 *                *
+         Lines 1B17A260-1B17A290 (X'40' bytes) same as above
+1B17A2A0      +2A0  40404040 00000000 00000000 00000000 *    ............*
+1B17A2B0      +2B0  00000000 48000000 E000C000 00000000 *........\.{.....*
+1B17A2C0      +2C0  00000000 00000000 00000000 00000000 *................*
+1B17A2D0      +2D0  00050000 1B16FE00 C3E2C3C2 00FA4988 *........CSCB...h*
+1B17A2E0      +2E0  C4C2C4C7 C4C2D4F1 00000000 40404040 *DBDGDBM1....    *
+1B17A2F0      +2F0  1A281BF0 E2F0E6F1 40404040 00000000 *...0S0W1    ....*
+1B17A300      +300  1B170500 982000C8 E9F6F8F8 F2F14040 *....q..HZ68821  *
+1B17A310      +310  C9E9E4C6 D7D9D6C3 00000000 010000A7 *IZUFPROC.......x*
+1B17A320      +320  00000000 00000000 00000000 00000000 *................*
+1B17A330      +330  00000000 00000000 00000000 807FE9A0 *............."Z.*
+1B17A340      +340  00000000 00000000 00000000 00000000 *................*
+         Lines 1B17A350-1B17A3C0 (X'80' bytes) same as above
+1B17A3D0      +3D0  00050000 1B179B00 C3E2C3C2 00FA49AC *........CSCB....*
+1B17A3E0      +3E0  00000000 00000000 00000000 00000000 *................*
+1B17A3F0      +3F0  00000000 00000000 00000000 00000000 *................*
+1B17A400      +400  1B17C900 982000C8 E9F7F7F6 F6F84040 *..I.q..HZ77668  *
+1B17A410      +410  C9E9E4C6 D7D9D6C3 00000000 01000273 *IZUFPROC........*
+1B17A420      +420  00000000 00000000 00000000 00000000 *................*
+1B17A430      +430  00000000 00000000 00000000 807FE9A0 *............."Z.*
+1B17A440      +440  00000000 00000000 00000000 00000000 *................*
+         Lines 1B17A450-1B17A4C0 (X'80' bytes) same as above
+1B17A4D0      +4D0  00050000 15C24B00 C3E2C3C2 00FA49D0 *.....B..CSCB...}*
+1B17A4E0      +4E0  00000000 00000000 00000000 00000000 *................*
+1B17A4F0      +4F0  00000000 00000000 00000000 00000000 *................*
+1B17A500      +500  1B178900 00200008 E9F6F9F6 F6F34040 *..i.....Z69663  *
+1B17A510      +510  E9F6F9F6 F6F34040 40404000 05000215 *Z69663     .....*
+1B17A520      +520  40404040 40404040 00000000 00000000 *        ........*
+1B17A530      +530  00000000 00000000 00000000 807FB790 *............."..*
+1B17A540      +540  E2E3C5D7 F1404040 00000000 00000000 *STEP1   ........*
+1B17A550      +550  00000000 00000000 00000000 00000000 *................*
+         Lines 1B17A560-1B17A5C0 (X'70' bytes) same as above
+1B17A5D0      +5D0  00040000 1B17C400 C3E2C3C2 00FA49F4 *......D.CSCB...4*
+1B17A5E0      +5E0  00000000 00000000 00000000 40404040 *............    *
+1B17A5F0      +5F0  00000000 00000000 00000000 00000000 *................*
+1B17A600      +600  1B177C00 982000C8 E9F7F6F9 F5F94040 *..@.q..HZ76959  *
+1B17A610      +610  C9E9E4C6 D7D9D6C3 00000000 010000AB *IZUFPROC........*
+1B17A620      +620  00000000 00000000 00000000 00000000 *................*
+1B17A630      +630  00000000 00000000 00000000 807FE9A0 *............."Z.*
+1B17A640      +640  00000000 00000000 00000000 00000000 *................*
+         Lines 1B17A650-1B17A6C0 (X'80' bytes) same as above
+1B17A6D0      +6D0  00050000 1B179E00 C3E2C3C2 00FA4A18 *........CSCB..¢.*
+1B17A6E0      +6E0  00000000 00000000 00000000 00000000 *................*
+1B17A6F0      +6F0  00000000 00000000 00000000 00000000 *................*
+1B17A700      +700  15C23E00 00200008 C3E7E9F8 F8F3F5F7 *.B......CXZ88357*
+1B17A710      +710  C3E7E9F8 F8F3F5F7 404040FE 02000067 *CXZ88357   .....*
+1B17A720      +720  C3C9C3E2 40404040 00000000 00000000 *CICS    ........*
+1B17A730      +730  00000000 00000000 00000000 807FB790 *............."..*
+1B17A740      +740  C3F4E940 40404040 00000000 00000000 *C4Z     ........*
+1B17A750      +750  00000000 00000000 00000000 00000000 *................*
+         Lines 1B17A760-1B17A7C0 (X'70' bytes) same as above
+1B17A7D0      +7D0  00040000 15C28D00 C3E2C3C2 00FA4A3C *.....B..CSCB..¢.*
+1B17A7E0      +7E0  00000000 00000000 00000000 40404040 *............    *
+1B17A7F0      +7F0  00000000 00000000 00000000 00000000 *................*
+1B17A800      +800  1B17A900 982000C8 E9F6F7F4 F3F74040 *..z.q..HZ67437  *
+1B17A810      +810  C9E9E4C6 D7D9D6C3 00000000 01000127 *IZUFPROC........*
+1B17A820      +820  00000000 00000000 00000000 00000000 *................*
+1B17A830      +830  00000000 00000000 00000000 807FE9A0 *............."Z.*
+1B17A840      +840  00000000 00000000 00000000 00000000 *................*
+         Lines 1B17A850-1B17A8C0 (X'80' bytes) same as above
+1B17A8D0      +8D0  00050000 1B177C00 C3E2C3C2 00FA4A60 *......@.CSCB..¢-*
+1B17A8E0      +8E0  00000000 00000000 00000000 00000000 *................*
+1B17A8F0      +8F0  00000000 00000000 00000000 00000000 *................*
+1B17A900      +900  1B16FA00 982000C8 E9F8F3F0 F7F44040 *....q..HZ83074  *
+1B17A910      +910  C4C2D7D9 D6C3C4C7 00000000 0100011E *DBPROCDG........*
+1B17A920      +920  00000000 00000000 00000000 00000000 *................*
+1B17A930      +930  00000000 00000000 00000000 807FE9A0 *............."Z.*
+1B17A940      +940  00000000 00000000 00000000 00000000 *................*
+         Lines 1B17A950-1B17A9C0 (X'80' bytes) same as above
+1B17A9D0      +9D0  00050000 1B17A800 C3E2C3C2 00FA4A84 *......y.CSCB..¢d*
+1B17A9E0      +9E0  00000000 00000000 00000000 00000000 *................*
+1B17A9F0      +9F0  00000000 00000000 00000000 00000000 *................*
+1B17AA00      +A00  1B179200 00200008 E2E2C8C4 F9404040 *..k.....SSHD9   *
+1B17AA10      +A10  E2E2C8C4 F9404040 40404000 0500015E *SSHD9      ....;*
+1B17AA20      +A20  40404040 40404040 00000000 00000000 *        ........*
+1B17AA30      +A30  00000000 00000000 00000000 807FB790 *............."..*
+1B17AA40      +A40  5CD6D4E5 E2C5E740 00000000 00000000 **OMVSEX ........*
+1B17AA50      +A50  00000000 00000000 00000000 00000000 *................*
+         Lines 1B17AA60-1B17AAC0 (X'70' bytes) same as above
+1B17AAD0      +AD0  00040000 1B179D00 C3E2C3C2 00FA4AA8 *........CSCB..¢y*
+1B17AAE0      +AE0  00000000 00000000 00000000 40404040 *............    *
+1B17AAF0      +AF0  00000000 00000000 00000000 00000000 *................*
+1B17AB00      +B00  15C26400 00200008 C9E7E9F7 F8F5F8F9 *.B......IXZ78589*
+1B17AB10      +B10  C9E7E9F7 F8F5F8F9 40404000 0200004D *IXZ78589   ....(*
+1B17AB20      +B20  D9C5C7C9 D6D54040 00000000 00000000 *REGION  ........*
+1B17AB30      +B30  00000000 00000000 00000000 807FB790 *............."..*
+1B17AB40      +B40  C9D4E2D4 D7F6F9F0 00000000 00000000 *IMSMP690........*
+1B17AB50      +B50  00000000 00000000 00000000 00000000 *................*
+         Lines 1B17AB60-1B17ABC0 (X'70' bytes) same as above
+1B17ABD0      +BD0  00040000 15C23700 C3E2C3C2 00FA4ACC *.....B..CSCB..¢.*
+1B17ABE0      +BE0  00000000 00000000 00000000 40404040 *............    *
+1B17ABF0      +BF0  00000000 00000000 00000000 00000000 *................*
+1B17AC00      +C00  1B177800 00200008 E9F7F7F6 F6F84040 *........Z77668  *
+1B17AC10      +C10  E9F7F7F6 F6F84040 40404000 05000205 *Z77668     .....*
+1B17AC20      +C20  40404040 40404040 00000000 00000000 *        ........*
+1B17AC30      +C30  00000000 00000000 00000000 807FB790 *............."..*
+1B17AC40      +C40  E2E3C5D7 F1404040 00000000 00000000 *STEP1   ........*
+1B17AC50      +C50  00000000 00000000 00000000 00000000 *................*
+         Lines 1B17AC60-1B17ACC0 (X'70' bytes) same as above
+1B17ACD0      +CD0  00040000 1B179200 C3E2C3C2 00FA4AF0 *......k.CSCB..¢0*
+1B17ACE0      +CE0  00000000 00000000 00000000 40404040 *............    *
+1B17ACF0      +CF0  00000000 00000000 00000000 00000000 *................*
+1B17AD00      +D00  00000000 00200008 E9F7F7F6 F6F8F140 *........Z776681 *
+1B17AD10      +D10  E9F7F7F6 F6F8F140 40404000 05000387 *Z776681    ....g*
+1B17AD20      +D20  40404040 40404040 00000000 00000000 *        ........*
+1B17AD30      +D30  00000000 00000000 00000000 007FB790 *............."..*
+1B17AD40      +D40  5CD6D4E5 E2C5E740 00000000 00000000 **OMVSEX ........*
+1B17AD50      +D50  00000000 00000000 00000000 00000000 *................*
+         Lines 1B17AD60-1B17ADC0 (X'70' bytes) same as above
+1B17ADD0      +DD0  00040000 1B17A000 C3E2C3C2 00FA4B14 *........CSCB....*
+1B17ADE0      +DE0  00000000 00000000 00000000 40404040 *............    *
+1B17ADF0      +DF0  00000000 00000000 00000000 00000000 *................*
+1B17AE00      +E00  1B176300 04200008 C9E9E4E2 E5D9F140 *........IZUSVR1 *
+1B17AE10      +E10  C9E9E4E2 E5D9F140 40404001 0200008A *IZUSVR1    .....*
+1B17AE20      +E20  E9D6E2D4 C6404040 C9E9E4E2 E5D9F140 *ZOSMF   IZUSVR1 *
+1B17AE30      +E30  40404040 00000000 40404040 807FEB38 *    ....    ."..*
+1B17AE40      +E40  00404040 40404040 00000000 00000000 *.       ........*
+1B17AE50      +E50  40404040 40404040 40404040 40404040 *                *
+         Lines 1B17AE60-1B17AE90 (X'40' bytes) same as above
+1B17AEA0      +EA0  40404040 00000000 00000000 00000000 *    ............*
+1B17AEB0      +EB0  00000000 84280000 E000C000 00000000 *....d...\.{.....*
+1B17AEC0      +EC0  0300000D 0300000D C9E2C6E3 96A23748 *........ISFTos..*
+1B17AED0      +ED0  00050000 1B17CA00 C3E2C3C2 00FA4B38 *........CSCB....*
+1B17AEE0      +EE0  C9E9E4E2 E5D9F140 00000000 40404040 *IZUSVR1 ....    *
+1B17AEF0      +EF0  1A3BA0F0 E2F0E6F1 40404040 00000000 *...0S0W1    ....*
+1B17AF00      +F00  15C24600 00200008 E2E2C8C4 F3404040 *.B......SSHD3   *
+1B17AF10      +F10  E2E2C8C4 F3404040 40404000 050002AA *SSHD3      .....*
+1B17AF20      +F20  40404040 40404040 00000000 00000000 *        ........*
+1B17AF30      +F30  00000000 00000000 00000000 807FB790 *............."..*
+1B17AF40      +F40  E2E3C5D7 F1404040 00000000 00000000 *STEP1   ........*
+1B17AF50      +F50  00000000 00000000 00000000 00000000 *................*
+         Lines 1B17AF60-1B17AFC0 (X'70' bytes) same as above
+1B17AFD0      +FD0  00040000 152EEA00 C3E2C3C2 00FA4B5C *........CSCB...**
+1B17AFE0      +FE0  00000000 00000000 00000000 40404040 *............    *
+1B17AFF0      +FF0  00000000 00000000 00000000 00000000 *................*
+
+         Event 1 CSECT LOANCALC GPR 12 (Address 40008D5E)
+         Address range 40008D5E-40009D5D invalid
+
+
+<H1> A B E N D   J O B   I N F O R M A T I O N
+
+
+Abend Job Information:
+
+  Abend Date. . . . . . . . : 2026/12/03
+  Abend Time. . . . . . . . : 17:34:41
+  System Name . . . . . . . : S0W1
+  Job Type. . . . . . . . . : Batch
+  Job ID. . . . . . . . . . : JOB05110
+  Job Name. . . . . . . . . : ZLDAY7B
+  Job Step Name . . . . . . : GO
+  ASID. . . . . . . . . . . : 192
+  Abend TCB Address . . . . : 007B0A10
+  Job Execution Class . . . : A
+  Region Size . . . . . . . : 1M
+  EXEC Program Name . . . . : LOANCALC
+  User ID . . . . . . . . . : Z67944
+  Accounting Information. . : n/a
+
+  Data Sets:
+
+    DDname   Data Set or Path Name
+    -------- --------------------------------------------
+    STEPLIB  Z67944.LOAD
+
+Event-Related Application Programs:
+
+  The following list of event-related application programs is sorted by module
+  link-edit date/time and program compilation date/time in reverse chronological
+  order.
+
+  Module   Link-Edit           Program  Compilation         Module
+  Name     Date       Time     Name     Date       Time     SSI
+  -------- ---------- -------- -------- ---------- -------- --------
+  LOANCALC 2026/12/03 17:34:40 LOANCALC 2026/12/03 n/a      n/a
+
+Point Of Failure LINKEDIT Map:
+
+  Address  Offset   Length   Type   Date       Time     RMODE AMODE Language Name
+  -------- -------- -------- ------ ---------- -------- ----- ----- -------- --------
+  00008D58        0      2A8 MODULE 2026/12/03 17:34:40       24             LOANCALC
+  00008D58        0      2A5 CSECT  2026/12/03          24    24    ASM      LOANCALC
+
+Execution Environment:
+
+  Operating System. . . . . : z/OS V3R1M0
+  Data Facility Product . . : DFSMS z/OS V3R1M0
+  Job Entry Subsystem . . . : JES2
+  Language Environment. . . : n/a
+  CPU Model . . . . . . . . : 3931 (z16)
+
+
+<H1> O P T I O N S
+
+
+Options in Effect:
+
+  Detail(Medium)
+  NoErrorHandler
+  Language(ENU)
+  NoLocale
+  MaxMiniDumpPages(4096) - not exceeded
+  NoDup(CICSfast(5),NoIncludeExecCicsDump) - not a duplicate
+  NoDup(ImageFast(5)) - not a duplicate
+  NoDup(Normal(24),NoJobname) - not a duplicate
+  NoPermitLangx
+  PreferredFormattingWidth(80)
+  NoPrintInactiveCOBOL
+  RetainDump(Auto)
+  Source
+  SpinIDIREPRT
+  StoragePrintLimit(256K) - not exceeded
+  SystemWidePreferred(StorageAreas(Hex))
+
+  Data Sets:
+
+    The following Fault Analyzer data set or path names were either
+    preallocated, specified via DataSets options, or provided as defaults.
+
+    DDname   Data Set or Path Name
+    -------- --------------------------------------------
+    IDIDOC   ISM402.SIDIDOC1
+    IDIHIST  NULLFILE
+    IDIMAPS  ISM402.SIDIMAPS
+    IDIVSENU ISM402.IDIVSENU
+
+
+Fault Analyzer was invoked via the MVS IEAVTABX exit (IDIXDCAP). Its execution
+time was 2.98 seconds. It used 0.06 CPU seconds and 0.84 megabytes of allocated
+storage.
+
+End of Fault Analyzer report (2026/12/03 17:34:44).
+

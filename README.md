@@ -1,8 +1,22 @@
-# z/OS Connect & IMS Systems Programmer Lab
+<!-- HERO:START -->
+<div align="center">
+
+<img src="docs/assets/banner.svg" alt="z/OS Connect and IMS Systems Programming Lab" width="100%">
+
+# z/OS Connect & IMS Systems Programming Lab
+
+**Build, patch, monitor and recover IMS and z/OS Connect - a hands-on systems programming lab, with real jobs run on an IBM mainframe.**
 
 <!-- BADGES:START -->
-[![CI](https://github.com/jamierowe15/zconnect-ims-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/jamierowe15/zconnect-ims-lab/actions/workflows/ci.yml) [![Day 7 self-test](https://github.com/jamierowe15/zconnect-ims-lab/actions/workflows/day7-selftest.yml/badge.svg)](https://github.com/jamierowe15/zconnect-ims-lab/actions/workflows/day7-selftest.yml) ![Real z/OS jobs](https://img.shields.io/badge/real%20z%2FOS%20jobs-6%20passed-0B6E4F) ![IBM Z Xplore](https://img.shields.io/badge/IBM%20Z%20Xplore-Concepts%20%2B%20Advanced-1F3864)
+[![CI](https://github.com/jamierowe15/zconnect-ims-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/jamierowe15/zconnect-ims-lab/actions/workflows/ci.yml) [![Day 7 self-test](https://github.com/jamierowe15/zconnect-ims-lab/actions/workflows/day7-selftest.yml/badge.svg)](https://github.com/jamierowe15/zconnect-ims-lab/actions/workflows/day7-selftest.yml) ![Real z/OS jobs](https://img.shields.io/badge/real%20z%2FOS%20jobs-6%20passed-0B6E4F) ![IBM Z Xplore](https://img.shields.io/badge/IBM%20Z%20Xplore-Concepts%20%2B%20Advanced-1F3864) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 <!-- BADGES:END -->
+
+[**Ran on a real IBM mainframe**](#ran-on-a-real-ibm-mainframe) · [**Quick start**](#quick-start) · [**Architecture**](#architecture) · [**Repository layout**](#repository-layout) · [**License**](#license)
+
+</div>
+<!-- HERO:END -->
+
+
 
 A hands-on z/OS systems programming lab focused on IBM IMS and z/OS Connect - the kind of work done by Mainframe & Database Services teams that support banking-scale transaction systems. Most of the lab runs on an ordinary Windows, Linux or Mac PC with Python and Bash, using a simulated z/OS stack; selected exercises were run on real z/OS through [IBM Z Xplore](https://www.ibm.com/z/resources/zxplore). Over seven days you install, configure, secure, patch, deploy, monitor, tune and troubleshoot IMS, z/OS Connect, CICS, MQ and Db2, then handle System Automation, Parallel Sysplex failover and Assembler dump analysis, working realistic on-call incidents end to end:
 
@@ -25,6 +39,31 @@ REST client ─▶ z/OS Connect (ZCSRV1) ─▶ IMS IMSA  (CUSTDB, transactions 
 `REQUIREMENTS.md` maps every requirement to files and tests; CI checks it on
 every pull request. Each day has a guide in `docs/` with exercises and a
 checkpoint list.
+
+<!-- GLANCE:START -->
+| 📅 **7 days** | 🖥️ **6 real z/OS jobs** | 🚨 **15 on-call drills** | ✅ **73 automated tests** |
+|:---:|:---:|:---:|:---:|
+| IMS · z/OS Connect · CICS · MQ · Db2 · SMP/E | JCL · COBOL · REXX · HLASM on IBM Z Xplore | Sysplex failover · Db2 locks · S0C7 · key rings | Linux + Windows in GitHub Actions |
+<!-- GLANCE:END -->
+
+<!-- TOC:START -->
+<details>
+<summary><b>Contents</b></summary>
+
+- [Prerequisites](#prerequisites)
+- [Ran on a real IBM mainframe](#ran-on-a-real-ibm-mainframe)
+- [Architecture](#architecture)
+- [Author's IBM Z Xplore badges](#authors-ibm-z-xplore-badges)
+- [Real z/OS vs simulated](#real-zos-vs-simulated)
+- [Quick start](#quick-start)
+- [A taste](#a-taste)
+- [Layout](#layout)
+- [What's real and what's simulated](#whats-real-and-whats-simulated)
+- [Repository layout](#repository-layout)
+- [License](#license)
+
+</details>
+<!-- TOC:END -->
 
 ## Prerequisites
 
@@ -52,6 +91,34 @@ These programs were compiled or assembled and run on **real z/OS through IBM Z X
 - **Storage policy can refuse allocations.** New data sets were rejected by SMS/ACS, so all members live in an existing PDSE library instead.
 - **Security is deliberate.** Running Db2's `DSNTEP2` returned `CSV025I ... USER UNAUTHORIZED`: it is RACF program-controlled for learner IDs, so Db2 stays in the simulated lab.
 <!-- REAL-ZOS:END -->
+
+<!-- ARCH:START -->
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph PC["Your PC: simulated z/OS (zlab)"]
+    direction TB
+    D1["Day 1 · z/OS foundations"] --> D2["Day 2 · IMS + COBOL"]
+    D2 --> D3["Day 3 · z/OS Connect, CICS, MQ"]
+    D3 --> D4["Day 4 · SMP/E + change control"]
+    D4 --> D5["Day 5 · Operations + on-call"]
+    D5 --> D6["Day 6 · Architecture + performance"]
+    D6 --> D7["Day 7 · Automation, Sysplex, Db2, HLASM"]
+  end
+  subgraph ZX["Real z/OS: IBM Z Xplore"]
+    direction TB
+    J["JCL utilities"]
+    C["COBOL batch"]
+    R["REXX automation"]
+    A["HLASM: real S0C7"]
+  end
+  D1 -.-> J
+  D2 -.-> C
+  D5 -.-> R
+  D7 -.-> A
+```
+<!-- ARCH:END -->
 
 ## Author's IBM Z Xplore badges
 
@@ -159,3 +226,11 @@ real mainframe for free with IBM Z Xplore.
 | `scripts/` | Helper scripts |
 | `zconnect-ims-day7.sh` | Day 7 self-executing script |
 <!-- LAYOUT:END -->
+
+<!-- LICENSE:START -->
+## License
+
+[MIT](LICENSE) © 2026 Jamie Rowe.
+
+IBM, IBM Z, z/OS, IMS, CICS, Db2 and IBM Z Xplore are trademarks of International Business Machines Corporation. This is an independent learning project and is not affiliated with or endorsed by IBM.
+<!-- LICENSE:END -->

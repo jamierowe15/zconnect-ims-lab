@@ -4,3 +4,15 @@ __pycache__/
 evidence/*.tmp
 zosconnect/tls/
 day7/live/
+
+# Keep secrets and build output out of Git
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.key
+.venv/
+node_modules/
+.DS_Store
+Thumbs.db

@@ -1,3 +1,5 @@
+<a id="readme-top"></a>
+
 <!-- HERO:START -->
 <div align="center">
 
@@ -11,7 +13,7 @@
 [![CI](https://github.com/jamierowe15/zconnect-ims-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/jamierowe15/zconnect-ims-lab/actions/workflows/ci.yml) [![Day 7 self-test](https://github.com/jamierowe15/zconnect-ims-lab/actions/workflows/day7-selftest.yml/badge.svg)](https://github.com/jamierowe15/zconnect-ims-lab/actions/workflows/day7-selftest.yml) ![Real z/OS jobs](https://img.shields.io/badge/real%20z%2FOS%20jobs-6%20passed-0B6E4F) ![IBM Z Xplore](https://img.shields.io/badge/IBM%20Z%20Xplore-Concepts%20%2B%20Advanced-1F3864) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 <!-- BADGES:END -->
 
-[**Ran on a real IBM mainframe**](#ran-on-a-real-ibm-mainframe) · [**Quick start**](#quick-start) · [**Architecture**](#architecture) · [**Repository layout**](#repository-layout) · [**License**](#license)
+[**Ran on a real IBM mainframe**](#-ran-on-a-real-ibm-mainframe) · [**Quick start**](#-quick-start) · [**Architecture**](#-architecture) · [**Repository layout**](#-repository-layout) · [**License**](#-license)
 
 </div>
 <!-- HERO:END -->
@@ -50,29 +52,46 @@ checkpoint list.
 <details>
 <summary><b>Contents</b></summary>
 
-- [Prerequisites](#prerequisites)
-- [Ran on a real IBM mainframe](#ran-on-a-real-ibm-mainframe)
-- [Architecture](#architecture)
-- [Author's IBM Z Xplore badges](#authors-ibm-z-xplore-badges)
-- [Real z/OS vs simulated](#real-zos-vs-simulated)
-- [Quick start](#quick-start)
-- [A taste](#a-taste)
-- [Layout](#layout)
-- [What's real and what's simulated](#whats-real-and-whats-simulated)
-- [Repository layout](#repository-layout)
-- [License](#license)
+- [Prerequisites](#-prerequisites)
+- [Ran on a real IBM mainframe](#-ran-on-a-real-ibm-mainframe)
+- [Architecture](#-architecture)
+- [Author's IBM Z Xplore badges](#-authors-ibm-z-xplore-badges)
+- [Real z/OS vs simulated](#-real-zos-vs-simulated)
+- [Quick start](#-quick-start)
+- [A taste](#-a-taste)
+- [Layout](#-layout)
+- [What's real and what's simulated](#-whats-real-and-whats-simulated)
+- [Repository layout](#-repository-layout)
+- [License](#-license)
 
 </details>
 <!-- TOC:END -->
 
-## Prerequisites
+<!-- polish:toc:start -->
+## 📑 Contents
+
+- [Prerequisites](#-prerequisites)
+- [Ran on a real IBM mainframe](#-ran-on-a-real-ibm-mainframe)
+- [Architecture](#-architecture)
+- [Author's IBM Z Xplore badges](#-authors-ibm-z-xplore-badges)
+- [Real z/OS vs simulated](#-real-zos-vs-simulated)
+- [Quick start](#-quick-start)
+- [A taste](#-a-taste)
+- [Layout](#-layout)
+- [What's real and what's simulated](#-whats-real-and-whats-simulated)
+- [Repository layout](#-repository-layout)
+- [License](#-license)
+- [Roadmap](#-roadmap)
+<!-- polish:toc:end -->
+
+## ✅ Prerequisites
 
 - **IBM Z Xplore Concepts badge (required).** Earn the IBM Z Xplore Fundamentals and Concepts badges before starting this lab. The real z/OS exercises assume you have completed them, and IBM Z Xplore's Terms of Use apply to all work done on its systems. Sign up free at https://www.ibm.com/z/resources/zxplore.
 - Python 3 and Bash (Git Bash, MSYS2 or WSL on Windows).
 - Git, plus the GitHub CLI (`gh`) if you want the scripts to open pull requests.
 
 <!-- REAL-ZOS:START -->
-## Ran on a real IBM mainframe
+## 🔹 Ran on a real IBM mainframe
 
 These programs were compiled or assembled and run on **real z/OS through IBM Z Xplore** (December 2026). The full job output for every run - JES log, JCL, messages and return codes - is saved in [`zxplore/evidence/`](zxplore/evidence/). Source and JCL are in [`zxplore/`](zxplore/).
 
@@ -93,7 +112,7 @@ These programs were compiled or assembled and run on **real z/OS through IBM Z X
 <!-- REAL-ZOS:END -->
 
 <!-- ARCH:START -->
-## Architecture
+## 🏗️ Architecture
 
 ```mermaid
 flowchart LR
@@ -120,12 +139,12 @@ flowchart LR
 ```
 <!-- ARCH:END -->
 
-## Author's IBM Z Xplore badges
+## 👤 Author's IBM Z Xplore badges
 
 - [IBM Z Xplore - Concepts](https://www.credly.com/badges/e7149346-9b78-4f28-aed1-4855e8522ba0/public_url)
 - [IBM Z Xplore - Advanced](https://www.credly.com/badges/615b3bf8-6326-41aa-a46f-4f7984e9947b/public_url)
 
-## Real z/OS vs simulated
+## 🔹 Real z/OS vs simulated
 
 | Part | Where it runs |
 |---|---|
@@ -143,7 +162,7 @@ Real z/OS jobs, source and output: [`zxplore/`](zxplore/).
 
 This is an independent learning project. It is not affiliated with or endorsed by IBM.
 
-## Quick start
+## 🚀 Quick start
 
 Needs **Python 3.9+** and **Git**. Optional: **GnuCOBOL** (`cobc`) to compile
 the COBOL locally (without it, each program runs a Python twin that CI proves
@@ -159,7 +178,7 @@ python -m unittest discover -s tests -t .
 Everything the lab creates lives in `.zos/` (ignored by Git).
 `python -m zlab reset` removes it.
 
-## A taste
+## 🔹 A taste
 
 ```bash
 python -m zlab jcl submit jcl/INTCALC.jcl                       # IMS BMP + COBOL batch, COND and IF
@@ -171,7 +190,7 @@ python -m zlab drill start 2                                     # you're paged:
 python -m zlab perf enable && python -m zlab perf run && python -m zlab perf report   # where is the time going?
 ```
 
-## Layout
+## 📁 Layout
 
 ```
 zlab/          the simulator (Python standard library only): datasets, jcl, racf, hlasm, ims,
@@ -185,7 +204,7 @@ runbooks/ oncall/   what to do when paged           docs/  day guides, architect
 tests/         73 tests, one file per day            evidence/  output of an end-to-end run
 ```
 
-## What's real and what's simulated
+## 🔹 What's real and what's simulated
 
 The **skills** are real: JCL, IDCAMS, return and ABEND codes, RACF commands
 and rules, DL/I calls and status codes, COBOL copybooks, CEMT, MQSC, SMP/E
@@ -197,7 +216,7 @@ lab command to its real-z/OS equivalent, and explains how to practise on a
 real mainframe for free with IBM Z Xplore.
 
 <!-- LAYOUT:START -->
-## Repository layout
+## 📁 Repository layout
 
 | Path | What it holds |
 |---|---|
@@ -228,9 +247,22 @@ real mainframe for free with IBM Z Xplore.
 <!-- LAYOUT:END -->
 
 <!-- LICENSE:START -->
-## License
+## 📄 License
 
 [MIT](LICENSE) © 2026 Jamie Rowe.
 
 IBM, IBM Z, z/OS, IMS, CICS, Db2 and IBM Z Xplore are trademarks of International Business Machines Corporation. This is an independent learning project and is not affiliated with or endorsed by IBM.
 <!-- LICENSE:END -->
+
+<!-- polish:roadmap -->
+## 🗺️ Roadmap
+
+- [ ] Scheduled runs on z/OS with result history
+- [ ] More automated recovery rules
+- [ ] Dashboard for job and message trends
+
+<!-- polish:footer:start -->
+---
+
+<p align="center">Built by <a href="https://github.com/jamierowe15">Jamie Rowe</a> · <a href="https://github.com/jamierowe15?tab=repositories">More projects</a> · <a href="#readme-top">Back to top ↑</a></p>
+<!-- polish:footer:end -->

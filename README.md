@@ -91,7 +91,7 @@ checkpoint list.
 - Git, plus the GitHub CLI (`gh`) if you want the scripts to open pull requests.
 
 <!-- REAL-ZOS:START -->
-## 🔹 Ran on a real IBM mainframe
+## 🖥️ Ran on a real IBM mainframe
 
 These programs were compiled or assembled and run on **real z/OS through IBM Z Xplore** (December 2026). The full job output for every run - JES log, JCL, messages and return codes - is saved in [`zxplore/evidence/`](zxplore/evidence/). Source and JCL are in [`zxplore/`](zxplore/).
 
@@ -144,7 +144,7 @@ flowchart LR
 - [IBM Z Xplore - Concepts](https://www.credly.com/badges/e7149346-9b78-4f28-aed1-4855e8522ba0/public_url)
 - [IBM Z Xplore - Advanced](https://www.credly.com/badges/615b3bf8-6326-41aa-a46f-4f7984e9947b/public_url)
 
-## 🔹 Real z/OS vs simulated
+## 🖥️ Real z/OS vs simulated
 
 | Part | Where it runs |
 |---|---|
@@ -178,7 +178,7 @@ python -m unittest discover -s tests -t .
 Everything the lab creates lives in `.zos/` (ignored by Git).
 `python -m zlab reset` removes it.
 
-## 🔹 A taste
+## 💻 A taste
 
 ```bash
 python -m zlab jcl submit jcl/INTCALC.jcl                       # IMS BMP + COBOL batch, COND and IF
@@ -204,7 +204,7 @@ runbooks/ oncall/   what to do when paged           docs/  day guides, architect
 tests/         73 tests, one file per day            evidence/  output of an end-to-end run
 ```
 
-## 🔹 What's real and what's simulated
+## ⚖️ What's real and what's simulated
 
 The **skills** are real: JCL, IDCAMS, return and ABEND codes, RACF commands
 and rules, DL/I calls and status codes, COBOL copybooks, CEMT, MQSC, SMP/E

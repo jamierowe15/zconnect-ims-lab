@@ -10,7 +10,7 @@
 **Build, patch, monitor and recover IMS and z/OS Connect - a hands-on systems programming lab, with real jobs run on an IBM mainframe.**
 
 <!-- BADGES:START -->
-[![CI](https://github.com/jamierowe15/zconnect-ims-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/jamierowe15/zconnect-ims-lab/actions/workflows/ci.yml) [![Day 7 self-test](https://github.com/jamierowe15/zconnect-ims-lab/actions/workflows/day7-selftest.yml/badge.svg)](https://github.com/jamierowe15/zconnect-ims-lab/actions/workflows/day7-selftest.yml) ![Real z/OS jobs](https://img.shields.io/badge/real%20z%2FOS%20jobs-6%20passed-0B6E4F) ![IBM Z Xplore](https://img.shields.io/badge/IBM%20Z%20Xplore-Concepts%20%2B%20Advanced-1F3864) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![CI](https://github.com/jamierowe15/zconnect-ims-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/jamierowe15/zconnect-ims-lab/actions/workflows/ci.yml) [![Day 7 self-test](https://github.com/jamierowe15/zconnect-ims-lab/actions/workflows/day7-selftest.yml/badge.svg)](https://github.com/jamierowe15/zconnect-ims-lab/actions/workflows/day7-selftest.yml) [![Real z/OS jobs](https://img.shields.io/badge/real%20z%2FOS%20jobs-6%20passed-0B6E4F)](zxplore/README.md) [![IBM Z Xplore](https://img.shields.io/badge/IBM%20Z%20Xplore-Concepts%20%2B%20Advanced-1F3864)](#-authors-ibm-z-xplore-badges) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 <!-- BADGES:END -->
 
 [**Ran on a real IBM mainframe**](#-ran-on-a-real-ibm-mainframe) · [**Quick start**](#-quick-start) · [**Architecture**](#-architecture) · [**Repository layout**](#-repository-layout) · [**License**](#-license)
